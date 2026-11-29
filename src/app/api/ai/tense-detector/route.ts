@@ -16,10 +16,7 @@ import {
   type ReportedCategory,
   type ReportedFormEntry,
 } from "@/lib/grammar/tense-detector-data";
-import {
-  ALL_TENSE_DETECTOR_MODES,
-  getAllowedTenseDetectorModes,
-} from "@/lib/grammar/tense-detector-rollout";
+import { getAllowedTenseDetectorModes } from "@/lib/grammar/tense-detector-rollout";
 import { isProfileApproved } from "@/lib/rbac/require-role";
 import type { Role } from "@/types/roles";
 
@@ -97,7 +94,24 @@ const passiveFormEntrySchema = z.object({
   step3NoteUk: z.string().trim().nullable().optional().catch(null),
 });
 
+const thinkingStepSchema = z.object({
+  stepTitle: z.string().trim().min(1).max(60),
+  questionUk: z.string().trim().min(1).max(140),
+  cueFromSentence: z.string().trim().max(90).nullable().optional().catch(null),
+  decisionChip: z.string().trim().min(1).max(70),
+  reasonUk: z.string().trim().min(1).max(240),
+});
+
+function detectInputLanguage(sentence: string): "uk" | "en" {
+  return /[а-яіїєґА-ЯІЇЄҐ]/.test(sentence) ? "uk" : "en";
+}
+
 const aiResponseSchema = z.object({
+  inputLanguage: z.enum(["uk", "en"]).optional(),
+  fitsCurrentTopic: z.boolean().catch(true),
+  topicScopeNoteUk: z.string().trim().max(260).nullable().optional().catch(null),
+  ukTrapNote: z.string().trim().max(280).nullable().optional().catch(null),
+  thinkingSteps: z.array(thinkingStepSchema).max(4).optional().catch([]),
   isCorrect: z.boolean(),
   correctedSentence: z.string().trim().min(1),
   shortLabelUk: z.string().trim().min(1).max(60),
@@ -416,14 +430,11 @@ export async function POST(request: Request) {
 
     const { sentence, preferredMode } = parsed.data;
     const allowedModes = getAllowedTenseDetectorModes(profile.role as Role);
-    const effectivePreferredMode =
+    const scopedMode =
       preferredMode && allowedModes.includes(preferredMode)
         ? preferredMode
         : allowedModes[0];
-    const modeRestrictionInstruction =
-      allowedModes.length < ALL_TENSE_DETECTOR_MODES.length
-        ? `\n\nALLOWED OUTPUT MODES: ${allowedModes.join(", ")}. You MUST set "detectedMode" to one of these allowed modes (${allowedModes.map((m) => `"${m}"`).join(", ")}) and ALWAYS populate the corresponding forms field (e.g., "aspectForms" with all 12 tense/aspect forms when "aspects"). Never select a mode outside ALLOWED OUTPUT MODES.`
-        : "";
+    const detectedInputLang = detectInputLanguage(sentence);
 
     const useCasesGuide = ASPECT_CELL_KEYS.map(
       (cellKey) =>
@@ -432,49 +443,84 @@ export async function POST(request: Request) {
           .join(" | ")}`,
     ).join("\n");
 
-    const prompt = `Analyze the following English sentence submitted by an English tutor or student on an interactive grammar whiteboard:
+    const prompt = `Analyze the following sentence submitted by an English tutor or Ukrainian learner on the "Grammar Charts" interactive board:
 
 INPUT SENTENCE: "${sentence}"
-CURRENT BOARD TAB: "${effectivePreferredMode}"${modeRestrictionInstruction}
+INPUT LANGUAGE: "${detectedInputLang}" ("uk" = Ukrainian sentence asking how to think and express it in English; "en" = English sentence to check)
+LOCKED TOPIC SCOPE: "${scopedMode}"
+CURRENT ALLOWED MODES FOR THIS USER: ${allowedModes.join(", ")}
+
+CRITICAL TOPIC SCOPE RULE:
+- You MUST operate STRICTLY inside LOCKED TOPIC SCOPE ("${scopedMode}")!
+- ALWAYS return "detectedMode": "${scopedMode}" and ALWAYS populate its matching forms field (${
+      scopedMode === "aspects"
+        ? '"aspectForms" with all 12 aspect keys'
+        : scopedMode === "conditionals"
+          ? '"conditionalForms" with all 6 conditional keys'
+          : scopedMode === "reported"
+            ? '"reportedForms" with all 4 reported categories'
+            : '"passiveForms" with all 4 passive categories'
+    }). NEVER switch "detectedMode" to another tab!
+- If the input sentence does NOT naturally require "${scopedMode}" (for instance, a Passive or Conditional idea while locked on "${scopedMode}", or vice versa), set "fitsCurrentTopic": false and write a brief 1-sentence "topicScopeNoteUk" explaining how it maps onto "${scopedMode}" (do NOT instruct the user to visit topics outside [${allowedModes.join(", ")}]). Otherwise set "fitsCurrentTopic": true and "topicScopeNoteUk": null.
 
 YOUR TASKS:
-1. Grammar & State Verb Check:
-   - Determine "isStateVerb": boolean:
-     * Set "isStateVerb": true if the main verb expresses a STATE rather than a dynamic action in this context (e.g., "be" + state/adjective like "be busy / tired / happy / here", "know", "understand", "believe", "remember", "want", "need", "like", "love", "hate", "belong", "own", "seem", or stative "have" = possess, "think" = opinion, "see/hear" = perception).
-     * Set "isStateVerb": false for dynamic action verbs and dynamic uses of dual-meaning verbs (e.g., "have lunch / have a meeting", "think about moving", "see a doctor").
-   - Set "isCorrect": true ONLY if the sentence is grammatically accurate and natural (spelling, verb form, tense, auxiliaries, word order). If a state verb is mistakenly written in Continuous/Perfect-Continuous (e.g., "I am knowing", "I have been being busy", "She is wanting"), set "isCorrect": false!
-   - Set "correctedSentence": the natural, grammatically correct English version of the sentence (keep the same meaning and core vocabulary). If a state verb was in Continuous, convert it to Simple or Perfect (e.g. "I have been being busy" -> "I have been busy", "I am knowing" -> "I know").
-2. Ukrainian explanation ("explanationUk") & short label ("shortLabelUk"):
+1. Input Language Handling & Grammar Check:
+   - ALWAYS set "inputLanguage": "${detectedInputLang}".
+   - IF INPUT LANGUAGE === "uk" (Ukrainian → English Visual Decision Coach):
+     * The user wants to know how a native/proficient speaker chooses the right English grammar for this Ukrainian meaning!
+     * Set "isCorrect": true.
+     * Set "correctedSentence" to the most natural, accurate English translation matching LOCKED TOPIC SCOPE ("${scopedMode}").
+     * Set "isStateVerb": true ONLY if the core English verb expressing that meaning is a state verb (know, want, love, hate, belong, be busy/tired, etc.).
+   - IF INPUT LANGUAGE === "en" (English Check strictly inside "${scopedMode}"):
+     * Determine "isStateVerb": boolean (state vs dynamic action in context).
+     * Set "isCorrect": true ONLY if the sentence is grammatically accurate and natural (spelling, verb form, tense, auxiliaries, word order; state verbs MUST NOT use Continuous).
+     * Set "correctedSentence" to the natural, grammatically correct English version of the sentence inside "${scopedMode}".
+2. Ukrainian Explanation ("explanationUk"), Short Label ("shortLabelUk"), Visual Thinking Steps ("thinkingSteps"), & Ukrainian Trap ("ukTrapNote"):
    - Write "shortLabelUk" as a crisp 2-4 word Ukrainian topic name (e.g., "Сигналізація вдома", "Зайнятість на тижні", "Купівля будинку").
-   - Write "explanationUk" VERY BRIEFLY in simple, accessible Ukrainian (1-2 short sentences MAX, under 45 words):
-     * If detectedMode === "aspects" and isStateVerb is true: briefly note that this is a state verb (дієслово стану), so it uses Simple/Perfect instead of Continuous (-ing).
-     * If detectedMode === "passive": write 1-2 crisp Ukrainian sentences explaining (a) the passive structure used (or fixed/converted), (b) the exact Verb Pattern of the trigger verb/preposition when relevant (e.g., "Дієслово want керує інфінітивом з to (want + to V0), тому в пасиві вживаємо to be told"), and (c) any kept preposition, 2-object choice, or dropped vague agent.
-     * Otherwise concisely name any fix and why the tense or conditional applies.
-3. Graph Mode & Coordinates:
-   - If CURRENT BOARD TAB is "passive" OR the sentence clearly demonstrates Passive Voice (uses be + V3, modal + have been + V3, passive infinitive to be + V3 / to have been + V3, or passive gerund being + V3):
+   - Write "explanationUk" VERY BRIEFLY in accessible Ukrainian (1-2 short sentences MAX, under 45 words).
+   - Populate "thinkingSteps" with 3 crisp decision steps following the exact schema of LOCKED TOPIC SCOPE ("${scopedMode}"):
+     * For "aspects":
+       - Step 1: stepTitle = "1. Час (Коли?)", questionUk = "Подія у минулому, теперішньому чи майбутньому?", decisionChip = chosen time (Past / Present / Future), cueFromSentence = time/context cue from input, reasonUk = why.
+       - Step 2: stepTitle = "2. Аспект і стан (Як?)", questionUk = "Факт/звичка, процес у моменті чи результат/зв'язок до межі?", decisionChip = Simple / Continuous / Perfect / Perfect Continuous (note State verb if applicable!), cueFromSentence = aspect clue, reasonUk = why Ukrainian meaning maps to this English aspect.
+       - Step 3: stepTitle = "3. Формула та збірка", questionUk = "Яку форму дієслова ставимо за схемою?", decisionChip = exact tense formula (e.g. "have/has + V3" or "had + V3"), cueFromSentence = main verb pair, reasonUk = concise assembly tip.
+     * For "conditionals":
+       - Step 1: stepTitle = "1. Реальність чи уява?", questionUk = "Умова реальна (факт/план) чи уявна (якби)?", decisionChip = Real (0 / 1st) or Unreal (2nd / 3rd / Mixed), cueFromSentence = trigger clue, reasonUk = why.
+       - Step 2: stepTitle = "2. Час IF і результату", questionUk = "Якого часу стосуються умова (IF) і результат зараз?", decisionChip = slot pairing (e.g. "IF: Past · Result: Present"), cueFromSentence = temporal clue, reasonUk = disambiguating past vs present hypothetical meaning.
+       - Step 3: stepTitle = "3. Зсув часу (Backshift)", questionUk = "Як зсунути часи назад у формулі?", decisionChip = e.g. "2nd Conditional (V2 / would V0)", cueFromSentence = null, reasonUk = formula assembly.
+     * For "reported":
+       - Step 1: stepTitle = "1. Тип речення", questionUk = "Це твердження, так/ні питання, спецпитання чи наказ?", decisionChip = Statement / Yes-No / Wh-Question / Imperative, cueFromSentence = cue, reasonUk = why.
+       - Step 2: stepTitle = "2. Рамка і порядок слів", questionUk = "Яке ввідне слово та який порядок слів після нього?", decisionChip = e.g. "asked if + S + V", cueFromSentence = cue, reasonUk = direct word order rule.
+       - Step 3: stepTitle = "3. Зсув часу і маркерів", questionUk = "Чи треба зсувати час, займенники й «завтра/вчора»?", decisionChip = backshift choice, cueFromSentence = shifted marker, reasonUk = why.
+     * For "passive":
+       - Step 1: stepTitle = "1. Фокус на об'єкті", questionUk = "Хто виконує дію і над ким/чим вона відбувається?", decisionChip = Passive Subject Focus, cueFromSentence = promoted subject, reasonUk = why.
+       - Step 2: stepTitle = "2. Модель і Verb Pattern", questionUk = "Це базовий пасив, modal+have чи пасивний інфінітив/герундій?", decisionChip = Basic / Modal+Have / Passive Infinitive / Passive Gerund, cueFromSentence = trigger verb or preposition, reasonUk = catching calques like "хочу, щоб..." → to be V3.
+       - Step 3: stepTitle = "3. Збірка (be + V3)", questionUk = "Яка форма be + V3 та чи лишається прийменник?", decisionChip = exact passive structure, cueFromSentence = preposition or V3, reasonUk = concise assembly tip.
+   - Populate "ukTrapNote" whenever Ukrainian phrasing often tricks learners (e.g. Ukrainian present «працюю вже 3 роки» = English Present Perfect, identical «якби» for 2nd & 3rd conditional, «хочу, щоб мені сказали» = Passive Infinitive rather than "want that...", etc.); otherwise null.
+3. Graph Mode & Coordinates (STRICTLY scoped to "${scopedMode}"):
+   - If LOCKED TOPIC SCOPE is "passive":
      * "detectedMode": "passive"
      * "passiveCategory":
        - "modal_perfect" if modal + have (been) + V3 (e.g. could/must/should/might have been done)
-       - "infinitive" if trigger verb/noun takes infinitive with to + passive (to be + V3 / not to be + V3 / to have been + V3, e.g. want to be told, work to be done, seems to have been sent, or broken calque like "I want that others tell me" / "I want being told")
-       - "gerund" if trigger verb/preposition takes -ing + passive (being + V3 / not being + V3, e.g. hate being spoken to, remember being taken, avoid being seen, afraid of being criticized, or calque "hate when people speak to me" / "avoid to be seen")
+       - "infinitive" if trigger verb/noun takes infinitive with to + passive (to be + V3 / not to be + V3 / to have been + V3, e.g. want to be told, work to be done, seems to have been sent, or broken calque like "I want that others tell me" / "I want being told" / Ukrainian "хочу, щоб мені сказали")
+       - "gerund" if trigger verb/preposition takes -ing + passive (being + V3 / not being + V3, e.g. hate being spoken to, remember being taken, avoid being seen, afraid of being criticized, or calque "hate when people speak to me" / "avoid to be seen" / Ukrainian "ненавиджу, коли зі мною розмовляють")
        - "basic" for standard passive tenses (am/is/are/was/were/will be/is being/has been + V3), 2 objects, prepositions after verbs, vague subject ("People say / believe..."), or Active sentences converted to simple Passive on the passive tab.
      * STRICT GRAMMAR & VERB PATTERN CHECK FOR PASSIVE:
-       - Valid Passive input (including short complete clauses like "I want to be told", "There is work to be done", "I hate being spoken to"): set "isCorrect": true, keep "correctedSentence" as clean natural Passive English, and classify into the exact "passiveCategory".
-       - Valid Active input on "passive" tab (e.g. "The cat knocked over the vase", "He gave this task to them", "People say the earth is round"): set "isCorrect": true, put the natural Passive conversion in "correctedSentence", and explain the Active → Passive shift in "explanationUk".
+       - Valid Passive input (or valid Ukrainian input translated into natural Passive): set "isCorrect": true, keep "correctedSentence" as clean natural Passive English, and classify into the exact "passiveCategory".
+       - Valid Active English input on "passive" tab (e.g. "The cat knocked over the vase", "He gave this task to them", "People say the earth is round"): set "isCorrect": true, put the natural Passive conversion in "correctedSentence", and explain the Active → Passive shift in "explanationUk".
        - Broken Passive / Verb-Pattern / Calque input (e.g. "I want being told", "I want that others tell me", "She avoided to be seen", dropped preposition like "I hate being spoken as if I'm a child", missing "been" in "It could have done yesterday"): set "isCorrect": false, put the corrected natural Passive sentence in "correctedSentence", and explain the fix + verb pattern in "explanationUk".
-   - Else if CURRENT BOARD TAB is "reported" OR the sentence is in Indirect/Reported Speech (uses "said", "told", "asked if/whether", "asked where/when/what", "told/asked me (not) to"):
+   - Else if LOCKED TOPIC SCOPE is "reported":
      * "detectedMode": "reported"
      * "reportedCategory": "statement" | "yes_no_question" | "wh_question" | "imperative"
      * STRICT GRAMMAR CHECK FOR REPORTED SPEECH:
-       - If the user submitted a broken Reported Speech sentence (e.g. "He asked me where did she go", "She said me she is tired", "He asked me did they call", unshifted time cues like "tomorrow/yesterday/here" with past reporting verb, or "told me don't go"), set "isCorrect": false and provide the fixed Reported Speech version in "correctedSentence".
-       - If the user submitted Direct Speech while on the "reported" tab (e.g. "When did they arrive yesterday?"), evaluate whether their direct sentence is valid English ("isCorrect": true if valid, false if typo/error), put the natural Reported Speech conversion in "correctedSentence" (with past reporting verb like "He/She said / asked me / told me..."), and concisely explain the key transformations in "explanationUk" (backshift, if/whether, S+V order, time/place perspective change).
-   - Else if the sentence is a Conditional sentence (uses if / unless / hypothetical conditional structure):
+       - If the user submitted a broken English Reported Speech sentence (e.g. "He asked me where did she go", "She said me she is tired", "He asked me did they call", unshifted time cues like "tomorrow/yesterday/here" with past reporting verb, or "told me don't go"), set "isCorrect": false and provide the fixed Reported Speech version in "correctedSentence".
+       - If the user submitted Direct Speech in English OR a Ukrainian sentence on the "reported" tab, convert/translate into natural Reported Speech in "correctedSentence" and concisely explain the transformations in "explanationUk" (backshift, if/whether, S+V order, time/place perspective change).
+   - Else if LOCKED TOPIC SCOPE is "conditionals":
      * "detectedMode": "conditionals"
      * "ifSlot": 0 for Past (3rd / Mixed from Past), 1 for Present or General (2nd / Zero / Mixed from General trait), 2 for Future (1st)
      * "resultSlot": 0 for Past result (would have V3), 1 for Present/General result (would V0 / Present), 2 for Future result (will V0)
      * STRICT RULE: Future (slot 2) can ONLY pair with slot 2 (1st Conditional: ifSlot=2, resultSlot=2). Mixed Conditionals ONLY combine slot 0 and slot 1!
      * "presentMode": "zero" if Zero Conditional, otherwise "unreal"
-   - Otherwise:
+   - Else (LOCKED TOPIC SCOPE is "aspects"):
      * "detectedMode": "aspects"
      * "time": "past" | "present" | "future"
      * "isContinuous": true ONLY if isStateVerb is false AND it is Continuous or Perfect Continuous; if isStateVerb is true, ALWAYS set "isContinuous": false
@@ -522,10 +568,23 @@ ${useCasesGuide}
 
 Respond ONLY with valid JSON matching this exact structure:
 {
+  "inputLanguage": "${detectedInputLang}",
+  "fitsCurrentTopic": boolean,
+  "topicScopeNoteUk": "string" | null,
+  "ukTrapNote": "string" | null,
+  "thinkingSteps": [
+    {
+      "stepTitle": "string",
+      "questionUk": "string",
+      "cueFromSentence": "string" | null,
+      "decisionChip": "string",
+      "reasonUk": "string"
+    }
+  ],
   "isCorrect": boolean,
   "correctedSentence": "string",
   "shortLabelUk": "string",
-  "detectedMode": "aspects" | "conditionals" | "reported" | "passive",
+  "detectedMode": "${scopedMode}",
   "detectedTitle": "string",
   "explanationUk": "string",
   "time": "past" | "present" | "future",
@@ -569,9 +628,7 @@ Respond ONLY with valid JSON matching this exact structure:
 
     await incrementAICalls(user.id);
 
-    const safeDetectedMode = allowedModes.includes(result.detectedMode)
-      ? result.detectedMode
-      : allowedModes[0];
+    const safeDetectedMode = scopedMode;
     const normalizedCondSlots = sanitizeConditionalSlots(
       result.ifSlot,
       result.resultSlot,
@@ -592,7 +649,12 @@ Respond ONLY with valid JSON matching this exact structure:
         : null;
 
     return NextResponse.json({
-      isCorrect: result.isCorrect,
+      inputLanguage: detectedInputLang,
+      fitsCurrentTopic: result.fitsCurrentTopic ?? true,
+      topicScopeNoteUk: result.topicScopeNoteUk ?? null,
+      ukTrapNote: result.ukTrapNote ?? null,
+      thinkingSteps: result.thinkingSteps ?? [],
+      isCorrect: detectedInputLang === "uk" ? true : result.isCorrect,
       originalSentence: sentence,
       correctedSentence: result.correctedSentence,
       shortLabelUk: result.shortLabelUk,

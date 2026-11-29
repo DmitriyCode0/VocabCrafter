@@ -20,9 +20,13 @@ import {
   ArrowRight,
   Check,
   CheckCircle2,
+  ChevronDown,
+  ChevronUp,
   Clock,
   GitBranch,
+  Languages,
   Layers,
+  Lightbulb,
   Link2,
   Link2Off,
   Loader2,
@@ -89,7 +93,20 @@ import { ALL_TENSE_DETECTOR_MODES } from "@/lib/grammar/tense-detector-rollout";
 import { cn } from "@/lib/utils";
 import type { Role } from "@/types/roles";
 
+interface ThinkingStep {
+  stepTitle: string;
+  questionUk: string;
+  cueFromSentence?: string | null;
+  decisionChip: string;
+  reasonUk: string;
+}
+
 interface AIAnalysisResult {
+  inputLanguage?: "uk" | "en";
+  fitsCurrentTopic?: boolean;
+  topicScopeNoteUk?: string | null;
+  ukTrapNote?: string | null;
+  thinkingSteps?: ThinkingStep[];
   isCorrect: boolean;
   originalSentence: string;
   correctedSentence: string;
@@ -111,6 +128,36 @@ interface AIAnalysisResult {
   conditionalForms?: Record<ConditionalVariantKey, string>;
   reportedForms?: Record<ReportedCategory, ReportedFormEntry>;
   passiveForms?: Record<PassiveCategory, PassiveFormEntry>;
+}
+
+const UKRAINIAN_QUICK_EXAMPLES: Record<DetectorMode, string[]> = {
+  aspects: [
+    "Я працюю тут вже 3 роки",
+    "Він вже пішов, коли я прийшов",
+  ],
+  conditionals: [
+    "Якби я знав це вчора, я б не помилився",
+    "Якби в мене зараз було більше часу, я б подорожував",
+  ],
+  reported: [
+    "Вона запитала мене, куди я йду завтра",
+    "Він сказав, що вже закінчив роботу",
+  ],
+  passive: [
+    "Я хочу, щоб мені сказали правду",
+    "Я ненавиджу, коли зі мною так розмовляють",
+  ],
+};
+
+const MODE_LABELS_UK: Record<DetectorMode, string> = {
+  aspects: "Аспекти (Часи)",
+  conditionals: "Умовні речення",
+  reported: "Непряма мова",
+  passive: "Пасивний стан",
+};
+
+function detectUkrainianText(text: string): boolean {
+  return /[а-яіїєґА-ЯІЇЄҐ]/.test(text);
 }
 
 const FOCUS_RING_CLASS =
@@ -291,6 +338,7 @@ export function TenseDetectorClient({
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [aiError, setAiError] = useState<string | null>(null);
   const [aiResult, setAiResult] = useState<AIAnalysisResult | null>(null);
+  const [showThinkingPanel, setShowThinkingPanel] = useState(false);
 
   // ── Derived Aspect State ─────────────────────────────────────────
   const isStateVerb = Boolean(customAspectSentence?.isStateVerb);
@@ -723,10 +771,19 @@ export function TenseDetectorClient({
     }
   }
 
+  function handleSelectMode(nextMode: DetectorMode) {
+    if (nextMode === mode) return;
+    setMode(nextMode);
+    setAiResult(null);
+    setAiError(null);
+    setShowThinkingPanel(false);
+  }
+
   function handleResetCurrent() {
     setInputSentence("");
     setAiResult(null);
     setAiError(null);
+    setShowThinkingPanel(false);
     if (mode === "aspects") {
       setCustomAspectSentence(null);
       setManualUseCaseIndex(null);
@@ -811,9 +868,8 @@ export function TenseDetectorClient({
     }
   }
 
-  async function handleSubmitAISentence(event?: FormEvent<HTMLFormElement>) {
-    event?.preventDefault();
-    const trimmed = inputSentence.trim();
+  async function submitSentenceForAnalysis(rawSentence: string) {
+    const trimmed = rawSentence.trim();
     if (trimmed.length < 2 || isAnalyzing) return;
 
     setIsAnalyzing(true);
@@ -849,6 +905,10 @@ export function TenseDetectorClient({
         detectedMode: targetMode,
       };
       setAiResult(clampedResult);
+      setShowThinkingPanel(
+        clampedResult.inputLanguage === "uk" &&
+          Boolean(clampedResult.thinkingSteps?.length),
+      );
       applyAIResultToGraph(clampedResult);
 
       const uniqueId = `custom-${Date.now()}`;
@@ -906,6 +966,11 @@ export function TenseDetectorClient({
     }
   }
 
+  function handleSubmitAISentence(event?: FormEvent<HTMLFormElement>) {
+    event?.preventDefault();
+    void submitSentenceForAnalysis(inputSentence);
+  }
+
   const activeStructureFormula =
     mode === "aspects"
       ? activeCellMeta.formula
@@ -920,11 +985,11 @@ export function TenseDetectorClient({
 
   return (
     <div className="space-y-4">
-      {/* ── Заголовок та перемикач режимів (Аспекти / Умовні речення) ── */}
+      {/* ── Заголовок та перемикач режимів ── */}
       <div className="flex flex-col gap-3 border-b border-border/50 pb-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex flex-wrap items-center gap-2">
           <h1 className="text-2xl font-bold tracking-tight">
-            Інтерактивний детектор часів
+            Grammar Charts
           </h1>
           <Badge
             variant="outline"
@@ -950,7 +1015,7 @@ export function TenseDetectorClient({
               <button
                 type="button"
                 aria-pressed={mode === "aspects"}
-                onClick={() => setMode("aspects")}
+                onClick={() => handleSelectMode("aspects")}
                 className={cn(
                   "relative inline-flex items-center rounded-lg px-3.5 py-1.5 text-sm font-semibold transition-colors",
                   FOCUS_RING_CLASS,
@@ -977,7 +1042,7 @@ export function TenseDetectorClient({
               <button
                 type="button"
                 aria-pressed={mode === "conditionals"}
-                onClick={() => setMode("conditionals")}
+                onClick={() => handleSelectMode("conditionals")}
                 className={cn(
                   "relative inline-flex items-center rounded-lg px-3.5 py-1.5 text-sm font-semibold transition-colors",
                   FOCUS_RING_CLASS,
@@ -1004,7 +1069,7 @@ export function TenseDetectorClient({
               <button
                 type="button"
                 aria-pressed={mode === "reported"}
-                onClick={() => setMode("reported")}
+                onClick={() => handleSelectMode("reported")}
                 className={cn(
                   "relative inline-flex items-center rounded-lg px-3.5 py-1.5 text-sm font-semibold transition-colors",
                   FOCUS_RING_CLASS,
@@ -1031,7 +1096,7 @@ export function TenseDetectorClient({
               <button
                 type="button"
                 aria-pressed={mode === "passive"}
-                onClick={() => setMode("passive")}
+                onClick={() => handleSelectMode("passive")}
                 className={cn(
                   "relative inline-flex items-center rounded-lg px-3.5 py-1.5 text-sm font-semibold transition-colors",
                   FOCUS_RING_CLASS,
@@ -1058,152 +1123,326 @@ export function TenseDetectorClient({
         ) : null}
       </div>
 
-      {/* ── Чистий рядок введення + AI-перевірка граматики ── */}
+      {/* ── Рядок введення (EN перевірка + UA → EN хід думок у межах обраної теми) ── */}
       {(() => {
         const showLeftReset = inputSentence.length > 0 || aiResult !== null;
+        const isUkrainianInput = detectUkrainianText(inputSentence);
+        const hasInput = inputSentence.trim().length > 0;
         const isRecheckSameSentence =
           !isAnalyzing &&
           aiResult !== null &&
           inputSentence.trim() === aiResult.originalSentence.trim();
+        const quickExamples = UKRAINIAN_QUICK_EXAMPLES[mode];
         return (
-          <form
-            onSubmit={(e) => handleSubmitAISentence(e)}
-            className="flex flex-col gap-2 sm:flex-row"
-          >
-            <div className="relative flex-1">
-              <label
-                htmlFor="tense-detector-sentence-input"
-                className="sr-only"
-              >
-                Речення англійською для граматичної перевірки
-              </label>
+          <div className="space-y-2">
+            <form
+              onSubmit={(e) => handleSubmitAISentence(e)}
+              className="flex flex-col gap-2 sm:flex-row"
+            >
+              <div className="relative flex-1">
+                <label
+                  htmlFor="tense-detector-sentence-input"
+                  className="sr-only"
+                >
+                  Речення українською (щоб обрати граматику) або англійською (для перевірки)
+                </label>
 
-              <div className="absolute left-1.5 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center">
-                <AnimatePresence mode="wait" initial={false}>
-                  {showLeftReset ? (
-                    <motion.button
-                      key="input-reset-btn"
-                      type="button"
-                      disabled={isAnalyzing}
-                      onMouseDown={(e) => e.preventDefault()}
-                      onClick={handleResetCurrent}
-                      aria-label="Скинути речення та дошку"
-                      title="Скинути речення та дошку"
-                      initial={
-                        reduceMotion
-                          ? false
-                          : { opacity: 0, scale: 0.65, rotate: -90 }
-                      }
-                      animate={{ opacity: 1, scale: 1, rotate: 0 }}
-                      exit={
-                        reduceMotion
-                          ? undefined
-                          : { opacity: 0, scale: 0.65, rotate: 90 }
-                      }
-                      transition={
-                        reduceMotion
-                          ? { duration: 0 }
-                          : {
-                              type: "spring",
-                              stiffness: 460,
-                              damping: 26,
-                              mass: 0.6,
-                            }
-                      }
+                <div className="absolute left-1.5 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center">
+                  <AnimatePresence mode="wait" initial={false}>
+                    {showLeftReset ? (
+                      <motion.button
+                        key="input-reset-btn"
+                        type="button"
+                        disabled={isAnalyzing}
+                        onMouseDown={(e) => e.preventDefault()}
+                        onClick={handleResetCurrent}
+                        aria-label="Скинути речення та дошку"
+                        title="Скинути речення та дошку"
+                        initial={
+                          reduceMotion
+                            ? false
+                            : { opacity: 0, scale: 0.65, rotate: -90 }
+                        }
+                        animate={{ opacity: 1, scale: 1, rotate: 0 }}
+                        exit={
+                          reduceMotion
+                            ? undefined
+                            : { opacity: 0, scale: 0.65, rotate: 90 }
+                        }
+                        transition={
+                          reduceMotion
+                            ? { duration: 0 }
+                            : {
+                                type: "spring",
+                                stiffness: 460,
+                                damping: 26,
+                                mass: 0.6,
+                              }
+                        }
+                        className={cn(
+                          "flex h-8 w-8 items-center justify-center rounded-lg border border-primary/35 bg-primary/12 text-primary transition-colors hover:bg-primary/20 active:scale-95 disabled:pointer-events-none disabled:opacity-50",
+                          FOCUS_RING_CLASS,
+                        )}
+                      >
+                        <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                      </motion.button>
+                    ) : (
+                      <motion.span
+                        key="input-wand-icon"
+                        aria-hidden="true"
+                        initial={
+                          reduceMotion
+                            ? false
+                            : { opacity: 0, scale: 0.65, rotate: 20 }
+                        }
+                        animate={{ opacity: 1, scale: 1, rotate: 0 }}
+                        exit={
+                          reduceMotion
+                            ? undefined
+                            : { opacity: 0, scale: 0.65, rotate: -20 }
+                        }
+                        transition={
+                          reduceMotion
+                            ? { duration: 0 }
+                            : { duration: 0.18, ease: [0.22, 1, 0.36, 1] }
+                        }
+                        className="pointer-events-none flex h-8 w-8 items-center justify-center text-primary"
+                      >
+                        <Wand2 className="h-4 w-4" aria-hidden="true" />
+                      </motion.span>
+                    )}
+                  </AnimatePresence>
+                </div>
+
+                <Input
+                  id="tense-detector-sentence-input"
+                  value={inputSentence}
+                  onChange={(e) => setInputSentence(e.target.value)}
+                  placeholder={
+                    mode === "conditionals"
+                      ? "Введіть умовне речення українською (напр. Якби я знав...) або англійською..."
+                      : mode === "reported"
+                        ? "Введіть речення українською (напр. Вона запитала мене...) або англійською..."
+                        : mode === "passive"
+                          ? "Введіть пасив чи кальку українською (напр. Я хочу, щоб мені сказали...) або англійською..."
+                          : "Введіть речення українською (щоб обрати час) або англійською (для перевірки)..."
+                  }
+                  className={cn(
+                    "h-11 bg-card pl-11 text-sm shadow-xs sm:text-base",
+                    hasInput ? "pr-28" : "pr-10",
+                  )}
+                  maxLength={400}
+                  disabled={isAnalyzing}
+                />
+
+                {hasInput ? (
+                  <div className="absolute right-2 top-1/2 flex -translate-y-1/2 items-center gap-1">
+                    <span
                       className={cn(
-                        "flex h-8 w-8 items-center justify-center rounded-lg border border-primary/35 bg-primary/12 text-primary transition-colors hover:bg-primary/20 active:scale-95 disabled:pointer-events-none disabled:opacity-50",
-                        FOCUS_RING_CLASS,
+                        "pointer-events-none rounded-md border px-1.5 py-0.5 text-[10px] font-bold tracking-wide",
+                        isUkrainianInput
+                          ? "border-sky-500/35 bg-sky-500/12 text-sky-700 dark:text-sky-300"
+                          : "border-border/70 bg-muted/70 text-muted-foreground",
                       )}
                     >
-                      <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-                    </motion.button>
-                  ) : (
-                    <motion.span
-                      key="input-wand-icon"
-                      aria-hidden="true"
-                      initial={
-                        reduceMotion
-                          ? false
-                          : { opacity: 0, scale: 0.65, rotate: 20 }
-                      }
-                      animate={{ opacity: 1, scale: 1, rotate: 0 }}
-                      exit={
-                        reduceMotion
-                          ? undefined
-                          : { opacity: 0, scale: 0.65, rotate: -20 }
-                      }
-                      transition={
-                        reduceMotion
-                          ? { duration: 0 }
-                          : { duration: 0.18, ease: [0.22, 1, 0.36, 1] }
-                      }
-                      className="pointer-events-none flex h-8 w-8 items-center justify-center text-primary"
-                    >
-                      <Wand2 className="h-4 w-4" aria-hidden="true" />
-                    </motion.span>
-                  )}
-                </AnimatePresence>
+                      {isUkrainianInput ? "UA → EN" : "EN"}
+                    </span>
+                    {!isAnalyzing ? (
+                      <button
+                        type="button"
+                        onClick={() => setInputSentence("")}
+                        aria-label="Очистити поле введення"
+                        className={cn(
+                          "flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground",
+                          FOCUS_RING_CLASS,
+                        )}
+                      >
+                        <X className="h-4 w-4" aria-hidden="true" />
+                      </button>
+                    ) : null}
+                  </div>
+                ) : null}
               </div>
 
-              <Input
-                id="tense-detector-sentence-input"
-                value={inputSentence}
-                onChange={(e) => setInputSentence(e.target.value)}
-                placeholder={
-                  mode === "conditionals"
-                    ? "Введіть умовне речення англійською для перевірки (напр. If I won the lottery...)"
-                    : mode === "reported"
-                      ? "Введіть пряму чи непряму мову для перевірки (напр. When did they arrive? або He asked me where was Tom)"
-                      : mode === "passive"
-                        ? "Введіть пасив чи актив для розбору (напр. I want to be told..., I hate being spoken to... або The cat knocked over the vase)"
-                        : "Введіть англійське речення для перевірки (навіть з помилкою)..."
-                }
-                className="h-11 bg-card pl-11 pr-10 text-sm shadow-xs sm:text-base"
-                maxLength={400}
-                disabled={isAnalyzing}
-              />
-              {inputSentence.length > 0 && !isAnalyzing ? (
-                <button
-                  type="button"
-                  onClick={() => setInputSentence("")}
-                  aria-label="Очистити поле введення"
-                  className={cn(
-                    "absolute right-1.5 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground",
-                    FOCUS_RING_CLASS,
-                  )}
-                >
-                  <X className="h-4 w-4" aria-hidden="true" />
-                </button>
-              ) : null}
-            </div>
-            <Button
-              type="submit"
-              disabled={isAnalyzing || inputSentence.trim().length < 2}
-              className="h-11 shrink-0 px-5"
-            >
-              {isAnalyzing ? (
-                <>
-                  <Loader2
-                    className="mr-2 h-4 w-4 animate-spin"
-                    aria-hidden="true"
-                  />
-                  Перевіряю...
-                </>
-              ) : isRecheckSameSentence ? (
-                <>
-                  <RotateCcw className="mr-2 h-4 w-4" aria-hidden="true" />
-                  Перевірити ще раз
-                </>
-              ) : (
-                <>
-                  <Sparkles className="mr-2 h-4 w-4" aria-hidden="true" />
-                  Перевірити
-                </>
-              )}
-            </Button>
-          </form>
+              <Button
+                type="submit"
+                disabled={isAnalyzing || inputSentence.trim().length < 2}
+                className="h-11 shrink-0 px-5"
+              >
+                {isAnalyzing ? (
+                  <>
+                    <Loader2
+                      className="mr-2 h-4 w-4 animate-spin"
+                      aria-hidden="true"
+                    />
+                    Аналізую...
+                  </>
+                ) : isRecheckSameSentence ? (
+                  <>
+                    <RotateCcw className="mr-2 h-4 w-4" aria-hidden="true" />
+                    Перевірити ще раз
+                  </>
+                ) : isUkrainianInput ? (
+                  <>
+                    <Languages className="mr-2 h-4 w-4" aria-hidden="true" />
+                    Як перекласти
+                  </>
+                ) : (
+                  <>
+                    <Sparkles className="mr-2 h-4 w-4" aria-hidden="true" />
+                    Перевірити
+                  </>
+                )}
+              </Button>
+            </form>
+
+            {!aiResult && !isAnalyzing ? (
+              <div className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
+                <span className="inline-flex items-center gap-1 font-medium text-foreground/80">
+                  <Languages className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+                  Спробуй українською ({MODE_LABELS_UK[mode]}):
+                </span>
+                {quickExamples.map((sample) => (
+                  <button
+                    key={sample}
+                    type="button"
+                    onClick={() => {
+                      setInputSentence(sample);
+                      void submitSentenceForAnalysis(sample);
+                    }}
+                    className={cn(
+                      "rounded-full border border-border/70 bg-card/70 px-2.5 py-0.5 text-xs text-foreground/90 transition-colors hover:border-primary/40 hover:bg-primary/10 hover:text-foreground",
+                      FOCUS_RING_CLASS,
+                    )}
+                  >
+                    «{sample}»
+                  </button>
+                ))}
+              </div>
+            ) : null}
+          </div>
         );
       })()}
+
+      {/* ── Візуальний хід думок (UA → EN помічник вибору граматики) ── */}
+      {aiResult &&
+      aiResult.thinkingSteps &&
+      aiResult.thinkingSteps.length > 0 &&
+      showThinkingPanel ? (
+        <Card className="border-primary/30 bg-primary/[0.03] shadow-xs">
+          <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-2 border-b border-border/50 px-4 py-3 sm:px-5">
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary/15 text-primary">
+                <Lightbulb className="h-4 w-4" aria-hidden="true" />
+              </div>
+              <span className="text-sm font-bold tracking-tight">
+                {aiResult.inputLanguage === "uk"
+                  ? "Хід думок · UA → EN"
+                  : "Логіка вибору граматики"}
+              </span>
+              <Badge
+                variant="outline"
+                className="border-primary/30 bg-primary/10 text-[11px] font-semibold text-primary"
+              >
+                {MODE_LABELS_UK[aiResult.detectedMode]}
+              </Badge>
+              <Badge variant="secondary" className="font-mono text-[11px]">
+                {aiResult.detectedTitle}
+              </Badge>
+            </div>
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              className="h-7 px-2 text-xs text-muted-foreground"
+              onClick={() => setShowThinkingPanel(false)}
+            >
+              Згорнути
+              <ChevronUp className="ml-1 h-3.5 w-3.5" aria-hidden="true" />
+            </Button>
+          </CardHeader>
+
+          <CardContent className="space-y-3 p-4 sm:p-5">
+            {aiResult.inputLanguage === "uk" ? (
+              <div className="flex flex-wrap items-center gap-2 rounded-xl border border-border/60 bg-background/75 px-3.5 py-2.5 text-sm">
+                <span className="rounded bg-sky-500/12 px-1.5 py-0.5 text-[11px] font-bold text-sky-700 dark:text-sky-300">
+                  UA
+                </span>
+                <span className="text-muted-foreground">
+                  {aiResult.originalSentence}
+                </span>
+                <ArrowRight
+                  className="h-4 w-4 shrink-0 text-primary"
+                  aria-hidden="true"
+                />
+                <span className="rounded bg-emerald-500/12 px-1.5 py-0.5 text-[11px] font-bold text-emerald-700 dark:text-emerald-300">
+                  EN
+                </span>
+                <span className="font-semibold text-foreground">
+                  {aiResult.correctedSentence}
+                </span>
+              </div>
+            ) : null}
+
+            {aiResult.fitsCurrentTopic === false && aiResult.topicScopeNoteUk ? (
+              <div className="rounded-lg border border-sky-500/30 bg-sky-500/10 px-3 py-2 text-xs text-sky-800 dark:text-sky-200">
+                <span className="font-semibold">У межах теми «{MODE_LABELS_UK[aiResult.detectedMode]}»: </span>
+                {aiResult.topicScopeNoteUk}
+              </div>
+            ) : null}
+
+            <div className="grid gap-3 md:grid-cols-3">
+              {aiResult.thinkingSteps.map((step, index) => (
+                <div
+                  key={`${step.stepTitle}-${index}`}
+                  className="flex flex-col justify-between gap-2 rounded-xl border border-border/70 bg-card/85 p-3 shadow-2xs"
+                >
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs font-bold tracking-tight text-foreground">
+                        {step.stepTitle}
+                      </span>
+                      {step.cueFromSentence ? (
+                        <span className="max-w-[140px] truncate rounded bg-muted px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground">
+                          «{step.cueFromSentence}»
+                        </span>
+                      ) : null}
+                    </div>
+                    <p className="text-xs leading-snug text-muted-foreground">
+                      {step.questionUk}
+                    </p>
+                  </div>
+
+                  <div className="space-y-1.5 pt-1">
+                    <Badge
+                      variant="outline"
+                      className="w-fit border-primary/35 bg-primary/12 text-xs font-semibold text-primary"
+                    >
+                      {step.decisionChip}
+                    </Badge>
+                    <p className="text-xs leading-snug text-foreground/85">
+                      {step.reasonUk}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {aiResult.ukTrapNote ? (
+              <div className="flex items-start gap-2 rounded-lg border border-amber-500/35 bg-amber-500/10 px-3 py-2 text-xs text-amber-800 dark:text-amber-200">
+                <AlertTriangle
+                  className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-600 dark:text-amber-400"
+                  aria-hidden="true"
+                />
+                <div>
+                  <span className="font-bold">Пастка української: </span>
+                  {aiResult.ukTrapNote}
+                </div>
+              </div>
+            ) : null}
+          </CardContent>
+        </Card>
+      ) : null}
 
       {/* ── ОСНОВНА РОБОЧА ПАНЕЛЬ ─────────────────────────────────────── */}
       <Card className="overflow-hidden border-border/70 bg-card/70 shadow-sm">
@@ -1674,7 +1913,18 @@ export function TenseDetectorClient({
                 >
                   <div className="mb-1.5 flex shrink-0 items-center justify-between gap-1.5">
                     <div className="flex min-w-0 flex-wrap items-center gap-1">
-                      {aiResult.isCorrect ? (
+                      {aiResult.inputLanguage === "uk" ? (
+                        <Badge
+                          variant="outline"
+                          className="border-sky-500/40 bg-sky-500/15 px-2 py-0 text-[11px] text-sky-700 dark:text-sky-300"
+                        >
+                          <Languages
+                            className="mr-1 h-3 w-3"
+                            aria-hidden="true"
+                          />
+                          UA → EN
+                        </Badge>
+                      ) : aiResult.isCorrect ? (
                         <Badge
                           variant="outline"
                           className="border-emerald-500/40 bg-emerald-500/15 px-2 py-0 text-[11px] text-emerald-700 dark:text-emerald-300"
@@ -1716,6 +1966,23 @@ export function TenseDetectorClient({
                       ) : null}
                     </div>
                     <div className="flex shrink-0 items-center gap-1">
+                      {aiResult.thinkingSteps && aiResult.thinkingSteps.length > 0 ? (
+                        <Button
+                          type="button"
+                          variant={showThinkingPanel ? "secondary" : "outline"}
+                          size="sm"
+                          className="h-6 px-2 text-[11px]"
+                          onClick={() => setShowThinkingPanel((prev) => !prev)}
+                        >
+                          <Lightbulb className="mr-1 h-3 w-3" aria-hidden="true" />
+                          Хід думок
+                          {showThinkingPanel ? (
+                            <ChevronUp className="ml-0.5 h-3 w-3" aria-hidden="true" />
+                          ) : (
+                            <ChevronDown className="ml-0.5 h-3 w-3" aria-hidden="true" />
+                          )}
+                        </Button>
+                      ) : null}
                       <Button
                         type="button"
                         variant="outline"
@@ -1736,7 +2003,10 @@ export function TenseDetectorClient({
                       </Button>
                       <button
                         type="button"
-                        onClick={() => setAiResult(null)}
+                        onClick={() => {
+                          setAiResult(null);
+                          setShowThinkingPanel(false);
+                        }}
                         aria-label="Сховати результат перевірки"
                         className={cn(
                           "flex h-6 w-6 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-background/70 hover:text-foreground",

@@ -24,7 +24,7 @@ import {
   FileText,
   LibraryBig,
   Loader2,
-  Clock,
+  Layers,
 } from "lucide-react";
 import { useAppI18n } from "@/components/providers/app-language-provider";
 import {
@@ -166,8 +166,8 @@ const NAV_ITEMS: NavItem[] = [
   },
   {
     labelKey: "tenseDetector",
-    href: "/tense-detector",
-    icon: Clock,
+    href: "/grammar-charts",
+    icon: Layers,
     roles: ["student", "tutor"],
   },
   // Admin items

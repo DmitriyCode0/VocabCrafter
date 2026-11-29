@@ -357,7 +357,7 @@ export default async function DashboardPage() {
         {role === "tutor" ? (
           <div className="flex flex-wrap items-center gap-2">
             <Button asChild variant="outline" size="sm">
-              <Link href="/tense-detector" prefetch={false}>
+              <Link href="/grammar-charts" prefetch={false}>
                 {messages.nav.tenseDetector}
               </Link>
             </Button>

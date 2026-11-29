@@ -1,20 +1,5 @@
-import { TenseDetectorClient } from "@/components/tense-detector/tense-detector-client";
-import { getAllowedTenseDetectorModes } from "@/lib/grammar/tense-detector-rollout";
-import { requireRole } from "@/lib/rbac/require-role";
-import type { Role } from "@/types/roles";
+import { redirect } from "next/navigation";
 
-export const dynamic = "force-dynamic";
-
-export default async function TenseDetectorPage() {
-  const { profile } = await requireRole("student", "tutor", "superadmin");
-  const role = profile.role as Role;
-  const allowedModes = getAllowedTenseDetectorModes(role);
-
-  return (
-    <TenseDetectorClient
-      allowedModes={allowedModes}
-      initialMode={allowedModes[0]}
-      viewerRole={role}
-    />
-  );
+export default function TenseDetectorRedirectPage() {
+  redirect("/grammar-charts");
 }
