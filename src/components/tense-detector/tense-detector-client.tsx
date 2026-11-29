@@ -85,7 +85,9 @@ import {
   type ReportedSentenceTemplate,
   type SentenceSegment,
 } from "@/lib/grammar/tense-detector-data";
+import { ALL_TENSE_DETECTOR_MODES } from "@/lib/grammar/tense-detector-rollout";
 import { cn } from "@/lib/utils";
+import type { Role } from "@/types/roles";
 
 interface AIAnalysisResult {
   isCorrect: boolean;
@@ -203,9 +205,25 @@ function HighlightedSegments({
   );
 }
 
-export function TenseDetectorClient() {
+export interface TenseDetectorClientProps {
+  allowedModes?: readonly DetectorMode[];
+  initialMode?: DetectorMode;
+  viewerRole?: Role;
+}
+
+export function TenseDetectorClient({
+  allowedModes = ALL_TENSE_DETECTOR_MODES,
+  initialMode,
+  viewerRole = "tutor",
+}: TenseDetectorClientProps = {}) {
   const reduceMotion = useReducedMotion();
-  const [mode, setMode] = useState<DetectorMode>("aspects");
+  const effectiveAllowedModes: readonly DetectorMode[] =
+    allowedModes.length > 0 ? allowedModes : (["aspects"] as const);
+  const safeInitialMode: DetectorMode =
+    initialMode && effectiveAllowedModes.includes(initialMode)
+      ? initialMode
+      : effectiveAllowedModes[0];
+  const [mode, setMode] = useState<DetectorMode>(safeInitialMode);
 
   // ── Aspects State (4 Aspect Selectors + Time on Graph) ───────────
   const [aspectTime, setAspectTime] = useState<AspectTime>("present");
@@ -745,8 +763,12 @@ export function TenseDetectorClient() {
   }
 
   function applyAIResultToGraph(result: AIAnalysisResult) {
-    setMode(result.detectedMode);
-    if (result.detectedMode === "aspects") {
+    const targetMode = effectiveAllowedModes.includes(result.detectedMode)
+      ? result.detectedMode
+      : effectiveAllowedModes[0];
+
+    setMode(targetMode);
+    if (targetMode === "aspects") {
       setManualUseCaseIndex(null);
       setAspectTime(result.time);
       setActiveAspect(
@@ -755,7 +777,7 @@ export function TenseDetectorClient() {
           result.isPerfect,
         ),
       );
-    } else if (result.detectedMode === "conditionals") {
+    } else if (targetMode === "conditionals") {
       const sanitized = sanitizeConditionalSlots(
         result.ifSlot,
         result.resultSlot,
@@ -765,7 +787,7 @@ export function TenseDetectorClient() {
       setCondIfSlot(sanitized.ifSlot);
       setCondResultSlot(sanitized.resultSlot);
       setCondPresentMode(result.presentMode);
-    } else if (result.detectedMode === "reported") {
+    } else if (targetMode === "reported") {
       setReportedCategory(result.reportedCategory ?? "statement");
       setReportedPerspective("reported");
       if (result.reportedForms) {
@@ -819,52 +841,62 @@ export function TenseDetectorClient() {
       }
 
       const result = payload as AIAnalysisResult;
-      setAiResult(result);
-      applyAIResultToGraph(result);
+      const targetMode = effectiveAllowedModes.includes(result.detectedMode)
+        ? result.detectedMode
+        : effectiveAllowedModes[0];
+      const clampedResult: AIAnalysisResult = {
+        ...result,
+        detectedMode: targetMode,
+      };
+      setAiResult(clampedResult);
+      applyAIResultToGraph(clampedResult);
 
       const uniqueId = `custom-${Date.now()}`;
-      if (result.detectedMode === "aspects" && result.aspectForms) {
+      if (targetMode === "aspects" && clampedResult.aspectForms) {
         const detectedAspect = resolveAspectType(
-          result.isStateVerb ? false : result.isContinuous,
-          result.isPerfect,
+          clampedResult.isStateVerb ? false : clampedResult.isContinuous,
+          clampedResult.isPerfect,
         );
-        const detectedCellKey = getAspectCellKey(result.time, detectedAspect);
+        const detectedCellKey = getAspectCellKey(
+          clampedResult.time,
+          detectedAspect,
+        );
         setCustomAspectSentence({
           id: uniqueId,
-          labelUk: result.shortLabelUk || "Речення на дошці",
+          labelUk: clampedResult.shortLabelUk || "Речення на дошці",
           isCustom: true,
-          isStateVerb: Boolean(result.isStateVerb),
+          isStateVerb: Boolean(clampedResult.isStateVerb),
           detectedCellKey,
-          detectedUseCaseIndex: result.detectedUseCaseIndex ?? null,
-          forms: result.aspectForms,
+          detectedUseCaseIndex: clampedResult.detectedUseCaseIndex ?? null,
+          forms: clampedResult.aspectForms,
         });
       } else if (
-        result.detectedMode === "conditionals" &&
-        result.conditionalForms
+        targetMode === "conditionals" &&
+        clampedResult.conditionalForms
       ) {
         setCustomCondSentence({
           id: uniqueId,
-          labelUk: result.shortLabelUk || "Речення на дошці",
+          labelUk: clampedResult.shortLabelUk || "Речення на дошці",
           isCustom: true,
-          forms: result.conditionalForms,
+          forms: clampedResult.conditionalForms,
         });
       } else if (
-        result.detectedMode === "reported" &&
-        result.reportedForms
+        targetMode === "reported" &&
+        clampedResult.reportedForms
       ) {
         setCustomReportedSentence({
           id: uniqueId,
-          labelUk: result.shortLabelUk || "Речення на дошці",
-          forms: result.reportedForms,
+          labelUk: clampedResult.shortLabelUk || "Речення на дошці",
+          forms: clampedResult.reportedForms,
         });
       } else if (
-        result.detectedMode === "passive" &&
-        result.passiveForms
+        targetMode === "passive" &&
+        clampedResult.passiveForms
       ) {
         setCustomPassiveSentence({
           id: uniqueId,
-          labelUk: result.shortLabelUk || "Речення на дошці",
-          forms: result.passiveForms,
+          labelUk: clampedResult.shortLabelUk || "Речення на дошці",
+          forms: clampedResult.passiveForms,
         });
       }
     } catch {
@@ -898,117 +930,132 @@ export function TenseDetectorClient() {
             variant="outline"
             className="border-primary/35 bg-primary/10 text-xs text-primary"
           >
-            Дошка викладача
+            {viewerRole === "student"
+              ? effectiveAllowedModes.length === 1 &&
+                effectiveAllowedModes[0] === "aspects"
+                ? "Аспекти (Часи)"
+                : "Інтерактивна дошка"
+              : "Дошка викладача"}
           </Badge>
         </div>
 
-        {/* Перемикач між Аспектами, Умовними реченнями та Непрямою мовою */}
-        <div
-          role="group"
-          aria-label="Режим інтерактивної дошки"
-          className="inline-flex flex-wrap rounded-xl border border-border/70 bg-card/70 p-1 shadow-xs"
-        >
-          <button
-            type="button"
-            aria-pressed={mode === "aspects"}
-            onClick={() => setMode("aspects")}
-            className={cn(
-              "relative inline-flex items-center rounded-lg px-3.5 py-1.5 text-sm font-semibold transition-colors",
-              FOCUS_RING_CLASS,
-              mode === "aspects"
-                ? "text-primary-foreground"
-                : "text-muted-foreground hover:text-foreground",
-            )}
+        {/* Перемикач між дозволеними режимами */}
+        {effectiveAllowedModes.length > 1 ? (
+          <div
+            role="group"
+            aria-label="Режим інтерактивної дошки"
+            className="inline-flex flex-wrap rounded-xl border border-border/70 bg-card/70 p-1 shadow-xs"
           >
-            {mode === "aspects" ? (
-              <motion.span
-                layoutId="detector-mode-pill"
-                transition={getSpringTransition(false, reduceMotion)}
-                aria-hidden="true"
-                className="absolute inset-0 rounded-lg bg-primary shadow-xs"
-              />
+            {effectiveAllowedModes.includes("aspects") ? (
+              <button
+                type="button"
+                aria-pressed={mode === "aspects"}
+                onClick={() => setMode("aspects")}
+                className={cn(
+                  "relative inline-flex items-center rounded-lg px-3.5 py-1.5 text-sm font-semibold transition-colors",
+                  FOCUS_RING_CLASS,
+                  mode === "aspects"
+                    ? "text-primary-foreground"
+                    : "text-muted-foreground hover:text-foreground",
+                )}
+              >
+                {mode === "aspects" ? (
+                  <motion.span
+                    layoutId="detector-mode-pill"
+                    transition={getSpringTransition(false, reduceMotion)}
+                    aria-hidden="true"
+                    className="absolute inset-0 rounded-lg bg-primary shadow-xs"
+                  />
+                ) : null}
+                <span className="relative z-10 inline-flex items-center gap-1.5">
+                  <Layers className="h-4 w-4" aria-hidden="true" />
+                  Аспекти (Часи)
+                </span>
+              </button>
             ) : null}
-            <span className="relative z-10 inline-flex items-center gap-1.5">
-              <Layers className="h-4 w-4" aria-hidden="true" />
-              Аспекти (Часи)
-            </span>
-          </button>
-          <button
-            type="button"
-            aria-pressed={mode === "conditionals"}
-            onClick={() => setMode("conditionals")}
-            className={cn(
-              "relative inline-flex items-center rounded-lg px-3.5 py-1.5 text-sm font-semibold transition-colors",
-              FOCUS_RING_CLASS,
-              mode === "conditionals"
-                ? "text-primary-foreground"
-                : "text-muted-foreground hover:text-foreground",
-            )}
-          >
-            {mode === "conditionals" ? (
-              <motion.span
-                layoutId="detector-mode-pill"
-                transition={getSpringTransition(false, reduceMotion)}
-                aria-hidden="true"
-                className="absolute inset-0 rounded-lg bg-primary shadow-xs"
-              />
+            {effectiveAllowedModes.includes("conditionals") ? (
+              <button
+                type="button"
+                aria-pressed={mode === "conditionals"}
+                onClick={() => setMode("conditionals")}
+                className={cn(
+                  "relative inline-flex items-center rounded-lg px-3.5 py-1.5 text-sm font-semibold transition-colors",
+                  FOCUS_RING_CLASS,
+                  mode === "conditionals"
+                    ? "text-primary-foreground"
+                    : "text-muted-foreground hover:text-foreground",
+                )}
+              >
+                {mode === "conditionals" ? (
+                  <motion.span
+                    layoutId="detector-mode-pill"
+                    transition={getSpringTransition(false, reduceMotion)}
+                    aria-hidden="true"
+                    className="absolute inset-0 rounded-lg bg-primary shadow-xs"
+                  />
+                ) : null}
+                <span className="relative z-10 inline-flex items-center gap-1.5">
+                  <GitBranch className="h-4 w-4" aria-hidden="true" />
+                  Умовні речення
+                </span>
+              </button>
             ) : null}
-            <span className="relative z-10 inline-flex items-center gap-1.5">
-              <GitBranch className="h-4 w-4" aria-hidden="true" />
-              Умовні речення
-            </span>
-          </button>
-          <button
-            type="button"
-            aria-pressed={mode === "reported"}
-            onClick={() => setMode("reported")}
-            className={cn(
-              "relative inline-flex items-center rounded-lg px-3.5 py-1.5 text-sm font-semibold transition-colors",
-              FOCUS_RING_CLASS,
-              mode === "reported"
-                ? "text-primary-foreground"
-                : "text-muted-foreground hover:text-foreground",
-            )}
-          >
-            {mode === "reported" ? (
-              <motion.span
-                layoutId="detector-mode-pill"
-                transition={getSpringTransition(false, reduceMotion)}
-                aria-hidden="true"
-                className="absolute inset-0 rounded-lg bg-primary shadow-xs"
-              />
+            {effectiveAllowedModes.includes("reported") ? (
+              <button
+                type="button"
+                aria-pressed={mode === "reported"}
+                onClick={() => setMode("reported")}
+                className={cn(
+                  "relative inline-flex items-center rounded-lg px-3.5 py-1.5 text-sm font-semibold transition-colors",
+                  FOCUS_RING_CLASS,
+                  mode === "reported"
+                    ? "text-primary-foreground"
+                    : "text-muted-foreground hover:text-foreground",
+                )}
+              >
+                {mode === "reported" ? (
+                  <motion.span
+                    layoutId="detector-mode-pill"
+                    transition={getSpringTransition(false, reduceMotion)}
+                    aria-hidden="true"
+                    className="absolute inset-0 rounded-lg bg-primary shadow-xs"
+                  />
+                ) : null}
+                <span className="relative z-10 inline-flex items-center gap-1.5">
+                  <MessageSquareQuote className="h-4 w-4" aria-hidden="true" />
+                  Непряма мова
+                </span>
+              </button>
             ) : null}
-            <span className="relative z-10 inline-flex items-center gap-1.5">
-              <MessageSquareQuote className="h-4 w-4" aria-hidden="true" />
-              Непряма мова
-            </span>
-          </button>
-          <button
-            type="button"
-            aria-pressed={mode === "passive"}
-            onClick={() => setMode("passive")}
-            className={cn(
-              "relative inline-flex items-center rounded-lg px-3.5 py-1.5 text-sm font-semibold transition-colors",
-              FOCUS_RING_CLASS,
-              mode === "passive"
-                ? "text-primary-foreground"
-                : "text-muted-foreground hover:text-foreground",
-            )}
-          >
-            {mode === "passive" ? (
-              <motion.span
-                layoutId="detector-mode-pill"
-                transition={getSpringTransition(false, reduceMotion)}
-                aria-hidden="true"
-                className="absolute inset-0 rounded-lg bg-primary shadow-xs"
-              />
+            {effectiveAllowedModes.includes("passive") ? (
+              <button
+                type="button"
+                aria-pressed={mode === "passive"}
+                onClick={() => setMode("passive")}
+                className={cn(
+                  "relative inline-flex items-center rounded-lg px-3.5 py-1.5 text-sm font-semibold transition-colors",
+                  FOCUS_RING_CLASS,
+                  mode === "passive"
+                    ? "text-primary-foreground"
+                    : "text-muted-foreground hover:text-foreground",
+                )}
+              >
+                {mode === "passive" ? (
+                  <motion.span
+                    layoutId="detector-mode-pill"
+                    transition={getSpringTransition(false, reduceMotion)}
+                    aria-hidden="true"
+                    className="absolute inset-0 rounded-lg bg-primary shadow-xs"
+                  />
+                ) : null}
+                <span className="relative z-10 inline-flex items-center gap-1.5">
+                  <ArrowLeftRight className="h-4 w-4" aria-hidden="true" />
+                  Пасивний стан
+                </span>
+              </button>
             ) : null}
-            <span className="relative z-10 inline-flex items-center gap-1.5">
-              <ArrowLeftRight className="h-4 w-4" aria-hidden="true" />
-              Пасивний стан
-            </span>
-          </button>
-        </div>
+          </div>
+        ) : null}
       </div>
 
       {/* ── Чистий рядок введення + AI-перевірка граматики ── */}

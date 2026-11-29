@@ -16,6 +16,12 @@ import {
   type ReportedCategory,
   type ReportedFormEntry,
 } from "@/lib/grammar/tense-detector-data";
+import {
+  ALL_TENSE_DETECTOR_MODES,
+  getAllowedTenseDetectorModes,
+} from "@/lib/grammar/tense-detector-rollout";
+import { isProfileApproved } from "@/lib/rbac/require-role";
+import type { Role } from "@/types/roles";
 
 const ASPECT_CELL_KEYS: readonly AspectCellKey[] = [
   "past_simple",
@@ -368,13 +374,19 @@ export async function POST(request: Request) {
 
     const { data: profile } = await supabase
       .from("profiles")
-      .select("role")
+      .select("role, approval_status")
       .eq("id", user.id)
       .single();
 
-    if (profile?.role !== "tutor" && profile?.role !== "superadmin") {
+    if (
+      !profile ||
+      !isProfileApproved(profile) ||
+      (profile.role !== "student" &&
+        profile.role !== "tutor" &&
+        profile.role !== "superadmin")
+    ) {
       return NextResponse.json(
-        { error: "Доступ лише для викладача" },
+        { error: "Доступ заборонено" },
         { status: 403 },
       );
     }
@@ -403,6 +415,16 @@ export async function POST(request: Request) {
     }
 
     const { sentence, preferredMode } = parsed.data;
+    const allowedModes = getAllowedTenseDetectorModes(profile.role as Role);
+    const effectivePreferredMode =
+      preferredMode && allowedModes.includes(preferredMode)
+        ? preferredMode
+        : allowedModes[0];
+    const modeRestrictionInstruction =
+      allowedModes.length < ALL_TENSE_DETECTOR_MODES.length
+        ? `\n\nALLOWED OUTPUT MODES: ${allowedModes.join(", ")}. You MUST set "detectedMode" to one of these allowed modes (${allowedModes.map((m) => `"${m}"`).join(", ")}) and ALWAYS populate the corresponding forms field (e.g., "aspectForms" with all 12 tense/aspect forms when "aspects"). Never select a mode outside ALLOWED OUTPUT MODES.`
+        : "";
+
     const useCasesGuide = ASPECT_CELL_KEYS.map(
       (cellKey) =>
         `- ${cellKey}: ${ASPECT_MATRIX_META[cellKey].useCasesUk
@@ -413,7 +435,7 @@ export async function POST(request: Request) {
     const prompt = `Analyze the following English sentence submitted by an English tutor or student on an interactive grammar whiteboard:
 
 INPUT SENTENCE: "${sentence}"
-CURRENT BOARD TAB: "${preferredMode ?? "aspects"}"
+CURRENT BOARD TAB: "${effectivePreferredMode}"${modeRestrictionInstruction}
 
 YOUR TASKS:
 1. Grammar & State Verb Check:
@@ -547,6 +569,9 @@ Respond ONLY with valid JSON matching this exact structure:
 
     await incrementAICalls(user.id);
 
+    const safeDetectedMode = allowedModes.includes(result.detectedMode)
+      ? result.detectedMode
+      : allowedModes[0];
     const normalizedCondSlots = sanitizeConditionalSlots(
       result.ifSlot,
       result.resultSlot,
@@ -559,7 +584,7 @@ Respond ONLY with valid JSON matching this exact structure:
     const cellUseCasesCount =
       ASPECT_MATRIX_META[detectedCellKey].useCasesUk.length;
     const validUseCaseIndex =
-      result.detectedMode === "aspects" &&
+      safeDetectedMode === "aspects" &&
       typeof result.detectedUseCaseIndex === "number" &&
       result.detectedUseCaseIndex >= 0 &&
       result.detectedUseCaseIndex < cellUseCasesCount
@@ -571,7 +596,7 @@ Respond ONLY with valid JSON matching this exact structure:
       originalSentence: sentence,
       correctedSentence: result.correctedSentence,
       shortLabelUk: result.shortLabelUk,
-      detectedMode: result.detectedMode,
+      detectedMode: safeDetectedMode,
       detectedTitle: result.detectedTitle,
       explanationUk: result.explanationUk,
       time: result.time,
@@ -585,7 +610,7 @@ Respond ONLY with valid JSON matching this exact structure:
       reportedCategory: result.reportedCategory,
       passiveCategory: result.passiveCategory,
       aspectForms:
-        result.detectedMode === "aspects"
+        safeDetectedMode === "aspects"
           ? normalizeAspectForms(
               result.aspectForms,
               result.correctedSentence,
@@ -593,21 +618,21 @@ Respond ONLY with valid JSON matching this exact structure:
             )
           : undefined,
       conditionalForms:
-        result.detectedMode === "conditionals"
+        safeDetectedMode === "conditionals"
           ? normalizeConditionalForms(
               result.conditionalForms,
               result.correctedSentence,
             )
           : undefined,
       reportedForms:
-        result.detectedMode === "reported"
+        safeDetectedMode === "reported"
           ? normalizeReportedForms(
               result.reportedForms,
               result.correctedSentence,
             )
           : undefined,
       passiveForms:
-        result.detectedMode === "passive"
+        safeDetectedMode === "passive"
           ? normalizePassiveForms(
               result.passiveForms,
               result.correctedSentence,

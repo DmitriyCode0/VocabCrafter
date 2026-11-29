@@ -168,7 +168,7 @@ const NAV_ITEMS: NavItem[] = [
     labelKey: "tenseDetector",
     href: "/tense-detector",
     icon: Clock,
-    roles: ["tutor"],
+    roles: ["student", "tutor"],
   },
   // Admin items
   {

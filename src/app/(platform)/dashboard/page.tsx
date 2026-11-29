@@ -20,6 +20,7 @@ import {
 } from "@/components/dashboard/skeletons";
 import type { StudentLessonBalanceItem } from "@/components/dashboard/student-google-meet-banner";
 import { StudentMobileGapFillLauncher } from "@/components/dashboard/student-mobile-gap-fill-launcher";
+import { TutorLiveClock } from "@/components/dashboard/tutor-live-clock";
 import { getGrammarTopicPromptCatalog } from "@/lib/grammar/prompt-overrides";
 import {
   listStudentTutorPlans,
@@ -324,7 +325,7 @@ export default async function DashboardPage() {
             : undefined
         }
       >
-        <div className="space-y-1">
+        <div className="space-y-1.5">
           <div className="flex flex-wrap items-center gap-2.5">
             <h1 className="text-2xl font-bold tracking-tight">
               {messages.dashboard.welcomeBack(displayName)}
@@ -346,6 +347,11 @@ export default async function DashboardPage() {
             {role === "superadmin" &&
               messages.dashboard.roleDescriptions.superadmin}
           </p>
+          {role === "tutor" ? (
+            <div className="pt-0.5">
+              <TutorLiveClock />
+            </div>
+          ) : null}
         </div>
 
         {role === "tutor" ? (
