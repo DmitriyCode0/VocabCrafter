@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  useEffect,
   useRef,
   useState,
   type FormEvent,
@@ -375,6 +376,32 @@ export function TenseDetectorClient({
   );
   const [customPrepSpotlight, setCustomPrepSpotlight] =
     useState<PrepositionsCustomSpotlight | null>(null);
+  const prepositionsChartRef = useRef<HTMLDivElement | null>(null);
+  const [prepAnalysisScrollTick, setPrepAnalysisScrollTick] = useState(0);
+
+  useEffect(() => {
+    if (prepAnalysisScrollTick === 0) return;
+
+    let frame1 = 0;
+    let frame2 = 0;
+    frame1 = requestAnimationFrame(() => {
+      frame2 = requestAnimationFrame(() => {
+        const target = prepositionsChartRef.current;
+        if (!target) return;
+        const fitsInViewport =
+          target.getBoundingClientRect().height <= window.innerHeight - 96;
+        target.scrollIntoView({
+          behavior: reduceMotion ? "auto" : "smooth",
+          block: fitsInViewport ? "center" : "end",
+        });
+      });
+    });
+
+    return () => {
+      cancelAnimationFrame(frame1);
+      cancelAnimationFrame(frame2);
+    };
+  }, [prepAnalysisScrollTick, reduceMotion]);
 
   // ── AI Sentence Helper State ─────────────────────────────────────
   const [inputSentence, setInputSentence] = useState("");
@@ -997,6 +1024,9 @@ export function TenseDetectorClient({
         Boolean(clampedResult.thinkingSteps?.length),
       );
       applyAIResultToGraph(clampedResult);
+      if (targetMode === "prepositions") {
+        setPrepAnalysisScrollTick((tick) => tick + 1);
+      }
 
       const uniqueId = `custom-${Date.now()}`;
       if (targetMode === "aspects" && clampedResult.aspectForms) {
@@ -4749,40 +4779,42 @@ export function TenseDetectorClient({
           ) : null}
 
           {mode === "prepositions" ? (
-            <PrepositionsChartView
-              activeTier={activePrepTier}
-              onSelectTier={(nextTier) => {
-                setCustomPrepSpotlight(null);
-                setFocusedPrepRuleId(null);
-                setActivePrepTier(nextTier);
-                if (nextTier === null) {
-                  setPrepAxisFilter("all");
-                }
-              }}
-              axisFilter={prepAxisFilter}
-              selectedRuleId={selectedPrepRuleId}
-              focusedRuleId={focusedPrepRuleId}
-              onSelectRule={(rule: PrepositionRuleItem) => {
-                setCustomPrepSpotlight(null);
-                if (focusedPrepRuleId === rule.id) {
+            <div ref={prepositionsChartRef} className="scroll-my-4">
+              <PrepositionsChartView
+                activeTier={activePrepTier}
+                onSelectTier={(nextTier) => {
+                  setCustomPrepSpotlight(null);
+                  setFocusedPrepRuleId(null);
+                  setActivePrepTier(nextTier);
+                  if (nextTier === null) {
+                    setPrepAxisFilter("all");
+                  }
+                }}
+                axisFilter={prepAxisFilter}
+                selectedRuleId={selectedPrepRuleId}
+                focusedRuleId={focusedPrepRuleId}
+                onSelectRule={(rule: PrepositionRuleItem) => {
+                  setCustomPrepSpotlight(null);
+                  if (focusedPrepRuleId === rule.id) {
+                    setFocusedPrepRuleId(null);
+                    setActivePrepTier(null);
+                    setPrepAxisFilter("all");
+                  } else {
+                    setSelectedPrepRuleId(rule.id);
+                    setFocusedPrepRuleId(rule.id);
+                    setActivePrepTier(rule.preposition);
+                    setPrepAxisFilter(rule.axis);
+                  }
+                }}
+                customSpotlight={customPrepSpotlight}
+                onClearCustomSpotlight={() => {
+                  setCustomPrepSpotlight(null);
                   setFocusedPrepRuleId(null);
                   setActivePrepTier(null);
                   setPrepAxisFilter("all");
-                } else {
-                  setSelectedPrepRuleId(rule.id);
-                  setFocusedPrepRuleId(rule.id);
-                  setActivePrepTier(rule.preposition);
-                  setPrepAxisFilter(rule.axis);
-                }
-              }}
-              customSpotlight={customPrepSpotlight}
-              onClearCustomSpotlight={() => {
-                setCustomPrepSpotlight(null);
-                setFocusedPrepRuleId(null);
-                setActivePrepTier(null);
-                setPrepAxisFilter("all");
-              }}
-            />
+                }}
+              />
+            </div>
           ) : null}
         </CardContent>
       </Card>

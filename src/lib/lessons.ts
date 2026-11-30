@@ -3,6 +3,7 @@ export const LESSON_BALANCE_CURRENCY = "UAH";
 export const LESSON_BALANCE_LOCALE = "uk-UA";
 export const ONE_TIME_LESSON_OPTION_VALUE = "one-time";
 export const ONE_TIME_LESSON_OPTION_LABEL = "one-time";
+export const MEET_TRANSCRIPTS_FEATURE_LAUNCH_DATE = "2026-11-27";
 
 export type LessonStatus = (typeof LESSON_STATUSES)[number];
 

@@ -22,6 +22,7 @@ import {
   Wallet,
 } from "lucide-react";
 import {
+  MEET_TRANSCRIPTS_FEATURE_LAUNCH_DATE,
   formatLessonCurrency,
   getLessonDisplayTitle,
   toLocalIsoDate,
@@ -289,7 +290,10 @@ export async function TutorDashboard({
 
   const unapprovedLessonIdSet = new Set<string>(unapprovedTranscriptLessonIds);
   for (const lesson of (completedLessonsData ?? []) as PastCompletedLessonRow[]) {
-    if (!approvedTranscriptLessonIds.has(lesson.id)) {
+    if (
+      lesson.lesson_date >= MEET_TRANSCRIPTS_FEATURE_LAUNCH_DATE &&
+      !approvedTranscriptLessonIds.has(lesson.id)
+    ) {
       unapprovedLessonIdSet.add(lesson.id);
     }
   }
