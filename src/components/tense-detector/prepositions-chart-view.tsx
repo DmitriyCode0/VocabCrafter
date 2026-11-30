@@ -30,6 +30,7 @@ interface PrepositionsChartViewProps {
   onSelectTier: (tier: PrepositionKey | null) => void;
   axisFilter: PrepositionAxisFilter;
   selectedRuleId: string | null;
+  focusedRuleId?: string | null;
   onSelectRule: (rule: PrepositionRuleItem) => void;
   customSpotlight?: PrepositionsCustomSpotlight | null;
   onClearCustomSpotlight?: () => void;
@@ -126,26 +127,22 @@ function renderHighlightedPrepositionSentence(
 
 function RuleRowButton({
   rule,
-  isSelected,
-  isMatchedByAI,
-  isTierDimmed,
-  isAxisDimmed,
+  isFocused,
+  isSelectedPreview,
+  isDimmed,
   align,
   onSelect,
 }: {
   rule: PrepositionRuleItem;
-  isSelected: boolean;
-  isMatchedByAI: boolean;
-  isTierDimmed: boolean;
-  isAxisDimmed: boolean;
+  isFocused: boolean;
+  isSelectedPreview: boolean;
+  isDimmed: boolean;
   align: "time" | "place";
   onSelect: (rule: PrepositionRuleItem) => void;
 }) {
   const styles = TIER_VISUAL_STYLES[rule.preposition];
   const isAnchor = Boolean(rule.isAnchor);
   const isException = Boolean(rule.isException);
-  const isHighlighted = isSelected || isMatchedByAI;
-  const isDimmed = (isTierDimmed || isAxisDimmed) && !isHighlighted;
 
   return (
     <button
@@ -153,15 +150,15 @@ function RuleRowButton({
       onClick={() => onSelect(rule)}
       className={cn(
         "group flex w-full items-center justify-between gap-2 rounded-lg border px-2.5 py-1 text-left text-xs transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-        isHighlighted
-          ? cn(
-              styles.ruleActiveBorder,
-              isMatchedByAI && "ring-1 ring-current/35",
-            )
-          : isAnchor
-            ? "border-primary/40 bg-primary/[0.06] text-foreground hover:bg-primary/10"
-            : "border-border/55 bg-background/60 hover:border-border hover:bg-accent/35",
-        isDimmed && (isAnchor ? "opacity-60 hover:opacity-90" : "opacity-45 hover:opacity-85"),
+        isFocused
+          ? cn(styles.ruleActiveBorder, "ring-1 ring-current/40 shadow-xs")
+          : isDimmed
+            ? "border-border/40 bg-background/30 opacity-30 grayscale-[65%] hover:opacity-85 hover:grayscale-0"
+            : isAnchor
+              ? "border-primary/40 bg-primary/[0.06] text-foreground hover:bg-primary/10"
+              : isSelectedPreview
+                ? "border-border bg-accent/30 text-foreground"
+                : "border-border/55 bg-background/60 hover:border-border hover:bg-accent/35",
       )}
     >
       {align === "time" ? (
@@ -173,7 +170,11 @@ function RuleRowButton({
                 aria-hidden="true"
               />
             ) : null}
-            <span className={cn((isAnchor || isHighlighted) && "text-foreground")}>
+            <span
+              className={cn(
+                ((isAnchor && !isDimmed) || isFocused) && "text-foreground",
+              )}
+            >
               {rule.categoryUk}
             </span>
             {isAnchor ? (
@@ -187,17 +188,41 @@ function RuleRowButton({
               </span>
             ) : null}
           </span>
-          <span className="mx-1 h-px min-w-[8px] flex-1 border-b border-dotted border-border/70" />
-          <span className="min-w-0 truncate font-mono text-[11px] text-muted-foreground group-hover:text-foreground">
+          <span
+            className={cn(
+              "mx-1 h-px min-w-[8px] flex-1 border-b border-dotted",
+              isFocused ? "border-current/35" : "border-border/70",
+            )}
+          />
+          <span
+            className={cn(
+              "min-w-0 truncate font-mono text-[11px] group-hover:text-foreground",
+              isFocused
+                ? "font-semibold text-foreground"
+                : "text-muted-foreground",
+            )}
+          >
             {rule.sampleEn}
           </span>
         </>
       ) : (
         <>
-          <span className="min-w-0 truncate font-mono text-[11px] font-medium text-muted-foreground group-hover:text-foreground">
+          <span
+            className={cn(
+              "min-w-0 truncate font-mono text-[11px] group-hover:text-foreground",
+              isFocused
+                ? "font-semibold text-foreground"
+                : "font-medium text-muted-foreground",
+            )}
+          >
             {rule.sampleEn}
           </span>
-          <span className="mx-1 h-px min-w-[8px] flex-1 border-b border-dotted border-border/70" />
+          <span
+            className={cn(
+              "mx-1 h-px min-w-[8px] flex-1 border-b border-dotted",
+              isFocused ? "border-current/35" : "border-border/70",
+            )}
+          />
           <span className="inline-flex shrink-0 items-center gap-1.5 text-right font-semibold text-muted-foreground group-hover:text-foreground">
             {isException ? (
               <span className="rounded border border-amber-500/35 bg-amber-500/12 px-1.5 py-0 text-[10px] font-medium text-amber-700 dark:text-amber-300">
@@ -209,7 +234,11 @@ function RuleRowButton({
                 Опора
               </span>
             ) : null}
-            <span className={cn((isAnchor || isHighlighted) && "text-foreground")}>
+            <span
+              className={cn(
+                ((isAnchor && !isDimmed) || isFocused) && "text-foreground",
+              )}
+            >
               {rule.categoryUk}
             </span>
             {isAnchor ? (
@@ -230,6 +259,7 @@ export function PrepositionsChartView({
   onSelectTier,
   axisFilter,
   selectedRuleId,
+  focusedRuleId = null,
   onSelectRule,
   customSpotlight,
   onClearCustomSpotlight,
@@ -245,13 +275,52 @@ export function PrepositionsChartView({
   const matchedRuleIdSet = new Set(customSpotlight?.matchedRuleIds ?? []);
   const matchedRules = allRules.filter((rule) => matchedRuleIdSet.has(rule.id));
 
+  const hasAIMatchedRules =
+    Boolean(customSpotlight) && matchedRules.length > 0;
+  const manualFocusedRule =
+    !customSpotlight && focusedRuleId
+      ? (allRules.find((rule) => rule.id === focusedRuleId) ?? null)
+      : null;
+  const isRuleFocusMode = hasAIMatchedRules || manualFocusedRule !== null;
+  const focusedRuleIdSet = hasAIMatchedRules
+    ? matchedRuleIdSet
+    : manualFocusedRule
+      ? new Set([manualFocusedRule.id])
+      : new Set<string>();
+
+  const focusedTierSet = new Set<PrepositionKey>(
+    hasAIMatchedRules
+      ? matchedRules.map((rule) => rule.preposition)
+      : customSpotlight
+        ? [customSpotlight.preposition]
+        : manualFocusedRule
+          ? [manualFocusedRule.preposition]
+          : activeTier !== null
+            ? [activeTier]
+            : [],
+  );
+  const hasTierFocus = focusedTierSet.size > 0;
+
+  const isTimeDimmed = hasAIMatchedRules
+    ? !matchedRules.some((rule) => rule.axis === "time")
+    : customSpotlight
+      ? customSpotlight.axis === "place"
+      : manualFocusedRule
+        ? manualFocusedRule.axis !== "time"
+        : axisFilter === "place";
+  const isPlaceDimmed = hasAIMatchedRules
+    ? !matchedRules.some((rule) => rule.axis === "place")
+    : customSpotlight
+      ? customSpotlight.axis === "time"
+      : manualFocusedRule
+        ? manualFocusedRule.axis !== "place"
+        : axisFilter === "time";
+  const hasAnyFocus = isRuleFocusMode || hasTierFocus || axisFilter !== "all";
+
   const spotlightPreposition =
     customSpotlight?.preposition ?? selectedRule.preposition;
   const spotlightSentence =
     customSpotlight?.sentenceTagged ?? selectedRule.exampleTagged;
-
-  const isTimeDimmed = axisFilter === "place";
-  const isPlaceDimmed = axisFilter === "time";
 
   return (
     <div className="space-y-4">
@@ -264,8 +333,10 @@ export function PrepositionsChartView({
       >
         <div
           className={cn(
-            "flex items-center justify-between rounded-lg border border-border/60 bg-background/50 px-3 py-2 transition-opacity",
-            isTimeDimmed && "opacity-45",
+            "flex items-center justify-between rounded-lg border border-border/60 bg-background/50 px-3 py-2 transition-all",
+            isTimeDimmed
+              ? "opacity-30 grayscale-[65%]"
+              : hasAnyFocus && "border-primary/40 bg-primary/[0.06]",
           )}
         >
           <div className="flex items-center gap-2">
@@ -288,8 +359,10 @@ export function PrepositionsChartView({
 
         <div
           className={cn(
-            "flex items-center justify-between rounded-lg border border-border/60 bg-background/50 px-3 py-2 transition-opacity",
-            isPlaceDimmed && "opacity-45",
+            "flex items-center justify-between rounded-lg border border-border/60 bg-background/50 px-3 py-2 transition-all",
+            isPlaceDimmed
+              ? "opacity-30 grayscale-[65%]"
+              : hasAnyFocus && "border-primary/40 bg-primary/[0.06]",
           )}
         >
           <span className="text-xs text-muted-foreground">Де?</span>
@@ -305,8 +378,8 @@ export function PrepositionsChartView({
       {/* Mobile / Tablet Stacked View */}
       <div className="space-y-2.5 lg:hidden">
         {PREPOSITION_TIERS.map((tier) => {
-          const isSpotlighted = activeTier === tier.key;
-          const isTierDimmed = activeTier !== null && activeTier !== tier.key;
+          const isTierInFocus = hasTierFocus && focusedTierSet.has(tier.key);
+          const isTierDimmed = hasTierFocus && !isTierInFocus;
           const visual = TIER_VISUAL_STYLES[tier.key];
 
           return (
@@ -317,14 +390,24 @@ export function PrepositionsChartView({
               <div className="flex justify-center">
                 <button
                   type="button"
-                  onClick={() => onSelectTier(isSpotlighted ? null : tier.key)}
-                  aria-pressed={isSpotlighted}
+                  onClick={() =>
+                    onSelectTier(
+                      isTierInFocus &&
+                        focusedTierSet.size === 1 &&
+                        !isRuleFocusMode
+                        ? null
+                        : tier.key,
+                    )
+                  }
+                  aria-pressed={isTierInFocus}
                   className={cn(
                     "flex flex-col items-center justify-center rounded-xl px-4 py-2.5 text-center transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                     visual.mobileWidthClass,
                     visual.funnelBg,
-                    isSpotlighted && visual.funnelActiveRing,
-                    isTierDimmed && "opacity-45 hover:opacity-80",
+                    isTierInFocus &&
+                      cn(visual.funnelActiveRing, "brightness-110"),
+                    isTierDimmed &&
+                      "grayscale opacity-30 hover:grayscale-0 hover:opacity-80",
                   )}
                 >
                   <span className="text-[11px] font-medium opacity-90">
@@ -338,45 +421,69 @@ export function PrepositionsChartView({
               </div>
 
               <div className="flex flex-col justify-center gap-1">
-                <div className="flex items-center gap-1.5 px-1 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                <div
+                  className={cn(
+                    "flex items-center gap-1.5 px-1 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground transition-opacity",
+                    (isTierDimmed || isTimeDimmed) && "opacity-40",
+                  )}
+                >
                   <Clock className="h-3 w-3" aria-hidden="true" />
                   <span>Час</span>
                 </div>
-                {tier.timeRules.map((rule) => (
-                  <RuleRowButton
-                    key={rule.id}
-                    rule={rule}
-                    isSelected={!customSpotlight && selectedRule.id === rule.id}
-                    isMatchedByAI={
-                      Boolean(customSpotlight) && matchedRuleIdSet.has(rule.id)
-                    }
-                    isTierDimmed={isTierDimmed}
-                    isAxisDimmed={isTimeDimmed}
-                    align="time"
-                    onSelect={onSelectRule}
-                  />
-                ))}
+                {tier.timeRules.map((rule) => {
+                  const isFocused = focusedRuleIdSet.has(rule.id);
+                  const isRowDimmed = isRuleFocusMode
+                    ? !isFocused
+                    : (hasTierFocus && !focusedTierSet.has(rule.preposition)) ||
+                      isTimeDimmed;
+                  const isSelectedPreview =
+                    !hasAnyFocus && selectedRule.id === rule.id;
+
+                  return (
+                    <RuleRowButton
+                      key={rule.id}
+                      rule={rule}
+                      isFocused={isFocused}
+                      isSelectedPreview={isSelectedPreview}
+                      isDimmed={isRowDimmed}
+                      align="time"
+                      onSelect={onSelectRule}
+                    />
+                  );
+                })}
               </div>
 
               <div className="flex flex-col justify-center gap-1">
-                <div className="flex items-center gap-1.5 px-1 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                <div
+                  className={cn(
+                    "flex items-center gap-1.5 px-1 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground transition-opacity",
+                    (isTierDimmed || isPlaceDimmed) && "opacity-40",
+                  )}
+                >
                   <MapPin className="h-3 w-3" aria-hidden="true" />
                   <span>Місце</span>
                 </div>
-                {tier.placeRules.map((rule) => (
-                  <RuleRowButton
-                    key={rule.id}
-                    rule={rule}
-                    isSelected={!customSpotlight && selectedRule.id === rule.id}
-                    isMatchedByAI={
-                      Boolean(customSpotlight) && matchedRuleIdSet.has(rule.id)
-                    }
-                    isTierDimmed={isTierDimmed}
-                    isAxisDimmed={isPlaceDimmed}
-                    align="place"
-                    onSelect={onSelectRule}
-                  />
-                ))}
+                {tier.placeRules.map((rule) => {
+                  const isFocused = focusedRuleIdSet.has(rule.id);
+                  const isRowDimmed = isRuleFocusMode
+                    ? !isFocused
+                    : (hasTierFocus && !focusedTierSet.has(rule.preposition)) ||
+                      isPlaceDimmed;
+                  const isSelectedPreview =
+                    !hasAnyFocus && selectedRule.id === rule.id;
+
+                  return (
+                    <RuleRowButton
+                      key={rule.id}
+                      rule={rule}
+                      isFocused={isFocused}
+                      isSelectedPreview={isSelectedPreview}
+                      isDimmed={isRowDimmed}
+                      align="place"
+                      onSelect={onSelectRule}
+                    />
+                  );
+                })}
               </div>
             </div>
           );
@@ -386,7 +493,6 @@ export function PrepositionsChartView({
       {/* Desktop Unified Inverted-Triangle View */}
       <div className={cn("hidden lg:grid lg:gap-x-4", DESKTOP_GRID_COLUMNS)}>
         {PREPOSITION_TIERS.map((tier, tierIndex) => {
-          const isTierDimmed = activeTier !== null && activeTier !== tier.key;
           const rowClass = ROW_START_CLASSES[tierIndex];
 
           return (
@@ -398,20 +504,27 @@ export function PrepositionsChartView({
                 tierIndex > 0 && "border-t border-border/35",
               )}
             >
-              {tier.timeRules.map((rule) => (
-                <RuleRowButton
-                  key={rule.id}
-                  rule={rule}
-                  isSelected={!customSpotlight && selectedRule.id === rule.id}
-                  isMatchedByAI={
-                    Boolean(customSpotlight) && matchedRuleIdSet.has(rule.id)
-                  }
-                  isTierDimmed={isTierDimmed}
-                  isAxisDimmed={isTimeDimmed}
-                  align="time"
-                  onSelect={onSelectRule}
-                />
-              ))}
+              {tier.timeRules.map((rule) => {
+                const isFocused = focusedRuleIdSet.has(rule.id);
+                const isRowDimmed = isRuleFocusMode
+                  ? !isFocused
+                  : (hasTierFocus && !focusedTierSet.has(rule.preposition)) ||
+                    isTimeDimmed;
+                const isSelectedPreview =
+                  !hasAnyFocus && selectedRule.id === rule.id;
+
+                return (
+                  <RuleRowButton
+                    key={rule.id}
+                    rule={rule}
+                    isFocused={isFocused}
+                    isSelectedPreview={isSelectedPreview}
+                    isDimmed={isRowDimmed}
+                    align="time"
+                    onSelect={onSelectRule}
+                  />
+                );
+              })}
             </div>
           );
         })}
@@ -422,8 +535,8 @@ export function PrepositionsChartView({
           className="col-start-2 row-start-1 row-span-3 grid grid-rows-subgrid overflow-hidden"
         >
           {PREPOSITION_TIERS.map((tier, tierIndex) => {
-            const isSpotlighted = activeTier === tier.key;
-            const isTierDimmed = activeTier !== null && activeTier !== tier.key;
+            const isTierInFocus = hasTierFocus && focusedTierSet.has(tier.key);
+            const isTierDimmed = hasTierFocus && !isTierInFocus;
             const visual = TIER_VISUAL_STYLES[tier.key];
             const isBottomTip = tier.key === "at";
 
@@ -431,8 +544,16 @@ export function PrepositionsChartView({
               <button
                 key={`funnel-${tier.key}`}
                 type="button"
-                onClick={() => onSelectTier(isSpotlighted ? null : tier.key)}
-                aria-pressed={isSpotlighted}
+                onClick={() =>
+                  onSelectTier(
+                    isTierInFocus &&
+                      focusedTierSet.size === 1 &&
+                      !isRuleFocusMode
+                      ? null
+                      : tier.key,
+                  )
+                }
+                aria-pressed={isTierInFocus}
                 className={cn(
                   "flex h-full w-full flex-col items-center px-6 text-center transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/80",
                   isBottomTip
@@ -440,7 +561,9 @@ export function PrepositionsChartView({
                     : "justify-center py-3",
                   tierIndex > 0 && "border-t border-background/25",
                   visual.funnelBg,
-                  isTierDimmed && "opacity-35 hover:opacity-80",
+                  isTierInFocus && "brightness-110",
+                  isTierDimmed &&
+                    "grayscale opacity-30 hover:grayscale-0 hover:opacity-80",
                 )}
               >
                 <span
@@ -473,7 +596,6 @@ export function PrepositionsChartView({
         </div>
 
         {PREPOSITION_TIERS.map((tier, tierIndex) => {
-          const isTierDimmed = activeTier !== null && activeTier !== tier.key;
           const rowClass = ROW_START_CLASSES[tierIndex];
 
           return (
@@ -485,20 +607,27 @@ export function PrepositionsChartView({
                 tierIndex > 0 && "border-t border-border/35",
               )}
             >
-              {tier.placeRules.map((rule) => (
-                <RuleRowButton
-                  key={rule.id}
-                  rule={rule}
-                  isSelected={!customSpotlight && selectedRule.id === rule.id}
-                  isMatchedByAI={
-                    Boolean(customSpotlight) && matchedRuleIdSet.has(rule.id)
-                  }
-                  isTierDimmed={isTierDimmed}
-                  isAxisDimmed={isPlaceDimmed}
-                  align="place"
-                  onSelect={onSelectRule}
-                />
-              ))}
+              {tier.placeRules.map((rule) => {
+                const isFocused = focusedRuleIdSet.has(rule.id);
+                const isRowDimmed = isRuleFocusMode
+                  ? !isFocused
+                  : (hasTierFocus && !focusedTierSet.has(rule.preposition)) ||
+                    isPlaceDimmed;
+                const isSelectedPreview =
+                  !hasAnyFocus && selectedRule.id === rule.id;
+
+                return (
+                  <RuleRowButton
+                    key={rule.id}
+                    rule={rule}
+                    isFocused={isFocused}
+                    isSelectedPreview={isSelectedPreview}
+                    isDimmed={isRowDimmed}
+                    align="place"
+                    onSelect={onSelectRule}
+                  />
+                );
+              })}
             </div>
           );
         })}

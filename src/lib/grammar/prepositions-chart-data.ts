@@ -16,7 +16,7 @@ export interface PrepositionRuleItem {
 }
 
 export const PREPOSITIONS_ANCHOR_RULE_UK =
-  "Опора ON: для часу — дні, для місця — вулиці. Загалом усе більше — IN, усе менше — AT.";
+  "Опора ON: для часу — дні й дати, для місця — вулиці. Усе що більше — IN, усе що менше — AT.";
 
 export interface PrepositionTierMeta {
   key: PrepositionKey;
@@ -260,6 +260,7 @@ export const PREPOSITION_TIERS: readonly PrepositionTierMeta[] = [
         exampleTagged: "The exam takes place [[on]] {{April 3rd}}.",
         noteUk:
           "Сам місяць — in April, але щойно додається число (April 3rd) — стає конкретним днем → ON.",
+        isAnchor: true,
       },
       {
         id: "on-time-specific-days",

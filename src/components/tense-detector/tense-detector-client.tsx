@@ -96,8 +96,8 @@ import {
   isThinkingPanelEnabledForMode,
 } from "@/lib/grammar/tense-detector-rollout";
 import {
+  ALL_PREPOSITION_RULES,
   PREPOSITIONS_ANCHOR_RULE_UK,
-  PREPOSITION_TIERS,
   getPrepositionTierMeta,
   type PrepositionAxisFilter,
   type PrepositionKey,
@@ -170,8 +170,9 @@ const UKRAINIAN_QUICK_EXAMPLES: Record<DetectorMode, string[]> = {
     "Я ненавиджу, коли зі мною так розмовляють",
   ],
   prepositions: [
-    "Ми зустрінемося о 8 ранку біля станції",
-    "Її день народження у неділю вранці, але ми поїдемо машиною",
+    "Зустрінемося в понеділок о 8 ранку біля станції",
+    "Курс почнеться через 2 тижні влітку",
+    "На картині є кіт, а на її поверхні — пил",
   ],
 };
 
@@ -368,6 +369,9 @@ export function TenseDetectorClient({
     useState<PrepositionAxisFilter>("all");
   const [selectedPrepRuleId, setSelectedPrepRuleId] = useState<string | null>(
     "in-time-parts-of-day",
+  );
+  const [focusedPrepRuleId, setFocusedPrepRuleId] = useState<string | null>(
+    null,
   );
   const [customPrepSpotlight, setCustomPrepSpotlight] =
     useState<PrepositionsCustomSpotlight | null>(null);
@@ -859,6 +863,7 @@ export function TenseDetectorClient({
       setActivePrepTier(null);
       setPrepAxisFilter("all");
       setSelectedPrepRuleId("in-time-parts-of-day");
+      setFocusedPrepRuleId(null);
       setCustomPrepSpotlight(null);
     }
   }
@@ -913,8 +918,27 @@ export function TenseDetectorClient({
       const choice = result.prepositionChoice ?? "in";
       const axis = result.prepositionAxis ?? "both";
       const matchedRuleIds = result.prepositionRuleIds ?? [];
+      const matchedRules = ALL_PREPOSITION_RULES.filter((rule) =>
+        matchedRuleIds.includes(rule.id),
+      );
+      const hasMatchedTime = matchedRules.some((rule) => rule.axis === "time");
+      const hasMatchedPlace = matchedRules.some(
+        (rule) => rule.axis === "place",
+      );
+      const derivedAxisFilter: PrepositionAxisFilter =
+        matchedRules.length > 0
+          ? hasMatchedTime && hasMatchedPlace
+            ? "all"
+            : hasMatchedTime
+              ? "time"
+              : "place"
+          : axis === "both"
+            ? "all"
+            : axis;
+
       setActivePrepTier(choice);
-      setPrepAxisFilter(axis === "both" ? "all" : axis);
+      setPrepAxisFilter(derivedAxisFilter);
+      setFocusedPrepRuleId(null);
       if (matchedRuleIds.length > 0) {
         setSelectedPrepRuleId(matchedRuleIds[0]);
       }
@@ -1721,114 +1745,31 @@ export function TenseDetectorClient({
                 })}
               </div>
             ) : mode === "prepositions" ? (
-              <div className="flex h-full min-h-0 flex-col justify-between gap-2 rounded-xl border border-border/60 bg-background/45 p-3 text-left lg:col-span-2">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div
-                    role="group"
-                    aria-label="Фокус рівня IN / ON / AT"
-                    className="flex flex-wrap items-center gap-1.5"
-                  >
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setActivePrepTier(null);
-                        setPrepAxisFilter("all");
-                      }}
-                      aria-pressed={activePrepTier === null}
-                      className={cn(
-                        "rounded-lg border px-2.5 py-1 text-xs font-semibold transition-colors",
-                        FOCUS_RING_CLASS,
-                        activePrepTier === null
-                          ? "border-primary bg-primary text-primary-foreground shadow-2xs"
-                          : "border-border/70 bg-card/70 text-muted-foreground hover:text-foreground",
-                      )}
-                    >
-                      Усі (IN · ON · AT)
-                    </button>
-                    {PREPOSITION_TIERS.map((tier) => {
-                      const isSelected = activePrepTier === tier.key;
-                      return (
-                        <button
-                          key={tier.key}
-                          type="button"
-                          onClick={() => {
-                            if (isSelected) {
-                              setActivePrepTier(null);
-                              setPrepAxisFilter("all");
-                            } else {
-                              setActivePrepTier(tier.key);
-                            }
-                          }}
-                          aria-pressed={isSelected}
-                          className={cn(
-                            "rounded-lg border px-2.5 py-1 text-xs font-bold transition-colors",
-                            FOCUS_RING_CLASS,
-                            isSelected
-                              ? tier.key === "in"
-                                ? "border-emerald-500/60 bg-emerald-500/20 text-emerald-700 dark:text-emerald-300"
-                                : tier.key === "on"
-                                  ? "border-rose-500/60 bg-rose-500/20 text-rose-700 dark:text-rose-300"
-                                  : "border-violet-500/60 bg-violet-500/20 text-violet-700 dark:text-violet-300"
-                              : "border-border/70 bg-card/70 text-muted-foreground hover:text-foreground",
-                          )}
-                        >
-                          {tier.label}
-                        </button>
-                      );
-                    })}
-                  </div>
-
-                  <div
-                    role="group"
-                    aria-label="Фільтр осі Час / Місце"
-                    className="inline-flex rounded-lg border border-border/70 bg-card/65 p-0.5"
-                  >
-                    {(
-                      [
-                        { key: "all", label: "Час + Місце" },
-                        { key: "time", label: "Час" },
-                        { key: "place", label: "Місце" },
-                      ] as const
-                    ).map((axis) => (
-                      <button
-                        key={axis.key}
-                        type="button"
-                        onClick={() => setPrepAxisFilter(axis.key)}
-                        aria-pressed={prepAxisFilter === axis.key}
-                        className={cn(
-                          "rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors",
-                          FOCUS_RING_CLASS,
-                          prepAxisFilter === axis.key
-                            ? "bg-primary text-primary-foreground shadow-2xs"
-                            : "text-muted-foreground hover:text-foreground",
-                        )}
-                      >
-                        {axis.label}
-                      </button>
-                    ))}
-                  </div>
+              <div
+                aria-label={PREPOSITIONS_ANCHOR_RULE_UK}
+                className="flex h-full min-h-0 items-center gap-3.5 rounded-xl border border-primary/45 bg-gradient-to-r from-primary/14 via-primary/8 to-card/70 px-4 py-3 text-left shadow-xs lg:col-span-2"
+              >
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-primary/35 bg-primary/15 text-primary shadow-2xs">
+                  <Anchor className="h-5 w-5" aria-hidden="true" />
                 </div>
-
-                <div className="flex items-center gap-2 rounded-lg border border-primary/30 bg-primary/10 px-2.5 py-1.5 text-xs text-foreground">
-                  <Anchor
-                    className="h-3.5 w-3.5 shrink-0 text-primary"
-                    aria-hidden="true"
-                  />
-                  <span className="leading-snug font-medium">
-                    {PREPOSITIONS_ANCHOR_RULE_UK}
-                  </span>
-                </div>
-
-                <div className="space-y-0.5">
-                  <p className="text-xs font-semibold text-foreground">
-                    {activePrepTierMeta
-                      ? `${activePrepTierMeta.label} — ${activePrepTierMeta.tierScopeUk} ${activePrepTierMeta.sizeUk}`
-                      : "Перевернута піраміда: від загального (IN) → до поверхні/дня (ON) → до точки (AT)"}
+                <div className="min-w-0 space-y-1">
+                  <p className="text-sm font-semibold leading-snug text-foreground sm:text-base">
+                    Опора{" "}
+                    <span className="mx-0.5 inline-flex items-center rounded-md border border-rose-500/45 bg-rose-500/20 px-1.5 py-0.5 text-xs font-extrabold uppercase tracking-wide text-rose-700 dark:text-rose-300">
+                      ON
+                    </span>
+                    : для часу — дні й дати, для місця — вулиці.
                   </p>
-                  <p className="line-clamp-1 text-xs leading-snug text-muted-foreground">
-                    {activePrepTierMeta
-                      ? activePrepTierMeta.summaryUk
-                      : "Натисніть будь-який прийменник або категорію зліва (Час) чи справа (Місце), щоб побачити приклади та винятки."}
+                  <p className="text-sm font-semibold leading-snug text-foreground sm:text-base">
+                    Усе що більше —{" "}
+                    <span className="mx-0.5 inline-flex items-center rounded-md border border-emerald-500/45 bg-emerald-500/20 px-1.5 py-0.5 text-xs font-extrabold uppercase tracking-wide text-emerald-700 dark:text-emerald-300">
+                      IN
+                    </span>
+                    , усе що менше —{" "}
+                    <span className="mx-0.5 inline-flex items-center rounded-md border border-violet-500/45 bg-violet-500/20 px-1.5 py-0.5 text-xs font-extrabold uppercase tracking-wide text-violet-700 dark:text-violet-300">
+                      AT
+                    </span>
+                    .
                   </p>
                 </div>
               </div>
@@ -4811,6 +4752,8 @@ export function TenseDetectorClient({
             <PrepositionsChartView
               activeTier={activePrepTier}
               onSelectTier={(nextTier) => {
+                setCustomPrepSpotlight(null);
+                setFocusedPrepRuleId(null);
                 setActivePrepTier(nextTier);
                 if (nextTier === null) {
                   setPrepAxisFilter("all");
@@ -4818,14 +4761,27 @@ export function TenseDetectorClient({
               }}
               axisFilter={prepAxisFilter}
               selectedRuleId={selectedPrepRuleId}
+              focusedRuleId={focusedPrepRuleId}
               onSelectRule={(rule: PrepositionRuleItem) => {
-                setSelectedPrepRuleId(rule.id);
-                setActivePrepTier(rule.preposition);
-                setPrepAxisFilter(rule.axis);
                 setCustomPrepSpotlight(null);
+                if (focusedPrepRuleId === rule.id) {
+                  setFocusedPrepRuleId(null);
+                  setActivePrepTier(null);
+                  setPrepAxisFilter("all");
+                } else {
+                  setSelectedPrepRuleId(rule.id);
+                  setFocusedPrepRuleId(rule.id);
+                  setActivePrepTier(rule.preposition);
+                  setPrepAxisFilter(rule.axis);
+                }
               }}
               customSpotlight={customPrepSpotlight}
-              onClearCustomSpotlight={() => setCustomPrepSpotlight(null)}
+              onClearCustomSpotlight={() => {
+                setCustomPrepSpotlight(null);
+                setFocusedPrepRuleId(null);
+                setActivePrepTier(null);
+                setPrepAxisFilter("all");
+              }}
             />
           ) : null}
         </CardContent>
