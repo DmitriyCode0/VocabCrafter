@@ -2,7 +2,13 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { BarChart3, CalendarDays, Loader2, Wallet } from "lucide-react";
+import {
+  BarChart3,
+  CalendarDays,
+  FileText,
+  Loader2,
+  Wallet,
+} from "lucide-react";
 import { useAppI18n } from "@/components/providers/app-language-provider";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { cn } from "@/lib/utils";
@@ -12,6 +18,7 @@ export type LessonsSection =
   | "schedule"
   | "classroom"
   | "performance"
+  | "transcripts"
   | "balance";
 
 interface LessonsSectionTabsProps {
@@ -42,6 +49,12 @@ export function LessonsSectionTabs({
             href: "/lessons/performance",
             label: messages.lessons.performanceTab,
             icon: BarChart3,
+          },
+          {
+            value: "transcripts" as const,
+            href: "/lessons/transcripts",
+            label: messages.lessons.transcriptsTab,
+            icon: FileText,
           },
           {
             value: "balance" as const,

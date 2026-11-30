@@ -853,6 +853,12 @@ const EN_MESSAGES = {
       passiveButtonNone: "Connect Student First",
       passiveButtonSingle: "Import Passive Vocabulary",
       passiveButtonMultiple: "Choose Student",
+      approveTranscriptsTitle: "Approve Transcripts",
+      approveTranscriptsDescription: (count: number) =>
+        `${count} ${count === 1 ? "lesson" : "lessons"} without an approved transcript yet.`,
+      approveTranscriptsDescriptionEmpty:
+        "All completed lesson transcripts are approved.",
+      approveTranscriptsButton: "Approve Transcripts",
       studentsTitle: "Students",
       enrolledStudents: "active students",
       viewStudentsButton: "View Students",
@@ -1141,11 +1147,14 @@ const EN_MESSAGES = {
       "Open a dedicated classroom for each active tutor-student connection and use it for ad-hoc live sessions.",
     balanceDescription:
       "Manage student lesson balances, top-ups, and lesson pricing in one place.",
+    transcriptsDescription:
+      "Review and approve Google Meet transcripts for lessons that have not been approved yet.",
     performanceDescription:
       "Tutor-only teaching analytics based on completed lessons from your schedule.",
     scheduleTab: "Schedule",
     classroomTab: "Classroom",
     balanceTab: "Balance",
+    transcriptsTab: "Transcripts",
     performanceTab: "Performance",
     tutorOnlyBadge: "Tutor only",
     performanceYearBadge: "Year performance",
@@ -2726,6 +2735,12 @@ const UK_MESSAGES: AppMessages = {
       passiveButtonNone: "Спершу під’єднайте студента",
       passiveButtonSingle: "Імпортувати пасивний словник",
       passiveButtonMultiple: "Обрати студента",
+      approveTranscriptsTitle: "Підтвердити транскрипти",
+      approveTranscriptsDescription: (count: number) =>
+        `${count} ${count === 1 ? "урок" : count >= 2 && count <= 4 ? "уроки" : "уроків"} ще без підтвердженого транскрипту.`,
+      approveTranscriptsDescriptionEmpty:
+        "Усі транскрипти завершених уроків підтверджено.",
+      approveTranscriptsButton: "Підтвердити транскрипти",
       studentsTitle: "Студенти",
       enrolledStudents: "активних студентів",
       viewStudentsButton: "Переглянути студентів",
@@ -3016,11 +3031,14 @@ const UK_MESSAGES: AppMessages = {
       "Відкривайте окрему classroom-кімнату для кожного активного підключення викладач-учень і використовуйте її для дзвінків поза розкладом.",
     balanceDescription:
       "Керуйте балансами учнів, поповненнями та вартістю уроків в одному місці.",
+    transcriptsDescription:
+      "Переглядайте та підтверджуйте транскрипти Google Meet для уроків, де їх ще не підтверджено.",
     performanceDescription:
       "Аналітика викладання для викладача на основі завершених уроків із вашого розкладу.",
     scheduleTab: "Розклад",
     classroomTab: "Classroom",
     balanceTab: "Баланс",
+    transcriptsTab: "Транскрипти",
     performanceTab: "Ефективність",
     tutorOnlyBadge: "Лише для викладача",
     performanceYearBadge: "Статистика року",

@@ -1,4 +1,3 @@
-import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import {
   Card,
@@ -14,17 +13,14 @@ import Link from "next/link";
 import {
   Activity,
   AlertTriangle,
-  BookMarked,
-  BookOpen,
   CheckCircle2,
   ClipboardList,
+  FileText,
   GraduationCap,
   MessageSquare,
   PlusCircle,
   Wallet,
 } from "lucide-react";
-import { fmtLimit } from "@/lib/plans";
-import { getPlan } from "@/lib/plans-server";
 import {
   formatLessonCurrency,
   getLessonDisplayTitle,
@@ -35,29 +31,21 @@ import {
   getTutorLessonBalanceSummaries,
 } from "@/lib/lessons-server";
 import {
-  TutorHomeworkActivityCard,
-  type StudentHomeworkSnapshotItem,
-} from "@/components/dashboard/tutor-homework-activity-card";
-import {
   TutorNextUpCard,
-  TutorUpcomingScheduleCard,
   type TutorDashboardLessonItem,
 } from "@/components/dashboard/tutor-next-up-cards";
 import { cn } from "@/lib/utils";
 import type { AppMessages } from "@/lib/i18n/messages";
 
-function pct(used: number, total: number) {
-  if (!isFinite(total) || total === 0) return 0;
-  return Math.min(100, Math.round((used / total) * 100));
-}
-
-function formatShortLessonDate(isoDate: string) {
-  const parsed = new Date(`${isoDate}T00:00:00`);
-  if (Number.isNaN(parsed.getTime())) return isoDate;
-  return new Intl.DateTimeFormat("en-GB", {
-    day: "2-digit",
-    month: "short",
-  }).format(parsed);
+function countPendingJsonItems(arr: unknown): number {
+  if (!Array.isArray(arr)) return 0;
+  return arr.filter(
+    (item) =>
+      typeof item === "object" &&
+      item !== null &&
+      "status" in item &&
+      item.status === "pending",
+  ).length;
 }
 
 interface UpcomingLessonRow {
@@ -80,10 +68,19 @@ interface UpcomingLessonRow {
 }
 
 interface PastCompletedLessonRow {
+  id: string;
   student_id: string | null;
   lesson_date: string;
   end_time: string | null;
   updated_at: string;
+}
+
+interface TranscriptStatusRow {
+  lesson_id: string;
+  analysis_status: string;
+  auto_applied_active: unknown;
+  auto_applied_passive: unknown;
+  learning_candidates: unknown;
 }
 
 interface StudentQuizAttemptRow {
@@ -95,16 +92,12 @@ interface StudentQuizAttemptRow {
 
 export async function TutorDashboard({
   userId,
-  planKey,
   messages,
 }: {
   userId: string;
-  planKey?: string | null;
   messages: AppMessages;
 }) {
-  const supabase = await createClient();
   const supabaseAdmin = createAdminClient();
-  const plan = await getPlan(planKey);
 
   const now = new Date();
   const yesterdayDate = new Date(
@@ -120,20 +113,16 @@ export async function TutorDashboard({
   );
   const nextWeekIso = toLocalIsoDate(nextWeekDate);
 
-  const monthStart = new Date();
-  monthStart.setDate(1);
-  monthStart.setHours(0, 0, 0, 0);
-
   const thirtyDaysAgo = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
   const sevenDaysAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
 
   const [
     ,
-    { count: monthlyQuizCount },
     { data: connections },
     allBalanceSummaries,
     { data: upcomingLessonsData },
     { data: completedLessonsData },
+    { data: transcriptRowsData },
   ] = await Promise.all([
     autoCompleteOverduePlannedLessons({
       tutorId: userId,
@@ -141,12 +130,6 @@ export async function TutorDashboard({
     }).catch((error) => {
       console.error("Failed to auto-complete overdue planned lessons:", error);
     }),
-    supabase
-      .from("quizzes")
-      .select("*", { count: "exact", head: true })
-      .eq("creator_id", userId)
-      .is("deleted_at", null)
-      .gte("created_at", monthStart.toISOString()),
     supabaseAdmin
       .from("tutor_students")
       .select(
@@ -170,12 +153,18 @@ export async function TutorDashboard({
       .limit(40),
     supabaseAdmin
       .from("tutor_student_lessons")
-      .select("student_id, lesson_date, end_time, updated_at")
+      .select("id, student_id, lesson_date, end_time, updated_at")
       .eq("tutor_id", userId)
       .eq("status", "completed")
       .not("student_id", "is", null)
       .order("lesson_date", { ascending: false })
       .order("end_time", { ascending: false }),
+    supabaseAdmin
+      .from("lesson_meet_transcripts")
+      .select(
+        "lesson_id, analysis_status, auto_applied_active, auto_applied_passive, learning_candidates",
+      )
+      .eq("tutor_id", userId),
   ]);
 
   const activeConnections = (connections ?? []).filter(
@@ -281,69 +270,64 @@ export async function TutorDashboard({
 
   const cc = messages.dashboard.tutor.commandCenter;
 
-  const studentHomeworkMetrics = activeConnections
-    .map((connection) => {
-      const profile = connection.student_profile as {
-        full_name: string | null;
-        email: string;
-      } | null;
-      const studentName = profile?.full_name || profile?.email || "Student";
-      const lastLesson = lastLessonByStudentId.get(connection.student_id);
-      const cutoffMs = lastLesson
-        ? lastLesson.cutoffMs
-        : sevenDaysAgo.getTime();
-      const studentAttempts = (
-        attemptsByStudentId.get(connection.student_id) ?? []
-      ).filter(
-        (attempt) => new Date(attempt.completed_at).getTime() > cutoffMs,
-      );
+  const approvedTranscriptLessonIds = new Set<string>();
+  const unapprovedTranscriptLessonIds = new Set<string>();
+  for (const row of (transcriptRowsData ?? []) as TranscriptStatusRow[]) {
+    const pendingReviewCount =
+      countPendingJsonItems(row.learning_candidates) +
+      countPendingJsonItems(row.auto_applied_active) +
+      countPendingJsonItems(row.auto_applied_passive);
+    if (
+      row.analysis_status === "learning_approved" &&
+      pendingReviewCount === 0
+    ) {
+      approvedTranscriptLessonIds.add(row.lesson_id);
+    } else {
+      unapprovedTranscriptLessonIds.add(row.lesson_id);
+    }
+  }
 
-      const scoredAttempts = studentAttempts.filter(
-        (attempt) =>
-          attempt.score !== null &&
-          attempt.max_score !== null &&
-          attempt.max_score > 0,
-      );
-      const weightedScoreSum = scoredAttempts.reduce(
-        (acc, item) => acc + ((item.score ?? 0) / (item.max_score ?? 1)) * 100,
-        0,
-      );
-      const avgScore =
-        scoredAttempts.length > 0
-          ? Math.round(weightedScoreSum / scoredAttempts.length)
-          : null;
+  const unapprovedLessonIdSet = new Set<string>(unapprovedTranscriptLessonIds);
+  for (const lesson of (completedLessonsData ?? []) as PastCompletedLessonRow[]) {
+    if (!approvedTranscriptLessonIds.has(lesson.id)) {
+      unapprovedLessonIdSet.add(lesson.id);
+    }
+  }
+  const unapprovedTranscriptLessonsCount = unapprovedLessonIdSet.size;
 
-      return {
-        snapshot: {
-          studentId: connection.student_id,
-          studentName,
-          lastLessonLabel: lastLesson
-            ? cc.lastLessonLabel(formatShortLessonDate(lastLesson.lessonDate))
-            : cc.noPastLessonLabel,
-          exercisesCount: studentAttempts.length,
-          avgScore,
-        } satisfies StudentHomeworkSnapshotItem,
-        weightedScoreSum,
-        scoredAttemptsCount: scoredAttempts.length,
-      };
-    })
-    .sort(
-      (left, right) =>
-        right.snapshot.exercisesCount - left.snapshot.exercisesCount ||
-        left.snapshot.studentName.localeCompare(
-          right.snapshot.studentName,
-          undefined,
-          { sensitivity: "base" },
-        ),
+  const studentHomeworkMetrics = activeConnections.map((connection) => {
+    const lastLesson = lastLessonByStudentId.get(connection.student_id);
+    const cutoffMs = lastLesson
+      ? lastLesson.cutoffMs
+      : sevenDaysAgo.getTime();
+    const studentAttempts = (
+      attemptsByStudentId.get(connection.student_id) ?? []
+    ).filter(
+      (attempt) => new Date(attempt.completed_at).getTime() > cutoffMs,
     );
 
-  const studentHomeworkSnapshots = studentHomeworkMetrics.map(
-    (entry) => entry.snapshot,
-  );
-  const studentsWithRecentPractice = studentHomeworkSnapshots.filter(
+    const scoredAttempts = studentAttempts.filter(
+      (attempt) =>
+        attempt.score !== null &&
+        attempt.max_score !== null &&
+        attempt.max_score > 0,
+    );
+    const weightedScoreSum = scoredAttempts.reduce(
+      (acc, item) => acc + ((item.score ?? 0) / (item.max_score ?? 1)) * 100,
+      0,
+    );
+
+    return {
+      exercisesCount: studentAttempts.length,
+      weightedScoreSum,
+      scoredAttemptsCount: scoredAttempts.length,
+    };
+  });
+
+  const studentsWithRecentPractice = studentHomeworkMetrics.filter(
     (item) => item.exercisesCount > 0,
   ).length;
-  const totalHomeworkExercises = studentHomeworkSnapshots.reduce(
+  const totalHomeworkExercises = studentHomeworkMetrics.reduce(
     (sum, item) => sum + item.exercisesCount,
     0,
   );
@@ -360,27 +344,6 @@ export async function TutorDashboard({
     totalScoredAttempts > 0
       ? Math.round(totalWeightedScore / totalScoredAttempts)
       : null;
-
-  const quizLimit = plan.quizzesPerMonth;
-  const quizPercentage = pct(monthlyQuizCount ?? 0, quizLimit);
-  const isQuizWarning = quizPercentage >= 80;
-  const isQuizOver = quizPercentage >= 100;
-  const passiveImportHref =
-    connectedStudentIds.length === 1
-      ? `/vocabulary?student=${connectedStudentIds[0]}`
-      : "/vocabulary";
-  const passiveImportDescription =
-    connectedStudentIds.length === 0
-      ? messages.dashboard.tutor.passiveDescriptionNone
-      : connectedStudentIds.length === 1
-        ? messages.dashboard.tutor.passiveDescriptionSingle
-        : messages.dashboard.tutor.passiveDescriptionMultiple;
-  const passiveImportButtonLabel =
-    connectedStudentIds.length === 0
-      ? messages.dashboard.tutor.passiveButtonNone
-      : connectedStudentIds.length === 1
-        ? messages.dashboard.tutor.passiveButtonSingle
-        : messages.dashboard.tutor.passiveButtonMultiple;
 
   const tutorI18n = messages.dashboard.tutor;
   const kpi = tutorI18n.kpi;
@@ -451,153 +414,102 @@ export async function TutorDashboard({
           </CardContent>
         </Card>
 
-        {/* KPI 4: Monthly Quizzes */}
-        <Card className="border-border/70 bg-card/70 shadow-xs">
+        {/* KPI 4: Low Balance Alerts */}
+        <Card
+          className={cn(
+            "shadow-xs",
+            lowBalanceStudents.length > 0
+              ? "border-amber-500/40 bg-amber-500/[0.06]"
+              : "border-border/70 bg-card/70",
+          )}
+        >
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-              {kpi.monthlyQuizzesTitle}
+              {cc.balanceAlertsTitle}
             </CardTitle>
-            <div className="flex h-7 w-7 items-center justify-center rounded-md bg-amber-500/10 text-amber-400">
-              <BookOpen className="h-3.5 w-3.5" />
+            <div
+              className={cn(
+                "flex h-7 w-7 items-center justify-center rounded-md",
+                lowBalanceStudents.length > 0
+                  ? "bg-amber-500/15 text-amber-500"
+                  : "bg-emerald-500/10 text-emerald-500",
+              )}
+            >
+              {lowBalanceStudents.length > 0 ? (
+                <AlertTriangle className="h-3.5 w-3.5" />
+              ) : (
+                <Wallet className="h-3.5 w-3.5" />
+              )}
             </div>
           </CardHeader>
           <CardContent className="space-y-1.5">
             <div className="flex items-baseline justify-between gap-2">
-              <div className="text-2xl font-bold tabular-nums">
-                {(monthlyQuizCount ?? 0).toLocaleString()}{" "}
-                <span className="text-sm font-normal text-muted-foreground">
-                  / {fmtLimit(quizLimit)}
-                </span>
-              </div>
-              <span className="text-[11px] text-muted-foreground">
-                {isFinite(quizLimit)
-                  ? tutorI18n.remainingThisMonth(
-                      Math.max(0, quizLimit - (monthlyQuizCount ?? 0)),
-                    )
-                  : tutorI18n.unlimited}
-              </span>
-            </div>
-            <div className="relative h-1.5 w-full overflow-hidden rounded-full bg-muted">
-              <div
-                className={cn(
-                  "h-full rounded-full transition-all",
-                  isQuizOver
-                    ? "bg-destructive"
-                    : isQuizWarning
-                      ? "bg-amber-500"
-                      : "bg-primary",
-                )}
-                style={{ width: `${Math.min(quizPercentage, 100)}%` }}
-              />
-            </div>
-          </CardContent>
-        </Card>
-      </div>
-
-      {/* Row 2: Compact Balance Status Strip */}
-      <div
-        className={cn(
-          "rounded-xl border px-4 py-3 shadow-xs transition-colors",
-          lowBalanceStudents.length > 0
-            ? "border-amber-500/35 bg-amber-500/[0.06]"
-            : "border-border/70 bg-card/60",
-        )}
-      >
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-start gap-3 sm:items-center">
-            <div
-              className={cn(
-                "flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border",
-                lowBalanceStudents.length > 0
-                  ? "border-amber-500/30 bg-amber-500/15 text-amber-500"
-                  : "border-emerald-500/30 bg-emerald-500/15 text-emerald-500",
-              )}
-            >
               {lowBalanceStudents.length > 0 ? (
-                <AlertTriangle className="h-4 w-4" />
-              ) : (
-                <Wallet className="h-4 w-4" />
-              )}
-            </div>
-
-            <div className="min-w-0 space-y-0.5">
-              <div className="flex flex-wrap items-center gap-2">
-                <h2 className="text-sm font-semibold tracking-tight">
-                  {cc.balanceAlertsTitle}
-                </h2>
-                {lowBalanceStudents.length > 0 ? (
-                  <Badge
-                    variant="destructive"
-                    className="gap-1.5 text-[11px]"
-                  >
+                <div className="flex items-center gap-2">
+                  <span className="text-2xl font-bold tabular-nums text-amber-500">
+                    {lowBalanceStudents.length}
+                  </span>
+                  <Badge variant="destructive" className="text-[11px]">
                     {tutorI18n.balanceBanner.alertBadge(
                       lowBalanceStudents.length,
                     )}
                   </Badge>
-                ) : (
+                </div>
+              ) : (
+                <Badge
+                  variant="outline"
+                  className="gap-1.5 border-emerald-500/30 bg-emerald-500/10 text-xs text-emerald-500"
+                >
+                  <CheckCircle2 className="h-3.5 w-3.5" />
+                  {tutorI18n.balanceBanner.healthyBadge}
+                </Badge>
+              )}
+              <Button
+                asChild
+                variant="outline"
+                size="sm"
+                className="h-7 shrink-0 px-2.5 text-xs"
+              >
+                <Link href="/lessons/balance" prefetch={false}>
+                  {cc.manageBalancesButton}
+                </Link>
+              </Button>
+            </div>
+            {lowBalanceStudents.length === 0 ? (
+              <p className="text-xs text-muted-foreground">
+                {cc.allBalancesHealthy}
+              </p>
+            ) : (
+              <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                {lowBalanceStudents.slice(0, 2).map((student) => (
+                  <Badge
+                    key={student.participantId}
+                    variant="outline"
+                    className="max-w-full border-amber-500/35 bg-background/70 px-2.5 py-1 text-xs font-medium"
+                  >
+                    <span className="truncate">{student.participantName}</span>
+                    <span className="mx-1 text-muted-foreground">·</span>
+                    <span className="text-amber-500 tabular-nums">
+                      {formatLessonCurrency(student.balanceCents)} (
+                      {cc.lessonsLeftBadge(student.lessonsLeft ?? 0)})
+                    </span>
+                  </Badge>
+                ))}
+                {lowBalanceStudents.length > 2 ? (
                   <Badge
                     variant="outline"
-                    className="gap-1.5 border-emerald-500/30 bg-emerald-500/10 text-[11px] text-emerald-500"
+                    className="border-amber-500/35 bg-background/70 px-2 py-1 text-xs font-medium text-amber-500"
                   >
-                    <CheckCircle2 className="h-3 w-3" />
-                    {tutorI18n.balanceBanner.healthyBadge}
+                    +{lowBalanceStudents.length - 2}
                   </Badge>
-                )}
+                ) : null}
               </div>
-
-              {lowBalanceStudents.length === 0 ? (
-                <p className="text-xs text-muted-foreground">
-                  {cc.allBalancesHealthy}
-                </p>
-              ) : (
-                <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                  {lowBalanceStudents.map((student) => (
-                    <Badge
-                      key={student.participantId}
-                      variant="outline"
-                      className="border-amber-500/30 bg-background/60 text-xs font-medium"
-                    >
-                      <span>{student.participantName}</span>
-                      <span className="mx-1 text-muted-foreground">·</span>
-                      <span className="text-amber-500 tabular-nums">
-                        {formatLessonCurrency(student.balanceCents)} (
-                        {cc.lessonsLeftBadge(student.lessonsLeft ?? 0)})
-                      </span>
-                    </Badge>
-                  ))}
-                </div>
-              )}
-            </div>
-          </div>
-
-          <Button
-            asChild
-            variant="outline"
-            size="sm"
-            className="shrink-0"
-          >
-            <Link href="/lessons/balance" prefetch={false}>
-              {cc.manageBalancesButton}
-            </Link>
-          </Button>
-        </div>
+            )}
+          </CardContent>
+        </Card>
       </div>
 
-      {/* Row 3: 2-Column Main Workspace */}
-      <div className="grid gap-4 lg:grid-cols-12">
-        {/* Left (5 cols): Today & Upcoming Lessons */}
-        <TutorUpcomingScheduleCard
-          lessons={serializedUpcomingLessons}
-          initialNowMs={initialNowMs}
-        />
-
-        {/* Right (7 cols): Activity Since Last Lesson with Filter Tabs */}
-        <div className="lg:col-span-7">
-          <TutorHomeworkActivityCard items={studentHomeworkSnapshots} />
-        </div>
-      </div>
-
-      {/* Row 4: 4 Compact Quick-Action Tiles */}
+      {/* Row 2: 4 Compact Quick-Action Tiles */}
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <Card
           data-tour-id="tutor-new-quiz"
@@ -656,36 +568,51 @@ export async function TutorDashboard({
         </Card>
 
         <Card
-          data-tour-id="tutor-passive-recognition"
+          data-tour-id="tutor-approve-transcripts"
           className="flex flex-col justify-between border-border/70 bg-card/70 shadow-xs"
         >
           <CardHeader className="pb-2">
             <div className="flex items-start gap-3">
-              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-400">
-                <BookMarked className="h-4 w-4" />
+              <div
+                className={cn(
+                  "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg",
+                  unapprovedTranscriptLessonsCount > 0
+                    ? "bg-amber-500/15 text-amber-500"
+                    : "bg-emerald-500/10 text-emerald-400",
+                )}
+              >
+                <FileText className="h-4 w-4" />
               </div>
               <div className="space-y-0.5">
-                <CardTitle className="text-sm font-semibold">
-                  {tutorI18n.passiveTitle}
-                </CardTitle>
+                <div className="flex items-center gap-2">
+                  <CardTitle className="text-sm font-semibold">
+                    {tutorI18n.approveTranscriptsTitle}
+                  </CardTitle>
+                  {unapprovedTranscriptLessonsCount > 0 ? (
+                    <Badge
+                      variant="secondary"
+                      className="text-[11px] tabular-nums"
+                    >
+                      {unapprovedTranscriptLessonsCount}
+                    </Badge>
+                  ) : null}
+                </div>
                 <CardDescription className="text-xs">
-                  {passiveImportDescription}
+                  {unapprovedTranscriptLessonsCount > 0
+                    ? tutorI18n.approveTranscriptsDescription(
+                        unapprovedTranscriptLessonsCount,
+                      )
+                    : tutorI18n.approveTranscriptsDescriptionEmpty}
                 </CardDescription>
               </div>
             </div>
           </CardHeader>
           <CardFooter className="pt-2">
-            {connectedStudentIds.length > 0 ? (
-              <Button asChild variant="outline" size="sm" className="w-full">
-                <Link href={passiveImportHref} prefetch={false}>
-                  {passiveImportButtonLabel}
-                </Link>
-              </Button>
-            ) : (
-              <Button variant="outline" size="sm" className="w-full" disabled>
-                {passiveImportButtonLabel}
-              </Button>
-            )}
+            <Button asChild variant="outline" size="sm" className="w-full">
+              <Link href="/lessons/transcripts" prefetch={false}>
+                {tutorI18n.approveTranscriptsButton}
+              </Link>
+            </Button>
           </CardFooter>
         </Card>
 

@@ -406,8 +406,8 @@ export function TenseDetectorClient({
     TIME_AXIS_OPTIONS[1];
   const clampedManualUseCaseIndex =
     manualUseCaseIndex !== null &&
-    manualUseCaseIndex >= 0 &&
-    manualUseCaseIndex < activeCellMeta.useCaseSpecs.length
+      manualUseCaseIndex >= 0 &&
+      manualUseCaseIndex < activeCellMeta.useCaseSpecs.length
       ? manualUseCaseIndex
       : null;
   const activeAspectTagged = (() => {
@@ -417,7 +417,7 @@ export function TenseDetectorClient({
         !(
           activeCellKey === customAspectSentence.detectedCellKey &&
           clampedManualUseCaseIndex ===
-            customAspectSentence.detectedUseCaseIndex
+          customAspectSentence.detectedUseCaseIndex
         )
       ) {
         return (
@@ -552,19 +552,19 @@ export function TenseDetectorClient({
   );
   const passiveBridgeParsed = activePassiveEntry.bridgeStepTagged
     ? parseTaggedSentence(
-        activePassiveEntry.bridgeStepTagged,
-        "emerald",
-        "sky",
-        "amber",
-      )
+      activePassiveEntry.bridgeStepTagged,
+      "emerald",
+      "sky",
+      "amber",
+    )
     : null;
   const passiveAltParsed = activePassiveEntry.altPassiveTagged
     ? parseTaggedSentence(
-        activePassiveEntry.altPassiveTagged,
-        "emerald",
-        "sky",
-        "amber",
-      )
+      activePassiveEntry.altPassiveTagged,
+      "emerald",
+      "sky",
+      "amber",
+    )
     : null;
 
   // ── Shared Smooth Spring Transitions ─────────────────────────────
@@ -993,8 +993,8 @@ export function TenseDetectorClient({
       setAiResult(clampedResult);
       setShowThinkingPanel(
         isThinkingPanelEnabledForMode(targetMode) &&
-          clampedResult.inputLanguage === "uk" &&
-          Boolean(clampedResult.thinkingSteps?.length),
+        clampedResult.inputLanguage === "uk" &&
+        Boolean(clampedResult.thinkingSteps?.length),
       );
       applyAIResultToGraph(clampedResult);
 
@@ -1295,11 +1295,11 @@ export function TenseDetectorClient({
                           reduceMotion
                             ? { duration: 0 }
                             : {
-                                type: "spring",
-                                stiffness: 460,
-                                damping: 26,
-                                mass: 0.6,
-                              }
+                              type: "spring",
+                              stiffness: 460,
+                              damping: 26,
+                              mass: 0.6,
+                            }
                         }
                         className={cn(
                           "flex h-8 w-8 items-center justify-center rounded-lg border border-primary/35 bg-primary/12 text-primary transition-colors hover:bg-primary/20 active:scale-95 disabled:pointer-events-none disabled:opacity-50",
@@ -1450,10 +1450,10 @@ export function TenseDetectorClient({
 
       {/* ── Візуальний хід думок (UA → EN помічник вибору граматики) ── */}
       {aiResult &&
-      isThinkingPanelEnabledForMode(aiResult.detectedMode) &&
-      aiResult.thinkingSteps &&
-      aiResult.thinkingSteps.length > 0 &&
-      showThinkingPanel ? (
+        isThinkingPanelEnabledForMode(aiResult.detectedMode) &&
+        aiResult.thinkingSteps &&
+        aiResult.thinkingSteps.length > 0 &&
+        showThinkingPanel ? (
         <Card className="border-primary/30 bg-primary/[0.03] shadow-xs">
           <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-2 border-b border-border/50 px-4 py-3 sm:px-5">
             <div className="flex flex-wrap items-center gap-2">
@@ -1803,9 +1803,9 @@ export function TenseDetectorClient({
                             "inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs transition-colors",
                             marker.isActive
                               ? cn(
-                                  MARKER_STYLES.sky.badge,
-                                  "font-semibold shadow-xs ring-1 ring-sky-400/40",
-                                )
+                                MARKER_STYLES.sky.badge,
+                                "font-semibold shadow-xs ring-1 ring-sky-400/40",
+                              )
                               : "border-border/60 bg-card/65 font-medium text-muted-foreground",
                           )}
                         >
@@ -2064,157 +2064,157 @@ export function TenseDetectorClient({
                   normalizeCompare(aiResult.originalSentence) !==
                   normalizeCompare(aiResult.correctedSentence);
                 return (
-                <div
-                  role="status"
-                  aria-live="polite"
-                  className="flex min-h-0 flex-1 flex-col"
-                >
-                  <div className="mb-1.5 flex shrink-0 items-center justify-between gap-1.5">
-                    <div className="flex min-w-0 flex-wrap items-center gap-1">
-                      {aiResult.inputLanguage === "uk" ? (
+                  <div
+                    role="status"
+                    aria-live="polite"
+                    className="flex min-h-0 flex-1 flex-col"
+                  >
+                    <div className="mb-1.5 flex shrink-0 items-center justify-between gap-1.5">
+                      <div className="flex min-w-0 flex-wrap items-center gap-1">
+                        {aiResult.inputLanguage === "uk" ? (
+                          <Badge
+                            variant="outline"
+                            className="border-sky-500/40 bg-sky-500/15 px-2 py-0 text-[11px] text-sky-700 dark:text-sky-300"
+                          >
+                            <Languages
+                              className="mr-1 h-3 w-3"
+                              aria-hidden="true"
+                            />
+                            UA → EN
+                          </Badge>
+                        ) : aiResult.isCorrect ? (
+                          <Badge
+                            variant="outline"
+                            className="border-emerald-500/40 bg-emerald-500/15 px-2 py-0 text-[11px] text-emerald-700 dark:text-emerald-300"
+                          >
+                            <CheckCircle2
+                              className="mr-1 h-3 w-3"
+                              aria-hidden="true"
+                            />
+                            {hasTransformedSentence
+                              ? "Правильно · Конвертовано"
+                              : "Правильно"}
+                          </Badge>
+                        ) : (
+                          <Badge
+                            variant="outline"
+                            className="border-amber-500/40 bg-amber-500/15 px-2 py-0 text-[11px] text-amber-700 dark:text-amber-300"
+                          >
+                            <AlertTriangle
+                              className="mr-1 h-3 w-3"
+                              aria-hidden="true"
+                            />
+                            Виправлено
+                          </Badge>
+                        )}
                         <Badge
-                          variant="outline"
-                          className="border-sky-500/40 bg-sky-500/15 px-2 py-0 text-[11px] text-sky-700 dark:text-sky-300"
+                          variant="secondary"
+                          className="px-2 py-0 font-mono text-[11px]"
                         >
-                          <Languages
-                            className="mr-1 h-3 w-3"
-                            aria-hidden="true"
-                          />
-                          UA → EN
+                          {aiResult.detectedTitle}
                         </Badge>
-                      ) : aiResult.isCorrect ? (
-                        <Badge
-                          variant="outline"
-                          className="border-emerald-500/40 bg-emerald-500/15 px-2 py-0 text-[11px] text-emerald-700 dark:text-emerald-300"
-                        >
-                          <CheckCircle2
-                            className="mr-1 h-3 w-3"
-                            aria-hidden="true"
-                          />
-                          {hasTransformedSentence
-                            ? "Правильно · Конвертовано"
-                            : "Правильно"}
-                        </Badge>
-                      ) : (
-                        <Badge
-                          variant="outline"
-                          className="border-amber-500/40 bg-amber-500/15 px-2 py-0 text-[11px] text-amber-700 dark:text-amber-300"
-                        >
-                          <AlertTriangle
-                            className="mr-1 h-3 w-3"
-                            aria-hidden="true"
-                          />
-                          Виправлено
-                        </Badge>
-                      )}
-                      <Badge
-                        variant="secondary"
-                        className="px-2 py-0 font-mono text-[11px]"
-                      >
-                        {aiResult.detectedTitle}
-                      </Badge>
-                      {aiResult.isStateVerb &&
-                      aiResult.detectedMode === "aspects" ? (
-                        <Badge
-                          variant="outline"
-                          className="border-amber-500/40 bg-amber-500/10 px-1.5 py-0 text-[10px] text-amber-700 dark:text-amber-300"
-                        >
-                          State verb
-                        </Badge>
-                      ) : null}
-                    </div>
-                    <div className="flex shrink-0 items-center gap-1">
-                      {isThinkingPanelEnabledForMode(aiResult.detectedMode) &&
-                      aiResult.thinkingSteps &&
-                      aiResult.thinkingSteps.length > 0 ? (
+                        {aiResult.isStateVerb &&
+                          aiResult.detectedMode === "aspects" ? (
+                          <Badge
+                            variant="outline"
+                            className="border-amber-500/40 bg-amber-500/10 px-1.5 py-0 text-[10px] text-amber-700 dark:text-amber-300"
+                          >
+                            State verb
+                          </Badge>
+                        ) : null}
+                      </div>
+                      <div className="flex shrink-0 items-center gap-1">
+                        {isThinkingPanelEnabledForMode(aiResult.detectedMode) &&
+                          aiResult.thinkingSteps &&
+                          aiResult.thinkingSteps.length > 0 ? (
+                          <Button
+                            type="button"
+                            variant={showThinkingPanel ? "secondary" : "outline"}
+                            size="sm"
+                            className="h-6 px-2 text-[11px]"
+                            onClick={() => setShowThinkingPanel((prev) => !prev)}
+                          >
+                            <Lightbulb className="mr-1 h-3 w-3" aria-hidden="true" />
+                            Хід думок
+                            {showThinkingPanel ? (
+                              <ChevronUp className="ml-0.5 h-3 w-3" aria-hidden="true" />
+                            ) : (
+                              <ChevronDown className="ml-0.5 h-3 w-3" aria-hidden="true" />
+                            )}
+                          </Button>
+                        ) : null}
                         <Button
                           type="button"
-                          variant={showThinkingPanel ? "secondary" : "outline"}
+                          variant="outline"
                           size="sm"
                           className="h-6 px-2 text-[11px]"
-                          onClick={() => setShowThinkingPanel((prev) => !prev)}
+                          onClick={() => applyAIResultToGraph(aiResult)}
+                          aria-label={
+                            aiResult.detectedMode === "passive" ||
+                              aiResult.detectedMode === "reported"
+                              ? "Показати розбір на дошці"
+                              : "Показати на графіку"
+                          }
                         >
-                          <Lightbulb className="mr-1 h-3 w-3" aria-hidden="true" />
-                          Хід думок
-                          {showThinkingPanel ? (
-                            <ChevronUp className="ml-0.5 h-3 w-3" aria-hidden="true" />
-                          ) : (
-                            <ChevronDown className="ml-0.5 h-3 w-3" aria-hidden="true" />
-                          )}
+                          {aiResult.detectedMode === "passive" ||
+                            aiResult.detectedMode === "reported"
+                            ? "До розбору"
+                            : "На графік"}
                         </Button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setAiResult(null);
+                            setShowThinkingPanel(false);
+                          }}
+                          aria-label="Сховати результат перевірки"
+                          className={cn(
+                            "flex h-6 w-6 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-background/70 hover:text-foreground",
+                            FOCUS_RING_CLASS,
+                          )}
+                          title="Сховати"
+                        >
+                          <X className="h-3.5 w-3.5" aria-hidden="true" />
+                        </button>
+                      </div>
+                    </div>
+                    <div className="min-h-0 flex-1 space-y-1.5 overflow-y-auto pr-0.5">
+                      {!aiResult.isCorrect ? (
+                        <div className="rounded-lg border border-border/60 bg-background/60 px-2.5 py-1 text-xs">
+                          <span className="text-muted-foreground line-through">
+                            {aiResult.originalSentence}
+                          </span>{" "}
+                          <span
+                            className="text-muted-foreground"
+                            aria-hidden="true"
+                          >
+                            →
+                          </span>{" "}
+                          <span className="font-semibold text-foreground">
+                            {aiResult.correctedSentence}
+                          </span>
+                        </div>
+                      ) : hasTransformedSentence ? (
+                        <div className="rounded-lg border border-emerald-500/30 bg-background/65 px-2.5 py-1 text-xs">
+                          <span className="text-muted-foreground">
+                            {aiResult.originalSentence}
+                          </span>{" "}
+                          <span
+                            className="text-emerald-600 dark:text-emerald-400"
+                            aria-hidden="true"
+                          >
+                            →
+                          </span>{" "}
+                          <span className="font-semibold text-foreground">
+                            {aiResult.correctedSentence}
+                          </span>
+                        </div>
                       ) : null}
-                      <Button
-                        type="button"
-                        variant="outline"
-                        size="sm"
-                        className="h-6 px-2 text-[11px]"
-                        onClick={() => applyAIResultToGraph(aiResult)}
-                        aria-label={
-                          aiResult.detectedMode === "passive" ||
-                          aiResult.detectedMode === "reported"
-                            ? "Показати розбір на дошці"
-                            : "Показати на графіку"
-                        }
-                      >
-                        {aiResult.detectedMode === "passive" ||
-                        aiResult.detectedMode === "reported"
-                          ? "До розбору"
-                          : "На графік"}
-                      </Button>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setAiResult(null);
-                          setShowThinkingPanel(false);
-                        }}
-                        aria-label="Сховати результат перевірки"
-                        className={cn(
-                          "flex h-6 w-6 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-background/70 hover:text-foreground",
-                          FOCUS_RING_CLASS,
-                        )}
-                        title="Сховати"
-                      >
-                        <X className="h-3.5 w-3.5" aria-hidden="true" />
-                      </button>
+                      <p className="text-xs leading-snug text-muted-foreground">
+                        {aiResult.explanationUk}
+                      </p>
                     </div>
                   </div>
-                  <div className="min-h-0 flex-1 space-y-1.5 overflow-y-auto pr-0.5">
-                    {!aiResult.isCorrect ? (
-                      <div className="rounded-lg border border-border/60 bg-background/60 px-2.5 py-1 text-xs">
-                        <span className="text-muted-foreground line-through">
-                          {aiResult.originalSentence}
-                        </span>{" "}
-                        <span
-                          className="text-muted-foreground"
-                          aria-hidden="true"
-                        >
-                          →
-                        </span>{" "}
-                        <span className="font-semibold text-foreground">
-                          {aiResult.correctedSentence}
-                        </span>
-                      </div>
-                    ) : hasTransformedSentence ? (
-                      <div className="rounded-lg border border-emerald-500/30 bg-background/65 px-2.5 py-1 text-xs">
-                        <span className="text-muted-foreground">
-                          {aiResult.originalSentence}
-                        </span>{" "}
-                        <span
-                          className="text-emerald-600 dark:text-emerald-400"
-                          aria-hidden="true"
-                        >
-                          →
-                        </span>{" "}
-                        <span className="font-semibold text-foreground">
-                          {aiResult.correctedSentence}
-                        </span>
-                      </div>
-                    ) : null}
-                    <p className="text-xs leading-snug text-muted-foreground">
-                      {aiResult.explanationUk}
-                    </p>
-                  </div>
-                </div>
                 );
               })() : (
                 <>
@@ -2490,9 +2490,9 @@ export function TenseDetectorClient({
                               reduceMotion
                                 ? false
                                 : {
-                                    opacity: 0,
-                                    x: `${(actionPct + cutoffPct) / 2 - 50}%`,
-                                  }
+                                  opacity: 0,
+                                  x: `${(actionPct + cutoffPct) / 2 - 50}%`,
+                                }
                             }
                             animate={{
                               opacity: 1,
@@ -2551,10 +2551,10 @@ export function TenseDetectorClient({
                               reduceMotion
                                 ? false
                                 : {
-                                    opacity: 0,
-                                    scale: 0.94,
-                                    x: `${(cutoffPct + actionPct) / 2 - 50}%`,
-                                  }
+                                  opacity: 0,
+                                  scale: 0.94,
+                                  x: `${(cutoffPct + actionPct) / 2 - 50}%`,
+                                }
                             }
                             animate={{
                               opacity: 1,
@@ -2594,9 +2594,9 @@ export function TenseDetectorClient({
                               reduceMotion
                                 ? false
                                 : {
-                                    opacity: 0,
-                                    x: `${(experienceStartPct + cutoffPct) / 2 - 50}%`,
-                                  }
+                                  opacity: 0,
+                                  x: `${(experienceStartPct + cutoffPct) / 2 - 50}%`,
+                                }
                             }
                             animate={{
                               opacity: 1,
@@ -2631,10 +2631,10 @@ export function TenseDetectorClient({
                               reduceMotion
                                 ? false
                                 : {
-                                    opacity: 0,
-                                    scale: 0.94,
-                                    x: `${(actionPct + cutoffPct) / 2 - 50}%`,
-                                  }
+                                  opacity: 0,
+                                  scale: 0.94,
+                                  x: `${(actionPct + cutoffPct) / 2 - 50}%`,
+                                }
                             }
                             animate={{
                               opacity: 1,
@@ -2697,11 +2697,11 @@ export function TenseDetectorClient({
 
                         {/* Підпис під початковою точкою ✕ для тривалості/стану ДО межі та життєвого досвіду */}
                         {isPerfect &&
-                        (isDurationUpToCutoff
-                          ? timelineLabels.durationOrStartLabel
-                          : isLifeExperience
-                            ? timelineLabels.primaryLabel
-                            : false) ? (
+                          (isDurationUpToCutoff
+                            ? timelineLabels.durationOrStartLabel
+                            : isLifeExperience
+                              ? timelineLabels.primaryLabel
+                              : false) ? (
                           <motion.div
                             key="perfect-action-label"
                             initial={
@@ -2758,10 +2758,10 @@ export function TenseDetectorClient({
                               reduceMotion
                                 ? false
                                 : {
-                                    opacity: 0,
-                                    scale: 0.94,
-                                    x: `${actionPct - 50}%`,
-                                  }
+                                  opacity: 0,
+                                  scale: 0.94,
+                                  x: `${actionPct - 50}%`,
+                                }
                             }
                             animate={{
                               opacity: 1,
@@ -2909,9 +2909,9 @@ export function TenseDetectorClient({
                               reduceMotion
                                 ? false
                                 : {
-                                    opacity: 0,
-                                    x: `${(actionPct + futureTargetPct) / 2 - 50}%`,
-                                  }
+                                  opacity: 0,
+                                  x: `${(actionPct + futureTargetPct) / 2 - 50}%`,
+                                }
                             }
                             animate={{
                               opacity: 1,
@@ -2969,9 +2969,9 @@ export function TenseDetectorClient({
                               reduceMotion
                                 ? false
                                 : {
-                                    opacity: 0,
-                                    x: `${(actionPct + futureTargetPct) / 2 - 50}%`,
-                                  }
+                                  opacity: 0,
+                                  x: `${(actionPct + futureTargetPct) / 2 - 50}%`,
+                                }
                             }
                             animate={{
                               opacity: 1,
@@ -3087,10 +3087,10 @@ export function TenseDetectorClient({
                                 reduceMotion
                                   ? false
                                   : {
-                                      opacity: 0,
-                                      scale: 0.94,
-                                      x: `${actionPct - 50}%`,
-                                    }
+                                    opacity: 0,
+                                    scale: 0.94,
+                                    x: `${actionPct - 50}%`,
+                                  }
                               }
                               animate={{
                                 opacity: 1,
@@ -3165,7 +3165,7 @@ export function TenseDetectorClient({
 
                             {/* Синій підпис короткої дії / моменту (коли не перекриває NOW) */}
                             {timelineLabels.secondaryLabel &&
-                            aspectTime !== "present" ? (
+                              aspectTime !== "present" ? (
                               <motion.div
                                 key="continuous-short-label"
                                 initial={
@@ -3201,10 +3201,10 @@ export function TenseDetectorClient({
                                 reduceMotion
                                   ? false
                                   : {
-                                      opacity: 0,
-                                      scale: 0.96,
-                                      x: `${actionPct - 50}%`,
-                                    }
+                                    opacity: 0,
+                                    scale: 0.96,
+                                    x: `${actionPct - 50}%`,
+                                  }
                               }
                               animate={{
                                 opacity: 1,
@@ -3239,10 +3239,10 @@ export function TenseDetectorClient({
                                 reduceMotion
                                   ? false
                                   : {
-                                      opacity: 0,
-                                      scale: 0.96,
-                                      x: `${actionPct - 50}%`,
-                                    }
+                                    opacity: 0,
+                                    scale: 0.96,
+                                    x: `${actionPct - 50}%`,
+                                  }
                               }
                               animate={{
                                 opacity: 1,
@@ -3282,10 +3282,10 @@ export function TenseDetectorClient({
                                 reduceMotion
                                   ? false
                                   : {
-                                      opacity: 0,
-                                      scale: 0.94,
-                                      x: `${actionPct - 50}%`,
-                                    }
+                                    opacity: 0,
+                                    scale: 0.94,
+                                    x: `${actionPct - 50}%`,
+                                  }
                               }
                               animate={{
                                 opacity: 1,
@@ -3332,7 +3332,7 @@ export function TenseDetectorClient({
                               </motion.div>
                             ) : null}
                             {timelineLabels.secondaryLabel &&
-                            aspectTime !== "present" ? (
+                              aspectTime !== "present" ? (
                               <motion.div
                                 key="aspect-duration-cue"
                                 initial={
@@ -3358,11 +3358,11 @@ export function TenseDetectorClient({
 
                         {/* ── Підпис для Simple / Single Fact / Developing Trend ── */}
                         {!isPerfect &&
-                        !isInterrupted &&
-                        !isPointInProgress &&
-                        !isParallelLong &&
-                        !isDurationSpan &&
-                        !isSequence ? (
+                          !isInterrupted &&
+                          !isPointInProgress &&
+                          !isParallelLong &&
+                          !isDurationSpan &&
+                          !isSequence ? (
                           <>
                             {timelineLabels.primaryLabel ? (
                               <motion.div
@@ -3387,8 +3387,8 @@ export function TenseDetectorClient({
                             ) : null}
 
                             {!isFutureLinked &&
-                            timelineLabels.secondaryLabel &&
-                            aspectTime !== "present" ? (
+                              timelineLabels.secondaryLabel &&
+                              aspectTime !== "present" ? (
                               <motion.div
                                 key="simple-secondary-cue"
                                 initial={
@@ -3471,10 +3471,10 @@ export function TenseDetectorClient({
                         style={{ left: `${nowPct}%` }}
                       >
                         {aspectTime === "present" &&
-                        (isPerfect ||
-                          isInterrupted ||
-                          isPointInProgress ||
-                          isDurationSpan)
+                          (isPerfect ||
+                            isInterrupted ||
+                            isPointInProgress ||
+                            isDurationSpan)
                           ? timelineLabels.cutoffLabel
                           : "NOW"}
                       </div>
@@ -3991,7 +3991,7 @@ export function TenseDetectorClient({
 
                   {/* Точка походження прямої мови */}
                   {activeReportedEntry.directSlot !==
-                  activeReportedEntry.reportedSlot ? (
+                    activeReportedEntry.reportedSlot ? (
                     <div
                       aria-hidden="true"
                       className="pointer-events-none absolute top-[90px] z-10 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center"
@@ -4004,7 +4004,7 @@ export function TenseDetectorClient({
                   {/* Дуга зсуву часу назад (Backshift) або статична підказка */}
                   <AnimatePresence initial={false}>
                     {activeReportedEntry.hasBackshift &&
-                    activeReportedEntry.directSlot !==
+                      activeReportedEntry.directSlot !==
                       activeReportedEntry.reportedSlot ? (
                       <motion.div
                         key={`rep-curve-${activeReportedEntry.directSlot}-${activeReportedEntry.reportedSlot}`}
@@ -4092,15 +4092,15 @@ export function TenseDetectorClient({
                         FOCUS_RING_CLASS,
                         reportedPerspective === "direct"
                           ? cn(
-                              MARKER_STYLES.sky.markerBg,
-                              MARKER_STYLES.sky.markerBorder,
-                              MARKER_STYLES.sky.ring,
-                            )
+                            MARKER_STYLES.sky.markerBg,
+                            MARKER_STYLES.sky.markerBorder,
+                            MARKER_STYLES.sky.ring,
+                          )
                           : cn(
-                              MARKER_STYLES.emerald.markerBg,
-                              MARKER_STYLES.emerald.markerBorder,
-                              MARKER_STYLES.emerald.ring,
-                            ),
+                            MARKER_STYLES.emerald.markerBg,
+                            MARKER_STYLES.emerald.markerBorder,
+                            MARKER_STYLES.emerald.ring,
+                          ),
                         draggingReportedMarker
                           ? "scale-115 cursor-grabbing shadow-lg"
                           : "cursor-grab",
@@ -4137,9 +4137,9 @@ export function TenseDetectorClient({
                           "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs transition-colors",
                           comp.isActive
                             ? cn(
-                                MARKER_STYLES[comp.color].badge,
-                                "font-semibold shadow-xs",
-                              )
+                              MARKER_STYLES[comp.color].badge,
+                              "font-semibold shadow-xs",
+                            )
                             : "border-border/60 bg-card/55 font-medium text-muted-foreground opacity-55",
                         )}
                       >

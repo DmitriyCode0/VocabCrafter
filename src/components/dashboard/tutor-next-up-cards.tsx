@@ -329,14 +329,14 @@ export function TutorNextUpCard({
                 </p>
               </div>
               {nextLesson.meetUrl || nextLesson.miroBoardUrl ? (
-                <div className="flex shrink-0 flex-col items-end gap-1.5">
+                <div className="flex w-[98px] shrink-0 flex-col gap-1.5">
                   {nextLesson.meetUrl ? (
                     <Button
                       asChild
                       variant={isImminent ? "default" : "outline"}
                       size="sm"
                       className={cn(
-                        "h-7 shrink-0 px-2.5 text-xs",
+                        "h-7 w-full px-2.5 text-xs",
                         isImminent
                           ? "bg-emerald-600 text-white hover:bg-emerald-500"
                           : "border-emerald-500/35 bg-emerald-500/10 text-emerald-700 hover:bg-emerald-500/20 dark:text-emerald-300",
@@ -346,9 +346,13 @@ export function TutorNextUpCard({
                         href={nextLesson.meetUrl}
                         target="_blank"
                         rel="noopener noreferrer"
+                        className="flex w-full items-center justify-between gap-1.5"
                       >
-                        <Video className="mr-1 h-3.5 w-3.5" />
-                        Meet
+                        <span className="inline-flex items-center gap-1.5">
+                          <Video className="h-3.5 w-3.5 shrink-0" />
+                          Meet
+                        </span>
+                        <ExternalLink className="h-2.5 w-2.5 shrink-0 opacity-70" />
                       </a>
                     </Button>
                   ) : null}
@@ -357,16 +361,19 @@ export function TutorNextUpCard({
                       asChild
                       variant="outline"
                       size="sm"
-                      className="h-7 shrink-0 border-amber-500/35 bg-amber-500/10 px-2.5 text-xs text-amber-800 hover:bg-amber-500/20 dark:text-amber-300"
+                      className="h-7 w-full border-amber-500/35 bg-amber-500/10 px-2.5 text-xs text-amber-800 hover:bg-amber-500/20 dark:text-amber-300"
                     >
                       <a
                         href={nextLesson.miroBoardUrl}
                         target="_blank"
                         rel="noopener noreferrer"
+                        className="flex w-full items-center justify-between gap-1.5"
                       >
-                        <Presentation className="mr-1 h-3.5 w-3.5" />
-                        Miro
-                        <ExternalLink className="ml-1 h-2.5 w-2.5 opacity-70" />
+                        <span className="inline-flex items-center gap-1.5">
+                          <Presentation className="h-3.5 w-3.5 shrink-0" />
+                          Miro
+                        </span>
+                        <ExternalLink className="h-2.5 w-2.5 shrink-0 opacity-70" />
                       </a>
                     </Button>
                   ) : null}

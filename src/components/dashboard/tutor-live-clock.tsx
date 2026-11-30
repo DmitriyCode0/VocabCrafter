@@ -93,11 +93,11 @@ export function TutorLiveClock() {
     return (
       <div
         aria-live="off"
-        className="inline-flex h-7 min-w-[210px] items-center gap-2 rounded-full border border-border/60 bg-card/70 px-3 text-xs text-muted-foreground shadow-2xs"
+        className="inline-flex items-center gap-2 text-xs text-muted-foreground"
       >
         <span className="h-1.5 w-1.5 rounded-full bg-emerald-500/60" />
         <Clock3 className="h-3.5 w-3.5 text-primary/70" />
-        <span className="font-semibold text-foreground/70 tabular-nums">
+        <span className="text-sm font-semibold text-foreground/70 tabular-nums">
           --:--:--
         </span>
       </div>
@@ -116,11 +116,11 @@ export function TutorLiveClock() {
     <div
       title={resolvedTimeZone}
       aria-live="off"
-      className="inline-flex h-7 items-center gap-2 rounded-full border border-border/60 bg-card/70 px-3 text-xs text-muted-foreground shadow-2xs"
+      className="inline-flex items-center gap-2 text-xs text-muted-foreground"
     >
       <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" />
       <Clock3 className="h-3.5 w-3.5 shrink-0 text-primary" />
-      <span className="font-semibold text-foreground tabular-nums">
+      <span className="text-sm font-semibold text-foreground tabular-nums">
         {timeText}
       </span>
       <span aria-hidden="true" className="text-border">
@@ -128,9 +128,14 @@ export function TutorLiveClock() {
       </span>
       <span className="whitespace-nowrap">{dateText}</span>
       {tzDisplay ? (
-        <span className="rounded bg-muted/70 px-1.5 py-0.5 text-[11px] font-medium text-foreground/80 whitespace-nowrap">
-          {tzDisplay}
-        </span>
+        <>
+          <span aria-hidden="true" className="text-border">
+            ·
+          </span>
+          <span className="whitespace-nowrap text-muted-foreground/85">
+            {tzDisplay}
+          </span>
+        </>
       ) : null}
     </div>
   );

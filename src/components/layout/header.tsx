@@ -14,6 +14,7 @@ import { NavLinks } from "./nav-links";
 import { HeaderThemeControls } from "./header-theme-controls";
 import { UserMenu } from "./user-menu";
 import { SiteAssistantButton } from "@/components/shared/site-assistant-button";
+import { TutorLiveClock } from "@/components/dashboard/tutor-live-clock";
 import type { Profile } from "@/types/database";
 import type { Role } from "@/types/roles";
 
@@ -70,6 +71,12 @@ export function Header({ profile, isApproved = true }: HeaderProps) {
           </SheetContent>
         </Sheet>
       )}
+
+      {!isStudent ? (
+        <div className="hidden items-center sm:flex">
+          <TutorLiveClock />
+        </div>
+      ) : null}
 
       <div className="flex-1" />
 

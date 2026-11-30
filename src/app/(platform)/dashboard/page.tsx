@@ -20,7 +20,6 @@ import {
 } from "@/components/dashboard/skeletons";
 import type { StudentLessonBalanceItem } from "@/components/dashboard/student-google-meet-banner";
 import { StudentMobileGapFillLauncher } from "@/components/dashboard/student-mobile-gap-fill-launcher";
-import { TutorLiveClock } from "@/components/dashboard/tutor-live-clock";
 import { getGrammarTopicPromptCatalog } from "@/lib/grammar/prompt-overrides";
 import {
   listStudentTutorPlans,
@@ -299,11 +298,7 @@ export default async function DashboardPage() {
 
     dashboardContent = (
       <Suspense fallback={<DashboardSkeleton />}>
-        <TutorDashboard
-          userId={user.id}
-          planKey={profile.plan}
-          messages={messages}
-        />
+        <TutorDashboard userId={user.id} messages={messages} />
       </Suspense>
     );
   } else if (role === "superadmin") {
@@ -349,11 +344,6 @@ export default async function DashboardPage() {
             {role === "superadmin" &&
               messages.dashboard.roleDescriptions.superadmin}
           </p>
-          {role === "tutor" ? (
-            <div className="pt-0.5">
-              <TutorLiveClock />
-            </div>
-          ) : null}
         </div>
 
         {role === "tutor" ? (
