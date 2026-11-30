@@ -15,6 +15,7 @@ import {
 } from "motion/react";
 import {
   AlertTriangle,
+  Anchor,
   ArrowLeft,
   ArrowLeftRight,
   ArrowRight,
@@ -30,6 +31,7 @@ import {
   Link2,
   Link2Off,
   Loader2,
+  MapPin,
   MessageSquareQuote,
   RotateCcw,
   Sparkles,
@@ -89,7 +91,22 @@ import {
   type ReportedSentenceTemplate,
   type SentenceSegment,
 } from "@/lib/grammar/tense-detector-data";
-import { ALL_TENSE_DETECTOR_MODES } from "@/lib/grammar/tense-detector-rollout";
+import {
+  ALL_TENSE_DETECTOR_MODES,
+  isThinkingPanelEnabledForMode,
+} from "@/lib/grammar/tense-detector-rollout";
+import {
+  PREPOSITIONS_ANCHOR_RULE_UK,
+  PREPOSITION_TIERS,
+  getPrepositionTierMeta,
+  type PrepositionAxisFilter,
+  type PrepositionKey,
+  type PrepositionRuleItem,
+} from "@/lib/grammar/prepositions-chart-data";
+import {
+  PrepositionsChartView,
+  type PrepositionsCustomSpotlight,
+} from "@/components/tense-detector/prepositions-chart-view";
 import { cn } from "@/lib/utils";
 import type { Role } from "@/types/roles";
 
@@ -128,6 +145,11 @@ interface AIAnalysisResult {
   conditionalForms?: Record<ConditionalVariantKey, string>;
   reportedForms?: Record<ReportedCategory, ReportedFormEntry>;
   passiveForms?: Record<PassiveCategory, PassiveFormEntry>;
+  prepositionChoice?: PrepositionKey;
+  prepositionAxis?: "time" | "place" | "both";
+  prepositionRuleIds?: string[];
+  prepositionExampleTagged?: string | null;
+  prepositionContrastNoteUk?: string | null;
 }
 
 const UKRAINIAN_QUICK_EXAMPLES: Record<DetectorMode, string[]> = {
@@ -147,6 +169,10 @@ const UKRAINIAN_QUICK_EXAMPLES: Record<DetectorMode, string[]> = {
     "Я хочу, щоб мені сказали правду",
     "Я ненавиджу, коли зі мною так розмовляють",
   ],
+  prepositions: [
+    "Ми зустрінемося о 8 ранку біля станції",
+    "Її день народження у неділю вранці, але ми поїдемо машиною",
+  ],
 };
 
 const MODE_LABELS_UK: Record<DetectorMode, string> = {
@@ -154,6 +180,7 @@ const MODE_LABELS_UK: Record<DetectorMode, string> = {
   conditionals: "Умовні речення",
   reported: "Непряма мова",
   passive: "Пасивний стан",
+  prepositions: "IN / ON / AT",
 };
 
 function detectUkrainianText(text: string): boolean {
@@ -332,6 +359,18 @@ export function TenseDetectorClient({
     useState<PassiveSentenceTemplate | null>(null);
   const [draggingPassiveMarker, setDraggingPassiveMarker] = useState(false);
   const passiveTrackRef = useRef<HTMLDivElement | null>(null);
+
+  // ── Prepositions IN / ON / AT State ──────────────────────────────
+  const [activePrepTier, setActivePrepTier] = useState<PrepositionKey | null>(
+    null,
+  );
+  const [prepAxisFilter, setPrepAxisFilter] =
+    useState<PrepositionAxisFilter>("all");
+  const [selectedPrepRuleId, setSelectedPrepRuleId] = useState<string | null>(
+    "in-time-parts-of-day",
+  );
+  const [customPrepSpotlight, setCustomPrepSpotlight] =
+    useState<PrepositionsCustomSpotlight | null>(null);
 
   // ── AI Sentence Helper State ─────────────────────────────────────
   const [inputSentence, setInputSentence] = useState("");
@@ -805,7 +844,7 @@ export function TenseDetectorClient({
         imperative: "imp_pos",
       });
       setReportedPerspective("reported");
-    } else {
+    } else if (mode === "passive") {
       setCustomPassiveSentence(null);
       setPassiveCategory("basic");
       setSelectedPassivePresetIds({
@@ -816,6 +855,11 @@ export function TenseDetectorClient({
       });
       setPassiveFocus("passive");
       setPassiveStep(3);
+    } else {
+      setActivePrepTier(null);
+      setPrepAxisFilter("all");
+      setSelectedPrepRuleId("in-time-parts-of-day");
+      setCustomPrepSpotlight(null);
     }
   }
 
@@ -854,7 +898,7 @@ export function TenseDetectorClient({
           forms: result.reportedForms,
         });
       }
-    } else {
+    } else if (targetMode === "passive") {
       setPassiveCategory(result.passiveCategory ?? "basic");
       setPassiveFocus("passive");
       setPassiveStep(3);
@@ -865,6 +909,24 @@ export function TenseDetectorClient({
           forms: result.passiveForms,
         });
       }
+    } else {
+      const choice = result.prepositionChoice ?? "in";
+      const axis = result.prepositionAxis ?? "both";
+      const matchedRuleIds = result.prepositionRuleIds ?? [];
+      setActivePrepTier(choice);
+      setPrepAxisFilter(axis === "both" ? "all" : axis);
+      if (matchedRuleIds.length > 0) {
+        setSelectedPrepRuleId(matchedRuleIds[0]);
+      }
+      setCustomPrepSpotlight({
+        preposition: choice,
+        axis,
+        matchedRuleIds,
+        sentenceTagged:
+          result.prepositionExampleTagged || result.correctedSentence,
+        labelUk: result.shortLabelUk || "Приклад на дошці",
+        contrastNoteUk: result.prepositionContrastNoteUk ?? result.explanationUk,
+      });
     }
   }
 
@@ -906,7 +968,8 @@ export function TenseDetectorClient({
       };
       setAiResult(clampedResult);
       setShowThinkingPanel(
-        clampedResult.inputLanguage === "uk" &&
+        isThinkingPanelEnabledForMode(targetMode) &&
+          clampedResult.inputLanguage === "uk" &&
           Boolean(clampedResult.thinkingSteps?.length),
       );
       applyAIResultToGraph(clampedResult);
@@ -971,6 +1034,10 @@ export function TenseDetectorClient({
     void submitSentenceForAnalysis(inputSentence);
   }
 
+  const activePrepTierMeta = activePrepTier
+    ? getPrepositionTierMeta(activePrepTier)
+    : null;
+
   const activeStructureFormula =
     mode === "aspects"
       ? activeCellMeta.formula
@@ -978,7 +1045,11 @@ export function TenseDetectorClient({
         ? activeCondMeta.formula
         : mode === "reported"
           ? activeReportedCategoryMeta.formula
-          : activePassiveCategoryMeta.structureFormula;
+          : mode === "passive"
+            ? activePassiveCategoryMeta.structureFormula
+            : activePrepTierMeta
+              ? activePrepTierMeta.formulaSummary
+              : "IN (Загальне) → ON (Опора) → AT (Точка)";
 
   const condIfPosMeta = CONDITIONAL_POSITIONS[condIfSlot];
   const condResultPosMeta = CONDITIONAL_POSITIONS[condResultSlot];
@@ -1119,6 +1190,33 @@ export function TenseDetectorClient({
                 </span>
               </button>
             ) : null}
+            {effectiveAllowedModes.includes("prepositions") ? (
+              <button
+                type="button"
+                aria-pressed={mode === "prepositions"}
+                onClick={() => handleSelectMode("prepositions")}
+                className={cn(
+                  "relative inline-flex items-center rounded-lg px-3.5 py-1.5 text-sm font-semibold transition-colors",
+                  FOCUS_RING_CLASS,
+                  mode === "prepositions"
+                    ? "text-primary-foreground"
+                    : "text-muted-foreground hover:text-foreground",
+                )}
+              >
+                {mode === "prepositions" ? (
+                  <motion.span
+                    layoutId="detector-mode-pill"
+                    transition={getSpringTransition(false, reduceMotion)}
+                    aria-hidden="true"
+                    className="absolute inset-0 rounded-lg bg-primary shadow-xs"
+                  />
+                ) : null}
+                <span className="relative z-10 inline-flex items-center gap-1.5">
+                  <MapPin className="h-4 w-4" aria-hidden="true" />
+                  IN / ON / AT
+                </span>
+              </button>
+            ) : null}
           </div>
         ) : null}
       </div>
@@ -1225,7 +1323,9 @@ export function TenseDetectorClient({
                         ? "Введіть речення українською (напр. Вона запитала мене...) або англійською..."
                         : mode === "passive"
                           ? "Введіть пасив чи кальку українською (напр. Я хочу, щоб мені сказали...) або англійською..."
-                          : "Введіть речення українською (щоб обрати час) або англійською (для перевірки)..."
+                          : mode === "prepositions"
+                            ? "Введіть речення з часом або місцем українською чи англійською (напр. о 8 ранку біля станції)..."
+                            : "Введіть речення українською (щоб обрати час) або англійською (для перевірки)..."
                   }
                   className={cn(
                     "h-11 bg-card pl-11 text-sm shadow-xs sm:text-base",
@@ -1326,6 +1426,7 @@ export function TenseDetectorClient({
 
       {/* ── Візуальний хід думок (UA → EN помічник вибору граматики) ── */}
       {aiResult &&
+      isThinkingPanelEnabledForMode(aiResult.detectedMode) &&
       aiResult.thinkingSteps &&
       aiResult.thinkingSteps.length > 0 &&
       showThinkingPanel ? (
@@ -1461,18 +1562,22 @@ export function TenseDetectorClient({
                     ? activeCondMeta.nameUk
                     : mode === "reported"
                       ? activeReportedCategoryMeta.headerTitleUk
-                      : activePassiveCategoryMeta.headerTitleUk}
+                      : mode === "passive"
+                        ? activePassiveCategoryMeta.headerTitleUk
+                        : "Прийменники часу та місця"}
               </CardTitle>
 
               {/* Виразний рядок структури (виділений блок прямо біля назви часу) */}
-              <div className="inline-flex max-w-full flex-wrap items-center gap-2 rounded-xl border-2 border-primary/45 bg-primary/12 px-3 py-1 shadow-xs">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-primary/85">
-                  Структура
-                </span>
-                <code className="font-mono text-xs font-bold tracking-wide text-primary sm:text-sm xl:text-base">
-                  {activeStructureFormula}
-                </code>
-              </div>
+              {mode !== "prepositions" ? (
+                <div className="inline-flex max-w-full flex-wrap items-center gap-2 rounded-xl border-2 border-primary/45 bg-primary/12 px-3 py-1 shadow-xs">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-primary/85">
+                    Структура
+                  </span>
+                  <code className="font-mono text-xs font-bold tracking-wide text-primary sm:text-sm xl:text-base">
+                    {activeStructureFormula}
+                  </code>
+                </div>
+              ) : null}
             </div>
 
             <Button
@@ -1614,6 +1719,118 @@ export function TenseDetectorClient({
                     </button>
                   );
                 })}
+              </div>
+            ) : mode === "prepositions" ? (
+              <div className="flex h-full min-h-0 flex-col justify-between gap-2 rounded-xl border border-border/60 bg-background/45 p-3 text-left lg:col-span-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div
+                    role="group"
+                    aria-label="Фокус рівня IN / ON / AT"
+                    className="flex flex-wrap items-center gap-1.5"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setActivePrepTier(null);
+                        setPrepAxisFilter("all");
+                      }}
+                      aria-pressed={activePrepTier === null}
+                      className={cn(
+                        "rounded-lg border px-2.5 py-1 text-xs font-semibold transition-colors",
+                        FOCUS_RING_CLASS,
+                        activePrepTier === null
+                          ? "border-primary bg-primary text-primary-foreground shadow-2xs"
+                          : "border-border/70 bg-card/70 text-muted-foreground hover:text-foreground",
+                      )}
+                    >
+                      Усі (IN · ON · AT)
+                    </button>
+                    {PREPOSITION_TIERS.map((tier) => {
+                      const isSelected = activePrepTier === tier.key;
+                      return (
+                        <button
+                          key={tier.key}
+                          type="button"
+                          onClick={() => {
+                            if (isSelected) {
+                              setActivePrepTier(null);
+                              setPrepAxisFilter("all");
+                            } else {
+                              setActivePrepTier(tier.key);
+                            }
+                          }}
+                          aria-pressed={isSelected}
+                          className={cn(
+                            "rounded-lg border px-2.5 py-1 text-xs font-bold transition-colors",
+                            FOCUS_RING_CLASS,
+                            isSelected
+                              ? tier.key === "in"
+                                ? "border-emerald-500/60 bg-emerald-500/20 text-emerald-700 dark:text-emerald-300"
+                                : tier.key === "on"
+                                  ? "border-rose-500/60 bg-rose-500/20 text-rose-700 dark:text-rose-300"
+                                  : "border-violet-500/60 bg-violet-500/20 text-violet-700 dark:text-violet-300"
+                              : "border-border/70 bg-card/70 text-muted-foreground hover:text-foreground",
+                          )}
+                        >
+                          {tier.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  <div
+                    role="group"
+                    aria-label="Фільтр осі Час / Місце"
+                    className="inline-flex rounded-lg border border-border/70 bg-card/65 p-0.5"
+                  >
+                    {(
+                      [
+                        { key: "all", label: "Час + Місце" },
+                        { key: "time", label: "Час" },
+                        { key: "place", label: "Місце" },
+                      ] as const
+                    ).map((axis) => (
+                      <button
+                        key={axis.key}
+                        type="button"
+                        onClick={() => setPrepAxisFilter(axis.key)}
+                        aria-pressed={prepAxisFilter === axis.key}
+                        className={cn(
+                          "rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors",
+                          FOCUS_RING_CLASS,
+                          prepAxisFilter === axis.key
+                            ? "bg-primary text-primary-foreground shadow-2xs"
+                            : "text-muted-foreground hover:text-foreground",
+                        )}
+                      >
+                        {axis.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-2 rounded-lg border border-primary/30 bg-primary/10 px-2.5 py-1.5 text-xs text-foreground">
+                  <Anchor
+                    className="h-3.5 w-3.5 shrink-0 text-primary"
+                    aria-hidden="true"
+                  />
+                  <span className="leading-snug font-medium">
+                    {PREPOSITIONS_ANCHOR_RULE_UK}
+                  </span>
+                </div>
+
+                <div className="space-y-0.5">
+                  <p className="text-xs font-semibold text-foreground">
+                    {activePrepTierMeta
+                      ? `${activePrepTierMeta.label} — ${activePrepTierMeta.tierScopeUk} ${activePrepTierMeta.sizeUk}`
+                      : "Перевернута піраміда: від загального (IN) → до поверхні/дня (ON) → до точки (AT)"}
+                  </p>
+                  <p className="line-clamp-1 text-xs leading-snug text-muted-foreground">
+                    {activePrepTierMeta
+                      ? activePrepTierMeta.summaryUk
+                      : "Натисніть будь-який прийменник або категорію зліва (Час) чи справа (Місце), щоб побачити приклади та винятки."}
+                  </p>
+                </div>
               </div>
             ) : (
               <>
@@ -1966,7 +2183,9 @@ export function TenseDetectorClient({
                       ) : null}
                     </div>
                     <div className="flex shrink-0 items-center gap-1">
-                      {aiResult.thinkingSteps && aiResult.thinkingSteps.length > 0 ? (
+                      {isThinkingPanelEnabledForMode(aiResult.detectedMode) &&
+                      aiResult.thinkingSteps &&
+                      aiResult.thinkingSteps.length > 0 ? (
                         <Button
                           type="button"
                           variant={showThinkingPanel ? "secondary" : "outline"}
@@ -4586,6 +4805,28 @@ export function TenseDetectorClient({
                 </>
               )}
             </div>
+          ) : null}
+
+          {mode === "prepositions" ? (
+            <PrepositionsChartView
+              activeTier={activePrepTier}
+              onSelectTier={(nextTier) => {
+                setActivePrepTier(nextTier);
+                if (nextTier === null) {
+                  setPrepAxisFilter("all");
+                }
+              }}
+              axisFilter={prepAxisFilter}
+              selectedRuleId={selectedPrepRuleId}
+              onSelectRule={(rule: PrepositionRuleItem) => {
+                setSelectedPrepRuleId(rule.id);
+                setActivePrepTier(rule.preposition);
+                setPrepAxisFilter(rule.axis);
+                setCustomPrepSpotlight(null);
+              }}
+              customSpotlight={customPrepSpotlight}
+              onClearCustomSpotlight={() => setCustomPrepSpotlight(null)}
+            />
           ) : null}
         </CardContent>
       </Card>

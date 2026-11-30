@@ -150,7 +150,7 @@ export async function TutorDashboard({
     supabaseAdmin
       .from("tutor_students")
       .select(
-        "student_id, student_profile:profiles!tutor_students_student_id_fkey(full_name, email)",
+        "student_id, miro_board_url, student_profile:profiles!tutor_students_student_id_fkey(full_name, email)",
       )
       .eq("tutor_id", userId)
       .eq("status", "active")
@@ -202,6 +202,12 @@ export async function TutorDashboard({
   const balanceByStudentId = new Map(
     activeBalanceSummaries.map((summary) => [summary.participantId, summary]),
   );
+  const miroBoardByStudentId = new Map<string, string>();
+  for (const connection of activeConnections) {
+    if (connection.miro_board_url) {
+      miroBoardByStudentId.set(connection.student_id, connection.miro_board_url);
+    }
+  }
 
   const lowBalanceStudents = activeBalanceSummaries.filter(
     (summary) =>
@@ -238,6 +244,9 @@ export async function TutorDashboard({
       endAt: lesson.end_at ?? null,
       status: lesson.status,
       meetUrl: lesson.meet_url ?? null,
+      miroBoardUrl: lesson.student_id
+        ? (miroBoardByStudentId.get(lesson.student_id) ?? null)
+        : null,
       lessonsLeft,
       isLowBalance,
     };

@@ -6,6 +6,7 @@ export const ALL_TENSE_DETECTOR_MODES: readonly DetectorMode[] = [
   "conditionals",
   "reported",
   "passive",
+  "prepositions",
 ];
 
 /**
@@ -20,6 +21,7 @@ export const STUDENT_RELEASED_TENSE_DETECTOR_MODES: readonly DetectorMode[] = [
   // "conditionals",
   // "reported",
   // "passive",
+  "prepositions",
 ];
 
 export function isTenseDetectorMode(value: string): value is DetectorMode {
@@ -32,4 +34,24 @@ export function getAllowedTenseDetectorModes(role: Role): DetectorMode[] {
   }
 
   return [...STUDENT_RELEASED_TENSE_DETECTOR_MODES];
+}
+
+/**
+ * Controls which Grammar Charts topics display the visual "Хід думок"
+ * (step-by-step thinking process) panel and toggle button.
+ * Toggle any topic to true/false here.
+ */
+export const TENSE_DETECTOR_THINKING_PANEL_ENABLED: Record<
+  DetectorMode,
+  boolean
+> = {
+  aspects: true,
+  conditionals: true,
+  reported: true,
+  passive: true,
+  prepositions: false,
+};
+
+export function isThinkingPanelEnabledForMode(mode: DetectorMode): boolean {
+  return TENSE_DETECTOR_THINKING_PANEL_ENABLED[mode];
 }

@@ -1,6 +1,11 @@
 export type MarkerColor = "amber" | "sky" | "emerald";
 
-export type DetectorMode = "aspects" | "conditionals" | "reported" | "passive";
+export type DetectorMode =
+  | "aspects"
+  | "conditionals"
+  | "reported"
+  | "passive"
+  | "prepositions";
 
 export interface MarkerStyleSpec {
   badge: string;

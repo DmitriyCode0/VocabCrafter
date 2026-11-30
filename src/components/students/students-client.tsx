@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import {
   Dialog,
   DialogContent,
@@ -36,6 +37,9 @@ import {
   Target,
   Archive,
   RotateCcw,
+  ExternalLink,
+  Pencil,
+  Presentation,
 } from "lucide-react";
 import { toast } from "sonner";
 import Link from "next/link";
@@ -76,6 +80,13 @@ export function StudentsClient({
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [archivingId, setArchivingId] = useState<string | null>(null);
   const [showArchived, setShowArchived] = useState(false);
+  const [miroDialogStudent, setMiroDialogStudent] = useState<{
+    connectionId: string;
+    studentName: string;
+    currentUrl: string | null;
+  } | null>(null);
+  const [miroUrlInput, setMiroUrlInput] = useState("");
+  const [savingMiro, setSavingMiro] = useState(false);
 
   const activeConnections = connections.filter(
     (c) => c.status === "active" && c.student_id !== tutorId && !c.archived_at,
@@ -165,6 +176,48 @@ export function StudentsClient({
       toast.error("Network error while updating archive status");
     } finally {
       setArchivingId(null);
+    }
+  }
+
+  function openMiroDialog(
+    connectionId: string,
+    studentName: string,
+    currentUrl: string | null,
+  ) {
+    setMiroDialogStudent({ connectionId, studentName, currentUrl });
+    setMiroUrlInput(currentUrl ?? "");
+  }
+
+  async function handleSaveMiroUrl(urlValue: string | null) {
+    if (!miroDialogStudent || savingMiro) return;
+    setSavingMiro(true);
+    try {
+      const res = await fetch("/api/connections", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          connectionId: miroDialogStudent.connectionId,
+          action: "set_miro_url",
+          miroBoardUrl: urlValue,
+        }),
+      });
+      const data = await res.json().catch(() => null);
+      if (res.ok) {
+        toast.success(
+          urlValue?.trim()
+            ? "Miro board link saved"
+            : "Miro board link removed",
+        );
+        setMiroDialogStudent(null);
+        router.refresh();
+      } else {
+        toast.error(data?.error || "Failed to save Miro board link");
+      }
+    } catch (err) {
+      console.error("Save Miro URL error:", err);
+      toast.error("Network error while saving Miro board link");
+    } finally {
+      setSavingMiro(false);
     }
   }
 
@@ -418,11 +471,58 @@ export function StudentsClient({
                     <CardDescription>{student?.email}</CardDescription>
                   </CardHeader>
                   <CardContent className="flex flex-1 flex-col space-y-3">
-                    <div className="text-xs text-muted-foreground">
-                      Connected{" "}
-                      {conn.connected_at
-                        ? formatAppDate(conn.connected_at as string)
-                        : "—"}
+                    <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
+                      <span>
+                        Connected{" "}
+                        {conn.connected_at
+                          ? formatAppDate(conn.connected_at as string)
+                          : "—"}
+                      </span>
+                      {conn.miro_board_url ? (
+                        <div className="flex items-center gap-1">
+                          <a
+                            href={conn.miro_board_url as string}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 rounded-full border border-amber-500/35 bg-amber-500/10 px-2 py-0.5 text-[11px] font-medium text-amber-800 hover:bg-amber-500/15 dark:text-amber-300"
+                          >
+                            <Presentation className="h-3 w-3 shrink-0" />
+                            <span>Miro Board</span>
+                            <ExternalLink className="h-2.5 w-2.5 opacity-70" />
+                          </a>
+                          <Button
+                            type="button"
+                            variant="ghost"
+                            size="icon"
+                            className="h-6 w-6 text-muted-foreground hover:text-foreground"
+                            title="Edit Miro board link"
+                            onClick={() =>
+                              openMiroDialog(
+                                conn.id as string,
+                                student?.full_name || student?.email || "Student",
+                                (conn.miro_board_url as string | null) ?? null,
+                              )
+                            }
+                          >
+                            <Pencil className="h-3 w-3" />
+                          </Button>
+                        </div>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            openMiroDialog(
+                              conn.id as string,
+                              student?.full_name || student?.email || "Student",
+                              null,
+                            )
+                          }
+                          className="inline-flex items-center gap-1 rounded-full border border-dashed border-border/80 px-2 py-0.5 text-[11px] font-medium text-muted-foreground transition-colors hover:border-amber-500/40 hover:text-foreground"
+                        >
+                          <Presentation className="h-3 w-3 shrink-0" />
+                          <span>Add Miro board</span>
+                        </button>
+                      )}
                     </div>
 
                     {studentAttempts.length > 0 && (
@@ -625,6 +725,86 @@ export function StudentsClient({
           </div>
         )}
       </div>
+
+      <Dialog
+        open={Boolean(miroDialogStudent)}
+        onOpenChange={(open) => {
+          if (!open && !savingMiro) {
+            setMiroDialogStudent(null);
+          }
+        }}
+      >
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <Presentation className="h-5 w-5 text-amber-600 dark:text-amber-400" />
+              Miro Board Link
+            </DialogTitle>
+            <DialogDescription>
+              Assign a shared Miro board link for{" "}
+              <span className="font-medium text-foreground">
+                {miroDialogStudent?.studentName}
+              </span>
+              . Both you and the student will see it under the lesson Join button
+              on your dashboards.
+            </DialogDescription>
+          </DialogHeader>
+
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              void handleSaveMiroUrl(miroUrlInput.trim() || null);
+            }}
+            className="space-y-4"
+          >
+            <Input
+              type="url"
+              value={miroUrlInput}
+              onChange={(e) => setMiroUrlInput(e.target.value)}
+              placeholder="https://miro.com/app/board/..."
+              disabled={savingMiro}
+              autoFocus
+            />
+
+            <DialogFooter className="gap-2 sm:justify-between">
+              {miroDialogStudent?.currentUrl ? (
+                <Button
+                  type="button"
+                  variant="ghost"
+                  className="text-destructive hover:text-destructive"
+                  disabled={savingMiro}
+                  onClick={() => void handleSaveMiroUrl(null)}
+                >
+                  Remove link
+                </Button>
+              ) : (
+                <div />
+              )}
+
+              <div className="flex items-center gap-2">
+                <Button
+                  type="button"
+                  variant="outline"
+                  disabled={savingMiro}
+                  onClick={() => setMiroDialogStudent(null)}
+                >
+                  Cancel
+                </Button>
+                <Button type="submit" disabled={savingMiro}>
+                  {savingMiro ? (
+                    <>
+                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                      Saving...
+                    </>
+                  ) : (
+                    "Save link"
+                  )}
+                </Button>
+              </div>
+            </DialogFooter>
+          </form>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

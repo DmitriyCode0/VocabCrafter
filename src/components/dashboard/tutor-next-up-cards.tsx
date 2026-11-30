@@ -3,7 +3,14 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useSyncExternalStore } from "react";
-import { ArrowRight, CalendarClock, Clock3, Video } from "lucide-react";
+import {
+  ArrowRight,
+  CalendarClock,
+  Clock3,
+  ExternalLink,
+  Presentation,
+  Video,
+} from "lucide-react";
 import { useAppI18n } from "@/components/providers/app-language-provider";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -38,6 +45,7 @@ export interface TutorDashboardLessonItem {
   endAt?: string | null;
   status: LessonStatus;
   meetUrl: string | null;
+  miroBoardUrl?: string | null;
   lessonsLeft: number | null;
   isLowBalance: boolean;
 }
@@ -297,46 +305,74 @@ export function TutorNextUpCard({
       <CardContent>
         {nextLesson ? (
           <>
-            <div className="flex items-center justify-between gap-2">
-              <span className="truncate text-base font-semibold">
-                {nextLesson.studentName}
-              </span>
-              {nextLesson.meetUrl ? (
-                <Button
-                  asChild
-                  variant={isImminent ? "default" : "outline"}
-                  size="sm"
-                  className={cn(
-                    "h-7 shrink-0 px-2.5 text-xs",
-                    isImminent
-                      ? "bg-emerald-600 text-white hover:bg-emerald-500"
-                      : "border-emerald-500/35 bg-emerald-500/10 text-emerald-700 hover:bg-emerald-500/20 dark:text-emerald-300",
+            <div className="flex items-start justify-between gap-2">
+              <div className="min-w-0">
+                <div className="truncate text-base font-semibold">
+                  {nextLesson.studentName}
+                </div>
+                <p className="mt-1 text-xs text-muted-foreground tabular-nums">
+                  {getRelativeDayLabel(
+                    nextLesson.lessonDate,
+                    todayIso,
+                    tomorrowIso,
+                    cc.todayBadge,
+                    cc.tomorrowBadge,
+                  )}{" "}
+                  ·{" "}
+                  {formatLessonTimeRange(
+                    nextLesson.startTime,
+                    nextLesson.endTime,
                   )}
-                >
-                  <a
-                    href={nextLesson.meetUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <Video className="mr-1 h-3.5 w-3.5" />
-                    Meet
-                  </a>
-                </Button>
+                  {remainingTodayCount > 1
+                    ? ` · ${cc.moreTodayLabel(remainingTodayCount - 1)}`
+                    : ""}
+                </p>
+              </div>
+              {nextLesson.meetUrl || nextLesson.miroBoardUrl ? (
+                <div className="flex shrink-0 flex-col items-end gap-1.5">
+                  {nextLesson.meetUrl ? (
+                    <Button
+                      asChild
+                      variant={isImminent ? "default" : "outline"}
+                      size="sm"
+                      className={cn(
+                        "h-7 shrink-0 px-2.5 text-xs",
+                        isImminent
+                          ? "bg-emerald-600 text-white hover:bg-emerald-500"
+                          : "border-emerald-500/35 bg-emerald-500/10 text-emerald-700 hover:bg-emerald-500/20 dark:text-emerald-300",
+                      )}
+                    >
+                      <a
+                        href={nextLesson.meetUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <Video className="mr-1 h-3.5 w-3.5" />
+                        Meet
+                      </a>
+                    </Button>
+                  ) : null}
+                  {nextLesson.miroBoardUrl ? (
+                    <Button
+                      asChild
+                      variant="outline"
+                      size="sm"
+                      className="h-7 shrink-0 border-amber-500/35 bg-amber-500/10 px-2.5 text-xs text-amber-800 hover:bg-amber-500/20 dark:text-amber-300"
+                    >
+                      <a
+                        href={nextLesson.miroBoardUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <Presentation className="mr-1 h-3.5 w-3.5" />
+                        Miro
+                        <ExternalLink className="ml-1 h-2.5 w-2.5 opacity-70" />
+                      </a>
+                    </Button>
+                  ) : null}
+                </div>
               ) : null}
             </div>
-            <p className="mt-1 text-xs text-muted-foreground tabular-nums">
-              {getRelativeDayLabel(
-                nextLesson.lessonDate,
-                todayIso,
-                tomorrowIso,
-                cc.todayBadge,
-                cc.tomorrowBadge,
-              )}{" "}
-              · {formatLessonTimeRange(nextLesson.startTime, nextLesson.endTime)}
-              {remainingTodayCount > 1
-                ? ` · ${cc.moreTodayLabel(remainingTodayCount - 1)}`
-                : ""}
-            </p>
           </>
         ) : (
           <>
@@ -487,27 +523,48 @@ export function TutorUpcomingScheduleCard({
                   </p>
                 </div>
                 <div className="flex shrink-0 items-center gap-1.5">
-                  {lesson.meetUrl ? (
-                    <Button
-                      asChild
-                      variant={isImminent ? "default" : "outline"}
-                      size="sm"
-                      className={cn(
-                        "h-7 px-2 text-xs",
-                        isImminent
-                          ? "bg-emerald-600 text-white hover:bg-emerald-500"
-                          : "border-emerald-500/35 bg-emerald-500/10 text-emerald-700 hover:bg-emerald-500/20 dark:text-emerald-300",
-                      )}
-                    >
-                      <a
-                        href={lesson.meetUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        <Video className="mr-1 h-3.5 w-3.5" />
-                        Meet
-                      </a>
-                    </Button>
+                  {lesson.meetUrl || lesson.miroBoardUrl ? (
+                    <div className="flex flex-col items-end gap-1">
+                      {lesson.meetUrl ? (
+                        <Button
+                          asChild
+                          variant={isImminent ? "default" : "outline"}
+                          size="sm"
+                          className={cn(
+                            "h-7 px-2 text-xs",
+                            isImminent
+                              ? "bg-emerald-600 text-white hover:bg-emerald-500"
+                              : "border-emerald-500/35 bg-emerald-500/10 text-emerald-700 hover:bg-emerald-500/20 dark:text-emerald-300",
+                          )}
+                        >
+                          <a
+                            href={lesson.meetUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            <Video className="mr-1 h-3.5 w-3.5" />
+                            Meet
+                          </a>
+                        </Button>
+                      ) : null}
+                      {lesson.miroBoardUrl ? (
+                        <Button
+                          asChild
+                          variant="outline"
+                          size="sm"
+                          className="h-7 border-amber-500/35 bg-amber-500/10 px-2 text-xs text-amber-800 hover:bg-amber-500/20 dark:text-amber-300"
+                        >
+                          <a
+                            href={lesson.miroBoardUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            <Presentation className="mr-1 h-3.5 w-3.5" />
+                            Miro
+                          </a>
+                        </Button>
+                      ) : null}
+                    </div>
                   ) : null}
                   {lesson.lessonsLeft !== null ? (
                     <Badge

@@ -38,7 +38,7 @@ export async function GET() {
       const { data: connections, error } = await supabaseAdmin
         .from("tutor_students")
         .select(
-          "id, student_id, connect_code, status, created_at, connected_at, profiles!tutor_students_student_id_fkey(id, full_name, email, avatar_url, cefr_level)",
+          "id, student_id, connect_code, status, miro_board_url, created_at, connected_at, profiles!tutor_students_student_id_fkey(id, full_name, email, avatar_url, cefr_level)",
         )
         .eq("tutor_id", user.id)
         .order("created_at", { ascending: false });
@@ -58,7 +58,7 @@ export async function GET() {
     const { data: connections, error } = await supabaseAdmin
       .from("tutor_students")
       .select(
-        "id, tutor_id, status, created_at, connected_at, profiles!tutor_students_tutor_id_fkey(id, full_name, email, avatar_url)",
+        "id, tutor_id, status, miro_board_url, created_at, connected_at, profiles!tutor_students_tutor_id_fkey(id, full_name, email, avatar_url)",
       )
       .eq("student_id", user.id)
       .eq("status", "active")
@@ -224,17 +224,58 @@ export async function POST(request: Request) {
   }
 }
 
+function normalizeMiroBoardUrl(
+  raw: string | null | undefined,
+): { ok: true; value: string | null } | { ok: false; error: string } {
+  const trimmed = raw?.trim() ?? "";
+  if (!trimmed) {
+    return { ok: true, value: null };
+  }
+
+  const candidate = /^https?:\/\//i.test(trimmed)
+    ? trimmed
+    : `https://${trimmed}`;
+
+  if (candidate.length > 500) {
+    return {
+      ok: false,
+      error: "Miro board link must be 500 characters or fewer.",
+    };
+  }
+
+  try {
+    const parsed = new URL(candidate);
+    if (
+      (parsed.protocol !== "https:" && parsed.protocol !== "http:") ||
+      !parsed.hostname.includes(".")
+    ) {
+      return {
+        ok: false,
+        error: "Please enter a valid URL (e.g. https://miro.com/app/board/...)",
+      };
+    }
+
+    return { ok: true, value: parsed.toString() };
+  } catch {
+    return {
+      ok: false,
+      error: "Please enter a valid URL (e.g. https://miro.com/app/board/...)",
+    };
+  }
+}
+
 const updateConnectionSchema = z
   .object({
     connectionId: z.string().optional(),
     studentId: z.string().optional(),
-    action: z.enum(["archive", "restore"]),
+    action: z.enum(["archive", "restore", "set_miro_url"]),
+    miroBoardUrl: z.string().nullable().optional(),
   })
   .refine((data) => data.connectionId || data.studentId, {
     message: "Either connectionId or studentId is required",
   });
 
-// PATCH — archive or restore a student connection
+// PATCH — update connection status or Miro board URL
 export async function PATCH(request: Request) {
   try {
     const supabase = await createClient();
@@ -267,17 +308,34 @@ export async function PATCH(request: Request) {
       );
     }
 
-    const { connectionId, studentId, action } = parsed.data;
-    const archivedAt = action === "archive" ? new Date().toISOString() : null;
+    const { connectionId, studentId, action, miroBoardUrl } = parsed.data;
+    const nowIso = new Date().toISOString();
+    const updatePayload: {
+      archived_at?: string | null;
+      miro_board_url?: string | null;
+      updated_at: string;
+    } = {
+      updated_at: nowIso,
+    };
+
+    if (action === "set_miro_url") {
+      const normalized = normalizeMiroBoardUrl(miroBoardUrl);
+      if (!normalized.ok) {
+        return NextResponse.json(
+          { error: normalized.error },
+          { status: 400 },
+        );
+      }
+      updatePayload.miro_board_url = normalized.value;
+    } else {
+      updatePayload.archived_at = action === "archive" ? nowIso : null;
+    }
 
     const supabaseAdmin = createAdminClient();
 
     let query = supabaseAdmin
       .from("tutor_students")
-      .update({
-        archived_at: archivedAt,
-        updated_at: new Date().toISOString(),
-      });
+      .update(updatePayload);
 
     if (connectionId) {
       query = query.eq("id", connectionId);
@@ -290,13 +348,13 @@ export async function PATCH(request: Request) {
     }
 
     const { data: updated, error } = await query
-      .select("id, student_id, tutor_id, status, archived_at")
+      .select("id, student_id, tutor_id, status, archived_at, miro_board_url")
       .maybeSingle();
 
     if (error) {
-      console.error("Update connection archive status error:", error);
+      console.error("Update connection error:", error);
       return NextResponse.json(
-        { error: "Failed to update connection status" },
+        { error: "Failed to update student connection" },
         { status: 500 },
       );
     }

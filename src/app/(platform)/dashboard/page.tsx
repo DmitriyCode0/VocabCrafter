@@ -87,7 +87,7 @@ export default async function DashboardPage() {
       supabaseAdmin
         .from("tutor_students")
         .select(
-          "tutor_id, lesson_price_cents, tutor_profile:profiles!tutor_students_tutor_id_fkey(full_name, email)",
+          "tutor_id, lesson_price_cents, miro_board_url, tutor_profile:profiles!tutor_students_tutor_id_fkey(full_name, email)",
         )
         .eq("student_id", user.id)
         .eq("status", "active"),
@@ -134,6 +134,7 @@ export default async function DashboardPage() {
       (tutorConnectionRows ?? []) as Array<{
         tutor_id: string;
         lesson_price_cents: number;
+        miro_board_url?: string | null;
         tutor_profile: { full_name: string | null; email: string } | null;
       }>
     )
@@ -151,6 +152,7 @@ export default async function DashboardPage() {
           balanceCents,
           lessonPriceCents: connection.lesson_price_cents,
           lessonsLeft: getLessonsLeft(balanceCents, connection.lesson_price_cents),
+          miroBoardUrl: connection.miro_board_url ?? null,
         };
       })
       .sort((left, right) =>

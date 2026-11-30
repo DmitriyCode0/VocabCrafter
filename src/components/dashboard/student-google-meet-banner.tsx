@@ -1,7 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { Video, CalendarClock, Ticket } from "lucide-react";
+import {
+  Video,
+  CalendarClock,
+  Ticket,
+  Presentation,
+  ExternalLink,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import {
@@ -40,6 +46,7 @@ export interface StudentLessonBalanceItem {
   lessonsLeft: number | null;
   balanceCents: number;
   lessonPriceCents: number;
+  miroBoardUrl?: string | null;
 }
 
 interface StudentGoogleMeetBannerProps {
@@ -111,6 +118,31 @@ function formatLessonsLeftText(lessonsLeft: number) {
   }
 
   return `${lessonsLeft} ${lessonsLeft === 1 ? "lesson" : "lessons"} left`;
+}
+
+function resolveMiroBoardLink(
+  lessonBalances: StudentLessonBalanceItem[] | undefined,
+  activeLesson: StudentNextLesson | null,
+) {
+  const entriesWithMiro = (lessonBalances ?? []).filter(
+    (entry): entry is StudentLessonBalanceItem & { miroBoardUrl: string } =>
+      typeof entry.miroBoardUrl === "string" &&
+      entry.miroBoardUrl.trim().length > 0,
+  );
+
+  if (entriesWithMiro.length === 0) {
+    return null;
+  }
+
+  const matched = activeLesson?.tutorId
+    ? entriesWithMiro.find((entry) => entry.tutorId === activeLesson.tutorId)
+    : undefined;
+
+  const picked = matched ?? entriesWithMiro[0];
+  return {
+    url: picked.miroBoardUrl,
+    tutorName: picked.tutorName,
+  };
 }
 
 function getLessonsLeftBadgeClassName(lessonsLeft: number) {
@@ -218,6 +250,7 @@ export function StudentGoogleMeetBanner({
     : "";
 
   const balanceBadge = resolveLessonBalanceBadge(lessonBalances, activeLesson);
+  const miroBoard = resolveMiroBoardLink(lessonBalances, activeLesson);
 
   return (
     <Card
@@ -278,50 +311,71 @@ export function StudentGoogleMeetBanner({
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5 sm:shrink-0">
-          {balanceBadge ? (
-            <Link
-              href="/lessons"
-              prefetch={false}
-              title={balanceBadge.tooltip}
-              className={cn(
-                "inline-flex h-9 items-center gap-1.5 rounded-full border px-3 text-xs font-semibold tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                getLessonsLeftBadgeClassName(balanceBadge.lessonsLeft),
-              )}
-            >
-              <Ticket className="h-3.5 w-3.5 shrink-0" />
-              <span>{formatLessonsLeftText(balanceBadge.lessonsLeft)}</span>
-            </Link>
-          ) : null}
-
-          {isButtonActive && activeLesson?.meetUrl ? (
-            <Button
-              asChild
-              size="lg"
-              className="h-11 w-full bg-emerald-600 font-semibold text-white shadow-sm hover:bg-emerald-500 sm:w-auto"
-            >
-              <a
-                href={activeLesson.meetUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+        <div className="flex flex-col items-stretch gap-2 sm:shrink-0 sm:items-end">
+          <div className="flex flex-wrap items-center gap-2.5">
+            {balanceBadge ? (
+              <Link
+                href="/lessons"
+                prefetch={false}
+                title={balanceBadge.tooltip}
+                className={cn(
+                  "inline-flex h-9 items-center gap-1.5 rounded-full border px-3 text-xs font-semibold tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                  getLessonsLeftBadgeClassName(balanceBadge.lessonsLeft),
+                )}
               >
-                <Video className="mr-2 h-5 w-5" />
-                Join Google Meet
-              </a>
-            </Button>
-          ) : (
+                <Ticket className="h-3.5 w-3.5 shrink-0" />
+                <span>{formatLessonsLeftText(balanceBadge.lessonsLeft)}</span>
+              </Link>
+            ) : null}
+
+            {isButtonActive && activeLesson?.meetUrl ? (
+              <Button
+                asChild
+                size="lg"
+                className="h-11 w-full bg-emerald-600 font-semibold text-white shadow-sm hover:bg-emerald-500 sm:w-auto"
+              >
+                <a
+                  href={activeLesson.meetUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Video className="mr-2 h-5 w-5" />
+                  Join Google Meet
+                </a>
+              </Button>
+            ) : (
+              <Button
+                asChild
+                size="sm"
+                variant="outline"
+                className="h-9 flex-1 sm:flex-initial"
+              >
+                <Link href="/lessons" prefetch={false}>
+                  <CalendarClock className="mr-1.5 h-4 w-4" />
+                  View schedule
+                </Link>
+              </Button>
+            )}
+          </div>
+
+          {miroBoard ? (
             <Button
               asChild
               size="sm"
               variant="outline"
-              className="h-9 flex-1 sm:flex-initial"
+              className="h-8 w-full border-amber-500/35 bg-amber-500/10 text-xs font-semibold text-amber-800 hover:bg-amber-500/15 dark:text-amber-300 sm:w-auto"
             >
-              <Link href="/lessons" prefetch={false}>
-                <CalendarClock className="mr-1.5 h-4 w-4" />
-                View schedule
-              </Link>
+              <a
+                href={miroBoard.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Presentation className="mr-1.5 h-3.5 w-3.5 shrink-0" />
+                Open Miro Board
+                <ExternalLink className="ml-1.5 h-3 w-3 shrink-0 opacity-70" />
+              </a>
             </Button>
-          )}
+          ) : null}
         </div>
       </CardContent>
     </Card>

@@ -39,7 +39,7 @@ export default async function StudentsPage({
   const { data: connections } = await supabaseAdmin
     .from("tutor_students")
     .select(
-      "id, student_id, connect_code, status, archived_at, created_at, connected_at, profiles!tutor_students_student_id_fkey(id, full_name, email, avatar_url, cefr_level)",
+      "id, student_id, connect_code, status, miro_board_url, archived_at, created_at, connected_at, profiles!tutor_students_student_id_fkey(id, full_name, email, avatar_url, cefr_level)",
     )
     .eq("tutor_id", user.id)
     .order("created_at", { ascending: false });

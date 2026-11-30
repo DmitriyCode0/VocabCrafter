@@ -16,7 +16,11 @@ import {
   type ReportedCategory,
   type ReportedFormEntry,
 } from "@/lib/grammar/tense-detector-data";
-import { getAllowedTenseDetectorModes } from "@/lib/grammar/tense-detector-rollout";
+import {
+  getAllowedTenseDetectorModes,
+  isThinkingPanelEnabledForMode,
+} from "@/lib/grammar/tense-detector-rollout";
+import { ALL_PREPOSITION_RULES } from "@/lib/grammar/prepositions-chart-data";
 import { isProfileApproved } from "@/lib/rbac/require-role";
 import type { Role } from "@/types/roles";
 
@@ -61,7 +65,7 @@ const PASSIVE_CATEGORY_KEYS: readonly PassiveCategory[] = [
 const requestSchema = z.object({
   sentence: z.string().trim().min(2).max(400),
   preferredMode: z
-    .enum(["aspects", "conditionals", "reported", "passive"])
+    .enum(["aspects", "conditionals", "reported", "passive", "prepositions"])
     .optional(),
 });
 
@@ -115,7 +119,18 @@ const aiResponseSchema = z.object({
   isCorrect: z.boolean(),
   correctedSentence: z.string().trim().min(1),
   shortLabelUk: z.string().trim().min(1).max(60),
-  detectedMode: z.enum(["aspects", "conditionals", "reported", "passive"]),
+  detectedMode: z.enum([
+    "aspects",
+    "conditionals",
+    "reported",
+    "passive",
+    "prepositions",
+  ]),
+  prepositionChoice: z.enum(["in", "on", "at"]).catch("in"),
+  prepositionAxis: z.enum(["time", "place", "both"]).catch("both"),
+  prepositionRuleIds: z.array(z.string()).max(4).optional().catch([]),
+  prepositionExampleTagged: z.string().trim().max(500).nullable().optional().catch(null),
+  prepositionContrastNoteUk: z.string().trim().max(320).nullable().optional().catch(null),
   detectedTitle: z.string().trim().min(1).max(100),
   explanationUk: z.string().trim().min(1).max(1200),
   time: z.enum(["past", "present", "future"]).catch("present"),
@@ -435,12 +450,18 @@ export async function POST(request: Request) {
         ? preferredMode
         : allowedModes[0];
     const detectedInputLang = detectInputLanguage(sentence);
+    const includeThinkingSteps = isThinkingPanelEnabledForMode(scopedMode);
 
     const useCasesGuide = ASPECT_CELL_KEYS.map(
       (cellKey) =>
         `- ${cellKey}: ${ASPECT_MATRIX_META[cellKey].useCasesUk
           .map((useCase, idx) => `[${idx}] ${useCase}`)
           .join(" | ")}`,
+    ).join("\n");
+
+    const prepositionsGuide = ALL_PREPOSITION_RULES.map(
+      (rule) =>
+        `- ${rule.id} (${rule.preposition.toUpperCase()} · ${rule.axis}): ${rule.categoryUk} / ${rule.categoryEn} (e.g. ${rule.sampleEn})`,
     ).join("\n");
 
     const prompt = `Analyze the following sentence submitted by an English tutor or Ukrainian learner on the "Grammar Charts" interactive board:
@@ -459,7 +480,9 @@ CRITICAL TOPIC SCOPE RULE:
           ? '"conditionalForms" with all 6 conditional keys'
           : scopedMode === "reported"
             ? '"reportedForms" with all 4 reported categories'
-            : '"passiveForms" with all 4 passive categories'
+            : scopedMode === "passive"
+              ? '"passiveForms" with all 4 passive categories'
+              : '"prepositionChoice", "prepositionAxis", "prepositionExampleTagged", and "prepositionContrastNoteUk"'
     }). NEVER switch "detectedMode" to another tab!
 - If the input sentence does NOT naturally require "${scopedMode}" (for instance, a Passive or Conditional idea while locked on "${scopedMode}", or vice versa), set "fitsCurrentTopic": false and write a brief 1-sentence "topicScopeNoteUk" explaining how it maps onto "${scopedMode}" (do NOT instruct the user to visit topics outside [${allowedModes.join(", ")}]). Otherwise set "fitsCurrentTopic": true and "topicScopeNoteUk": null.
 
@@ -478,7 +501,9 @@ YOUR TASKS:
 2. Ukrainian Explanation ("explanationUk"), Short Label ("shortLabelUk"), Visual Thinking Steps ("thinkingSteps"), & Ukrainian Trap ("ukTrapNote"):
    - Write "shortLabelUk" as a crisp 2-4 word Ukrainian topic name (e.g., "Сигналізація вдома", "Зайнятість на тижні", "Купівля будинку").
    - Write "explanationUk" VERY BRIEFLY in accessible Ukrainian (1-2 short sentences MAX, under 45 words).
-   - Populate "thinkingSteps" with 3 crisp decision steps following the exact schema of LOCKED TOPIC SCOPE ("${scopedMode}"):
+   - ${
+     includeThinkingSteps
+       ? `Populate "thinkingSteps" with 3 crisp decision steps following the exact schema of LOCKED TOPIC SCOPE ("${scopedMode}"):
      * For "aspects":
        - Step 1: stepTitle = "1. Час (Коли?)", questionUk = "Подія у минулому, теперішньому чи майбутньому?", decisionChip = chosen time (Past / Present / Future), cueFromSentence = time/context cue from input, reasonUk = why.
        - Step 2: stepTitle = "2. Аспект і стан (Як?)", questionUk = "Факт/звичка, процес у моменті чи результат/зв'язок до межі?", decisionChip = Simple / Continuous / Perfect / Perfect Continuous (note State verb if applicable!), cueFromSentence = aspect clue, reasonUk = why Ukrainian meaning maps to this English aspect.
@@ -495,9 +520,24 @@ YOUR TASKS:
        - Step 1: stepTitle = "1. Фокус на об'єкті", questionUk = "Хто виконує дію і над ким/чим вона відбувається?", decisionChip = Passive Subject Focus, cueFromSentence = promoted subject, reasonUk = why.
        - Step 2: stepTitle = "2. Модель і Verb Pattern", questionUk = "Це базовий пасив, modal+have чи пасивний інфінітив/герундій?", decisionChip = Basic / Modal+Have / Passive Infinitive / Passive Gerund, cueFromSentence = trigger verb or preposition, reasonUk = catching calques like "хочу, щоб..." → to be V3.
        - Step 3: stepTitle = "3. Збірка (be + V3)", questionUk = "Яка форма be + V3 та чи лишається прийменник?", decisionChip = exact passive structure, cueFromSentence = preposition or V3, reasonUk = concise assembly tip.
-   - Populate "ukTrapNote" whenever Ukrainian phrasing often tricks learners (e.g. Ukrainian present «працюю вже 3 роки» = English Present Perfect, identical «якби» for 2nd & 3rd conditional, «хочу, щоб мені сказали» = Passive Infinitive rather than "want that...", etc.); otherwise null.
+     * For "prepositions":
+       - Step 1: stepTitle = "1. Час чи місце?", questionUk = "Ми вказуємо на час події (Time) чи на розташування (Place)?", decisionChip = Time / Place / Time + Place, cueFromSentence = cue phrase, reasonUk = identify the target time/place noun.
+       - Step 2: stepTitle = "2. Рівень піраміди (IN → ON → AT)", questionUk = "Це широкий період/простір (IN), день/поверхня (ON) чи точна точка (AT)?", decisionChip = General (IN) / Specific Day or Surface (ON) / Point (AT), cueFromSentence = target cue, reasonUk = apply the inverted pyramid size rule.
+       - Step 3: stepTitle = "3. Винятки й збірка", questionUk = "Чи є тут особливе правило (транспорт, ніч, Day + morning, номер будинку)?", decisionChip = exact preposition rule (e.g. "on + day" / "at + exact time" / "in + car"), cueFromSentence = key noun, reasonUk = explain final assembly and trap avoidance.
+   - Populate "ukTrapNote" whenever Ukrainian phrasing often tricks learners (e.g. Ukrainian present «працюю вже 3 роки» = English Present Perfect, identical «якби» for 2nd & 3rd conditional, «хочу, щоб мені сказали» = Passive Infinitive rather than "want that...", «у понеділок / на вихідних / на станції / в автобусі» vs English in/on/at, etc.); otherwise null.`
+       : `For LOCKED TOPIC SCOPE "${scopedMode}", set "thinkingSteps": [] and "ukTrapNote": null.`
+   }
 3. Graph Mode & Coordinates (STRICTLY scoped to "${scopedMode}"):
-   - If LOCKED TOPIC SCOPE is "passive":
+   - If LOCKED TOPIC SCOPE is "prepositions":
+     * "detectedMode": "prepositions"
+     * "prepositionChoice": "in" | "on" | "at" (the primary preposition demonstrated or corrected)
+     * "prepositionAxis": "time" | "place" | "both"
+     * "prepositionRuleIds": pick 1 to 3 exact IDs from the Prepositions chart guide below that correspond to the general Time/Place group(s) used in the corrected sentence (e.g. ["at-place-locations"] for "I'll meet you at the cinema", ["at-time-hours", "at-place-locations"] for "at 8 a.m. at the station"):
+${prepositionsGuide}
+     * "prepositionExampleTagged": tag the natural corrected English sentence wrapping ONLY the key preposition(s) in [[...]] and their target noun/time/place phrase(s) in {{...}} (e.g., "Our lesson starts [[at]] {{8 a.m.}} [[at]] {{the station}}." or "Her birthday is [[on]] {{Sunday morning}}, and we'll go [[in]] {{a car}}.").
+     * "prepositionContrastNoteUk": 1 crisp Ukrainian contrast note (e.g. why IN a car vs ON a bus, ON Sunday morning vs IN the morning, ON Columbus Street vs AT 456 State Street, ON Easter Day vs AT Easter).
+     * Set "detectedTitle" to e.g. "AT · Конкретні локації", "ON · Дні тижня", "IN · Загальне", or concise bilingual label.
+   - Else if LOCKED TOPIC SCOPE is "passive":
      * "detectedMode": "passive"
      * "passiveCategory":
        - "modal_perfect" if modal + have (been) + V3 (e.g. could/must/should/might have been done)
@@ -597,6 +637,11 @@ Respond ONLY with valid JSON matching this exact structure:
   "detectedUseCaseIndex": number | null,
   "reportedCategory": "statement" | "yes_no_question" | "wh_question" | "imperative",
   "passiveCategory": "basic" | "modal_perfect" | "infinitive" | "gerund",
+  "prepositionChoice": "in" | "on" | "at",
+  "prepositionAxis": "time" | "place" | "both",
+  "prepositionRuleIds": ["string"],
+  "prepositionExampleTagged": "string" | null,
+  "prepositionContrastNoteUk": "string" | null,
   "aspectForms": { "past_simple": "...", ... all 12 keys } | null,
   "conditionalForms": { "zero": "...", ... all 6 keys } | null,
   "reportedForms": { "statement": { ... }, "yes_no_question": { ... }, "wh_question": { ... }, "imperative": { ... } } | null,
@@ -648,12 +693,22 @@ Respond ONLY with valid JSON matching this exact structure:
         ? result.detectedUseCaseIndex
         : null;
 
+    const validPrepositionRuleIdSet = new Set(
+      ALL_PREPOSITION_RULES.map((rule) => rule.id),
+    );
+    const validPrepositionRuleIds =
+      safeDetectedMode === "prepositions"
+        ? (result.prepositionRuleIds ?? []).filter((id) =>
+            validPrepositionRuleIdSet.has(id),
+          )
+        : [];
+
     return NextResponse.json({
       inputLanguage: detectedInputLang,
       fitsCurrentTopic: result.fitsCurrentTopic ?? true,
       topicScopeNoteUk: result.topicScopeNoteUk ?? null,
-      ukTrapNote: result.ukTrapNote ?? null,
-      thinkingSteps: result.thinkingSteps ?? [],
+      ukTrapNote: includeThinkingSteps ? (result.ukTrapNote ?? null) : null,
+      thinkingSteps: includeThinkingSteps ? (result.thinkingSteps ?? []) : [],
       isCorrect: detectedInputLang === "uk" ? true : result.isCorrect,
       originalSentence: sentence,
       correctedSentence: result.correctedSentence,
@@ -700,6 +755,26 @@ Respond ONLY with valid JSON matching this exact structure:
               result.correctedSentence,
               sentence,
             )
+          : undefined,
+      prepositionChoice:
+        safeDetectedMode === "prepositions"
+          ? result.prepositionChoice
+          : undefined,
+      prepositionAxis:
+        safeDetectedMode === "prepositions"
+          ? result.prepositionAxis
+          : undefined,
+      prepositionRuleIds:
+        safeDetectedMode === "prepositions"
+          ? validPrepositionRuleIds
+          : undefined,
+      prepositionExampleTagged:
+        safeDetectedMode === "prepositions"
+          ? result.prepositionExampleTagged ?? `[[${result.prepositionChoice}]] · ${result.correctedSentence}`
+          : undefined,
+      prepositionContrastNoteUk:
+        safeDetectedMode === "prepositions"
+          ? result.prepositionContrastNoteUk ?? result.explanationUk
           : undefined,
     });
   } catch (error) {
