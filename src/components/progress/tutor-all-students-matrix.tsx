@@ -10,7 +10,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { useAppI18n } from "@/components/providers/app-language-provider";
-import type { TutorStudentThreeStateSummary } from "@/components/mastery/tutor-unified-mastery-client";
+import type { TutorStudentThreeStateSummary } from "@/lib/progress/profile-metrics";
 
 interface TutorAllStudentsMatrixProps {
   students: TutorStudentThreeStateSummary[];

@@ -654,7 +654,7 @@ export function StudentsClient({
               </Button>
             </div>
             <p className="text-xs text-muted-foreground">
-              Inactive students hidden from your active schedule and classroom list. All their learning history, plans, and reports are fully preserved.
+              Inactive students hidden from your active schedule. All their learning history, plans, and reports are fully preserved.
             </p>
 
             {showArchived && (

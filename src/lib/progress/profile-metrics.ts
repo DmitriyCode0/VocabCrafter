@@ -1566,6 +1566,11 @@ export interface StudentThreeStateVocabularySummary {
   srsLevelCounts: number[];
 }
 
+export interface TutorStudentThreeStateSummary
+  extends StudentThreeStateVocabularySummary {
+  name: string;
+}
+
 export async function getStudentThreeStateVocabularySummary(
   studentId: string,
   cefrLevelHint?: string | null,

@@ -1,4 +1,4 @@
-import { TenseDetectorClient } from "@/components/tense-detector/tense-detector-client";
+import { GrammarChartsCatalog } from "@/components/grammar-charts/grammar-charts-catalog";
 import { getAllowedTenseDetectorModes } from "@/lib/grammar/tense-detector-rollout";
 import { requireRole } from "@/lib/rbac/require-role";
 import type { Role } from "@/types/roles";
@@ -11,10 +11,6 @@ export default async function GrammarChartsPage() {
   const allowedModes = getAllowedTenseDetectorModes(role);
 
   return (
-    <TenseDetectorClient
-      allowedModes={allowedModes}
-      initialMode={allowedModes[0]}
-      viewerRole={role}
-    />
+    <GrammarChartsCatalog allowedModes={allowedModes} viewerRole={role} />
   );
 }

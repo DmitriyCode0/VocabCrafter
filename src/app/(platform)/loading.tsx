@@ -1,5 +1,4 @@
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import { SkeletonShimmer } from "@/components/ui/animated";
 
 export default function PlatformLoading() {
   return (
@@ -31,7 +30,11 @@ export default function PlatformLoading() {
         {Array.from({ length: 3 }).map((_, i) => (
           <Card key={i}>
             <CardHeader>
-              <SkeletonShimmer lines={3} />
+              <div className="space-y-3">
+                <div className="h-4 w-full rounded-md bg-muted skeleton-shimmer" />
+                <div className="h-4 w-full rounded-md bg-muted skeleton-shimmer" />
+                <div className="h-4 w-3/4 rounded-md bg-muted skeleton-shimmer" />
+              </div>
             </CardHeader>
           </Card>
         ))}

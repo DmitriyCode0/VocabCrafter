@@ -16,7 +16,6 @@ import type { Role } from "@/types/roles";
 
 export type LessonsSection =
   | "schedule"
-  | "classroom"
   | "performance"
   | "transcripts"
   | "balance";

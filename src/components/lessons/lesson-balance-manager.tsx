@@ -632,8 +632,8 @@ function ToggleArchiveStudentDialog({
           </DialogTitle>
           <DialogDescription>
             {isArchived
-              ? `Restore ${participant.participantName} back to active students list, schedule, and classroom.`
-              : `Archive ${participant.participantName}? They will be hidden from your active schedule and classroom, but all balance history, recorded payments, and completed lessons are permanently preserved in the Archived Students section.`}
+              ? `Restore ${participant.participantName} back to your active students list and schedule.`
+              : `Archive ${participant.participantName}? They will be hidden from your active schedule, but all balance history, recorded payments, and completed lessons are permanently preserved in the Archived Students section.`}
           </DialogDescription>
         </DialogHeader>
 
@@ -1034,7 +1034,7 @@ export function LessonBalanceManager({
             </Button>
           </div>
           <p className="text-xs text-muted-foreground">
-            Inactive students hidden from your active schedule and classroom list. Their balances, lesson prices, and payment histories remain preserved.
+            Inactive students hidden from your active schedule. Their balances, lesson prices, and payment histories remain preserved.
           </p>
 
           {showArchived ? (

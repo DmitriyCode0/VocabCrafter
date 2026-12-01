@@ -27,7 +27,7 @@ import {
   normalizeTutorStudentPlanMonth,
 } from "@/lib/progress/tutor-student-plan";
 import { StudentMasteryCards } from "@/components/mastery/student-mastery-cards";
-import type { TutorStudentThreeStateSummary } from "@/components/mastery/tutor-unified-mastery-client";
+import type { TutorStudentThreeStateSummary } from "@/lib/progress/profile-metrics";
 import { ProgressHubHeader } from "@/components/progress/progress-hub-header";
 import type { ProgressHubTabItem } from "@/components/progress/progress-hub-tabs";
 import { ReportMonthFilter } from "@/components/progress/report-month-filter";

@@ -20,9 +20,11 @@ import {
 } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { useAppI18n } from "@/components/providers/app-language-provider";
-import type { StudentProgressSnapshot } from "@/lib/progress/profile-metrics";
+import type {
+  StudentProgressSnapshot,
+  TutorStudentThreeStateSummary,
+} from "@/lib/progress/profile-metrics";
 import { PASSIVE_VOCAB_TARGETS } from "@/lib/progress/vocab-targets";
-import type { TutorStudentThreeStateSummary } from "@/components/mastery/tutor-unified-mastery-client";
 
 interface TutorStudentVocabularyFunnelProps {
   studentId: string;

@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { TenseDetectorClient } from "@/components/tense-detector/tense-detector-client";
+import { GrammarChartsShell } from "@/components/grammar-charts/grammar-charts-shell";
 import {
   getAllowedTenseDetectorModes,
   isTenseDetectorMode,
@@ -24,9 +24,9 @@ export default async function GrammarChartsModePage({
   }
 
   return (
-    <TenseDetectorClient
+    <GrammarChartsShell
+      mode={mode}
       allowedModes={allowedModes}
-      initialMode={mode}
       viewerRole={role}
     />
   );

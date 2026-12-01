@@ -1143,8 +1143,6 @@ const EN_MESSAGES = {
     title: "Lessons",
     scheduleDescription:
       "View lessons month by month and keep tutor and student sessions in one calendar.",
-    classroomDescription:
-      "Open a dedicated classroom for each active tutor-student connection and use it for ad-hoc live sessions.",
     balanceDescription:
       "Manage student lesson balances, top-ups, and lesson pricing in one place.",
     transcriptsDescription:
@@ -1152,7 +1150,6 @@ const EN_MESSAGES = {
     performanceDescription:
       "Tutor-only teaching analytics based on completed lessons from your schedule.",
     scheduleTab: "Schedule",
-    classroomTab: "Classroom",
     balanceTab: "Balance",
     transcriptsTab: "Transcripts",
     performanceTab: "Performance",
@@ -3027,8 +3024,6 @@ const UK_MESSAGES: AppMessages = {
     title: "Уроки",
     scheduleDescription:
       "Переглядайте уроки помісячно та тримайте заняття викладача й студента в одному календарі.",
-    classroomDescription:
-      "Відкривайте окрему classroom-кімнату для кожного активного підключення викладач-учень і використовуйте її для дзвінків поза розкладом.",
     balanceDescription:
       "Керуйте балансами учнів, поповненнями та вартістю уроків в одному місці.",
     transcriptsDescription:
@@ -3036,7 +3031,6 @@ const UK_MESSAGES: AppMessages = {
     performanceDescription:
       "Аналітика викладання для викладача на основі завершених уроків із вашого розкладу.",
     scheduleTab: "Розклад",
-    classroomTab: "Classroom",
     balanceTab: "Баланс",
     transcriptsTab: "Транскрипти",
     performanceTab: "Ефективність",
