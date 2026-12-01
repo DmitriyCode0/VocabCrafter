@@ -2,7 +2,6 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import {
   Card,
   CardContent,
-  CardDescription,
   CardFooter,
   CardHeader,
   CardTitle,
@@ -355,70 +354,15 @@ export async function TutorDashboard({
 
   return (
     <div className="space-y-5">
-      {/* Row 1: 4-Card Bento KPI Strip */}
+      {/* Unified 8-Card Bento Dashboard Grid */}
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        {/* KPI 1: Today & Next Up */}
+        {/* 1. Today & Next Up */}
         <TutorNextUpCard
           lessons={serializedUpcomingLessons}
           initialNowMs={initialNowMs}
         />
 
-        {/* KPI 2: Active Students */}
-        <Card
-          data-tour-id="tutor-students"
-          className="border-border/70 bg-card/70 shadow-xs"
-        >
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-              {kpi.activeStudentsTitle}
-            </CardTitle>
-            <div className="flex h-7 w-7 items-center justify-center rounded-md bg-sky-500/10 text-sky-400">
-              <GraduationCap className="h-3.5 w-3.5" />
-            </div>
-          </CardHeader>
-          <CardContent>
-            <div className="flex items-baseline justify-between gap-2">
-              <div className="text-2xl font-bold tabular-nums">
-                {totalStudents}
-              </div>
-              <Link
-                href="/students"
-                prefetch={false}
-                className="text-xs font-medium text-primary hover:underline"
-              >
-                {tutorI18n.viewStudentsButton}
-              </Link>
-            </div>
-            <p className="mt-1 text-xs text-muted-foreground">
-              {kpi.practicedCount(studentsWithRecentPractice, totalStudents)}
-            </p>
-          </CardContent>
-        </Card>
-
-        {/* KPI 3: Homework Activity */}
-        <Card className="border-border/70 bg-card/70 shadow-xs">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-              {kpi.homeworkActivityTitle}
-            </CardTitle>
-            <div className="flex h-7 w-7 items-center justify-center rounded-md bg-emerald-500/10 text-emerald-400">
-              <Activity className="h-3.5 w-3.5" />
-            </div>
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold tabular-nums">
-              {totalHomeworkExercises}
-            </div>
-            <p className="mt-1 text-xs text-muted-foreground">
-              {kpi.homeworkAvgSummary(
-                overallHomeworkAvg,
-                studentsWithRecentPractice,
-              )}
-            </p>
-          </CardContent>
-        </Card>
-
-        {/* KPI 4: Low Balance Alerts */}
+        {/* 2. Low Balance Alerts */}
         <Card
           className={cn(
             "shadow-xs",
@@ -433,7 +377,7 @@ export async function TutorDashboard({
             </CardTitle>
             <div
               className={cn(
-                "flex h-7 w-7 items-center justify-center rounded-md",
+                "flex h-7 w-7 shrink-0 items-center justify-center rounded-md",
                 lowBalanceStudents.length > 0
                   ? "bg-amber-500/15 text-amber-500"
                   : "bg-emerald-500/10 text-emerald-500",
@@ -511,106 +455,49 @@ export async function TutorDashboard({
             )}
           </CardContent>
         </Card>
-      </div>
 
-      {/* Row 2: 4 Compact Quick-Action Tiles */}
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        <Card
-          data-tour-id="tutor-new-quiz"
-          className="flex flex-col justify-between border-border/70 bg-card/70 shadow-xs"
-        >
-          <CardHeader className="pb-2">
-            <div className="flex items-start gap-3">
-              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                <PlusCircle className="h-4 w-4" />
-              </div>
-              <div className="space-y-0.5">
-                <CardTitle className="text-sm font-semibold">
-                  {tutorI18n.newQuizTitle}
-                </CardTitle>
-                <CardDescription className="text-xs">
-                  {tutorI18n.newQuizDescription}
-                </CardDescription>
-              </div>
-            </div>
-          </CardHeader>
-          <CardFooter className="pt-2">
-            <Button asChild size="sm" className="w-full">
-              <Link href="/quizzes/new" prefetch={false}>
-                {tutorI18n.createQuizButton}
-              </Link>
-            </Button>
-          </CardFooter>
-        </Card>
-
-        <Card
-          data-tour-id="tutor-review"
-          className="flex flex-col justify-between border-border/70 bg-card/70 shadow-xs"
-        >
-          <CardHeader className="pb-2">
-            <div className="flex items-start gap-3">
-              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-sky-500/10 text-sky-400">
-                <MessageSquare className="h-4 w-4" />
-              </div>
-              <div className="space-y-0.5">
-                <CardTitle className="text-sm font-semibold">
-                  {tutorI18n.reviewTitle}
-                </CardTitle>
-                <CardDescription className="text-xs">
-                  {tutorI18n.reviewDescription}
-                </CardDescription>
-              </div>
-            </div>
-          </CardHeader>
-          <CardFooter className="pt-2">
-            <Button asChild variant="outline" size="sm" className="w-full">
-              <Link href="/assignments/review" prefetch={false}>
-                {tutorI18n.reviewButton}
-              </Link>
-            </Button>
-          </CardFooter>
-        </Card>
-
+        {/* 3. Approve Transcripts */}
         <Card
           data-tour-id="tutor-approve-transcripts"
           className="flex flex-col justify-between border-border/70 bg-card/70 shadow-xs"
         >
-          <CardHeader className="pb-2">
-            <div className="flex items-start gap-3">
-              <div
-                className={cn(
-                  "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg",
-                  unapprovedTranscriptLessonsCount > 0
-                    ? "bg-amber-500/15 text-amber-500"
-                    : "bg-emerald-500/10 text-emerald-400",
-                )}
-              >
-                <FileText className="h-4 w-4" />
-              </div>
-              <div className="space-y-0.5">
-                <div className="flex items-center gap-2">
-                  <CardTitle className="text-sm font-semibold">
-                    {tutorI18n.approveTranscriptsTitle}
-                  </CardTitle>
-                  {unapprovedTranscriptLessonsCount > 0 ? (
-                    <Badge
-                      variant="secondary"
-                      className="text-[11px] tabular-nums"
-                    >
-                      {unapprovedTranscriptLessonsCount}
-                    </Badge>
-                  ) : null}
-                </div>
-                <CardDescription className="text-xs">
-                  {unapprovedTranscriptLessonsCount > 0
-                    ? tutorI18n.approveTranscriptsDescription(
-                        unapprovedTranscriptLessonsCount,
-                      )
-                    : tutorI18n.approveTranscriptsDescriptionEmpty}
-                </CardDescription>
-              </div>
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+              {tutorI18n.approveTranscriptsTitle}
+            </CardTitle>
+            <div
+              className={cn(
+                "flex h-7 w-7 shrink-0 items-center justify-center rounded-md",
+                unapprovedTranscriptLessonsCount > 0
+                  ? "bg-amber-500/15 text-amber-500"
+                  : "bg-emerald-500/10 text-emerald-400",
+              )}
+            >
+              <FileText className="h-3.5 w-3.5" />
             </div>
           </CardHeader>
+          <CardContent className="space-y-1">
+            {unapprovedTranscriptLessonsCount > 0 ? (
+              <div className="text-2xl font-bold tabular-nums">
+                {unapprovedTranscriptLessonsCount}
+              </div>
+            ) : (
+              <Badge
+                variant="outline"
+                className="gap-1.5 border-emerald-500/30 bg-emerald-500/10 text-xs text-emerald-500"
+              >
+                <CheckCircle2 className="h-3.5 w-3.5" />
+                {tutorI18n.approveTranscriptsTitle}
+              </Badge>
+            )}
+            <p className="text-xs text-muted-foreground">
+              {unapprovedTranscriptLessonsCount > 0
+                ? tutorI18n.approveTranscriptsDescription(
+                    unapprovedTranscriptLessonsCount,
+                  )
+                : tutorI18n.approveTranscriptsDescriptionEmpty}
+            </p>
+          </CardContent>
           <CardFooter className="pt-2">
             <Button asChild variant="outline" size="sm" className="w-full">
               <Link href="/lessons/transcripts" prefetch={false}>
@@ -620,22 +507,98 @@ export async function TutorDashboard({
           </CardFooter>
         </Card>
 
-        <Card className="flex flex-col justify-between border-border/70 bg-card/70 shadow-xs">
-          <CardHeader className="pb-2">
-            <div className="flex items-start gap-3">
-              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-amber-500/10 text-amber-400">
-                <ClipboardList className="h-4 w-4" />
-              </div>
-              <div className="space-y-0.5">
-                <CardTitle className="text-sm font-semibold">
-                  {tutorI18n.plansReportsTitle}
-                </CardTitle>
-                <CardDescription className="text-xs">
-                  {tutorI18n.plansReportsDescription}
-                </CardDescription>
-              </div>
+        {/* 4. New Quiz */}
+        <Card
+          data-tour-id="tutor-new-quiz"
+          className="flex flex-col justify-between border-border/70 bg-card/70 shadow-xs"
+        >
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+              {tutorI18n.newQuizTitle}
+            </CardTitle>
+            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
+              <PlusCircle className="h-3.5 w-3.5" />
             </div>
           </CardHeader>
+          <CardContent>
+            <p className="text-xs text-muted-foreground">
+              {tutorI18n.newQuizDescription}
+            </p>
+          </CardContent>
+          <CardFooter className="pt-2">
+            <Button asChild size="sm" className="w-full">
+              <Link href="/quizzes/new" prefetch={false}>
+                {tutorI18n.createQuizButton}
+              </Link>
+            </Button>
+          </CardFooter>
+        </Card>
+
+        {/* 5. Homework Done */}
+        <Card className="border-border/70 bg-card/70 shadow-xs">
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+              {kpi.homeworkActivityTitle}
+            </CardTitle>
+            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-emerald-500/10 text-emerald-400">
+              <Activity className="h-3.5 w-3.5" />
+            </div>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold tabular-nums">
+              {totalHomeworkExercises}
+            </div>
+            <p className="mt-1 text-xs text-muted-foreground">
+              {kpi.homeworkAvgSummary(
+                overallHomeworkAvg,
+                studentsWithRecentPractice,
+              )}
+            </p>
+          </CardContent>
+        </Card>
+
+        {/* 6. Review */}
+        <Card
+          data-tour-id="tutor-review"
+          className="flex flex-col justify-between border-border/70 bg-card/70 shadow-xs"
+        >
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+              {tutorI18n.reviewTitle}
+            </CardTitle>
+            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-sky-500/10 text-sky-400">
+              <MessageSquare className="h-3.5 w-3.5" />
+            </div>
+          </CardHeader>
+          <CardContent>
+            <p className="text-xs text-muted-foreground">
+              {tutorI18n.reviewDescription}
+            </p>
+          </CardContent>
+          <CardFooter className="pt-2">
+            <Button asChild variant="outline" size="sm" className="w-full">
+              <Link href="/assignments/review" prefetch={false}>
+                {tutorI18n.reviewButton}
+              </Link>
+            </Button>
+          </CardFooter>
+        </Card>
+
+        {/* 7. Plans & Reports */}
+        <Card className="flex flex-col justify-between border-border/70 bg-card/70 shadow-xs">
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+              {tutorI18n.plansReportsTitle}
+            </CardTitle>
+            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-amber-500/10 text-amber-400">
+              <ClipboardList className="h-3.5 w-3.5" />
+            </div>
+          </CardHeader>
+          <CardContent>
+            <p className="text-xs text-muted-foreground">
+              {tutorI18n.plansReportsDescription}
+            </p>
+          </CardContent>
           <CardFooter className="pt-2">
             <Button asChild variant="outline" size="sm" className="w-full">
               <Link href="/results?tab=plan" prefetch={false}>
@@ -643,6 +606,38 @@ export async function TutorDashboard({
               </Link>
             </Button>
           </CardFooter>
+        </Card>
+
+        {/* 8. Active Students */}
+        <Card
+          data-tour-id="tutor-students"
+          className="border-border/70 bg-card/70 shadow-xs"
+        >
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+              {kpi.activeStudentsTitle}
+            </CardTitle>
+            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-sky-500/10 text-sky-400">
+              <GraduationCap className="h-3.5 w-3.5" />
+            </div>
+          </CardHeader>
+          <CardContent>
+            <div className="flex items-baseline justify-between gap-2">
+              <div className="text-2xl font-bold tabular-nums">
+                {totalStudents}
+              </div>
+              <Link
+                href="/students"
+                prefetch={false}
+                className="text-xs font-medium text-primary hover:underline"
+              >
+                {tutorI18n.viewStudentsButton}
+              </Link>
+            </div>
+            <p className="mt-1 text-xs text-muted-foreground">
+              {kpi.practicedCount(studentsWithRecentPractice, totalStudents)}
+            </p>
+          </CardContent>
         </Card>
       </div>
     </div>

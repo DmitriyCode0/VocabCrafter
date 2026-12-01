@@ -721,7 +721,7 @@ function StudentBalanceCard({
           <Pencil className="h-3 w-3 text-muted-foreground opacity-60 transition-opacity group-hover:text-foreground group-hover:opacity-100" />
         ) : null}
       </div>
-      <p className="mt-1 text-lg font-semibold">
+      <p className="mt-1 text-lg font-semibold tabular-nums">
         {formatLessonCurrency(summary.lessonPriceCents)}
       </p>
     </div>
@@ -730,7 +730,7 @@ function StudentBalanceCard({
   return (
     <Card
       className={cn(
-        "flex flex-col justify-between",
+        "flex flex-col justify-between border-border/70 bg-card/70 shadow-xs",
         isArchived &&
           "border-dashed opacity-85 transition-opacity hover:opacity-100",
       )}
@@ -801,7 +801,7 @@ function StudentBalanceCard({
               </p>
               <p
                 className={cn(
-                  "mt-1 text-lg font-semibold",
+                  "mt-1 text-lg font-semibold tabular-nums",
                   summary.balanceCents < 0 && "text-red-400",
                   summary.balanceCents > 0 && "text-emerald-400",
                 )}
@@ -834,7 +834,7 @@ function StudentBalanceCard({
               </p>
               <p
                 className={cn(
-                  "mt-1 text-lg font-semibold",
+                  "mt-1 text-lg font-semibold tabular-nums",
                   summary.lessonsLeft !== null &&
                     summary.lessonsLeft < 0 &&
                     "text-red-400",
@@ -864,7 +864,7 @@ function StudentBalanceCard({
             </div>
           ) : null}
 
-          <div className="rounded-lg border bg-background p-3">
+          <div className="rounded-lg border border-border/60 bg-background/50 p-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
                 Balance History ({filteredHistory.length})
@@ -989,7 +989,13 @@ export function LessonBalanceManager({
   return (
     <div className="space-y-8">
       {activeSummaries.length > 0 ? (
-        <div className="grid gap-4 lg:grid-cols-2 xl:grid-cols-3">
+        <div
+          className={cn(
+            canManage
+              ? "grid gap-4 lg:grid-cols-2 xl:grid-cols-3"
+              : "grid gap-3 lg:grid-cols-2",
+          )}
+        >
           {activeSummaries.map((summary) => (
             <StudentBalanceCard
               key={summary.participantId}
@@ -1000,10 +1006,11 @@ export function LessonBalanceManager({
           ))}
         </div>
       ) : (
-        <Card className="border-dashed">
+        <Card className="border-dashed border-border/70 bg-card/70 shadow-xs">
           <CardContent className="py-8 text-center text-sm text-muted-foreground">
-            No active students. You can restore an archived student below or
-            connect a new student.
+            {canManage
+              ? "No active students. You can restore an archived student below or connect a new student."
+              : "No active tutor balances yet."}
           </CardContent>
         </Card>
       )}

@@ -7,6 +7,7 @@ export const ALL_TENSE_DETECTOR_MODES: readonly DetectorMode[] = [
   "reported",
   "passive",
   "prepositions",
+  "articles",
 ];
 
 /**
@@ -22,6 +23,7 @@ export const STUDENT_RELEASED_TENSE_DETECTOR_MODES: readonly DetectorMode[] = [
   // "reported",
   // "passive",
   "prepositions",
+  "articles",
 ];
 
 export function isTenseDetectorMode(value: string): value is DetectorMode {
@@ -50,6 +52,7 @@ export const TENSE_DETECTOR_THINKING_PANEL_ENABLED: Record<
   reported: true,
   passive: true,
   prepositions: false,
+  articles: false,
 };
 
 export function isThinkingPanelEnabledForMode(mode: DetectorMode): boolean {

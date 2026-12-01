@@ -1,6 +1,5 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { StudentVocabularyPageContent } from "@/components/mastery/student-vocabulary-page-content";
 
 export const dynamic = "force-dynamic";
 
@@ -27,7 +26,7 @@ export default async function TutorMasteryPage({
     .single();
 
   if (profile?.role === "student") {
-    return StudentVocabularyPageContent({ searchParams });
+    redirect("/dashboard");
   }
 
   if (profile?.role === "superadmin") {

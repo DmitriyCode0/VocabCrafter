@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { BookOpen, CalendarDays, Crown, PlusCircle } from "lucide-react";
+import { CalendarDays, Crown, PlusCircle } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -262,15 +262,20 @@ export default async function DashboardPage() {
 
             <div className="flex flex-wrap items-center gap-2">
               <Button asChild variant="outline" size="sm">
+                <Link href="/grammar-charts" prefetch={false}>
+                  {messages.nav.tenseDetector}
+                </Link>
+              </Button>
+              <Button asChild variant="outline" size="sm">
                 <Link href="/lessons" prefetch={false}>
                   <CalendarDays className="mr-1.5 h-3.5 w-3.5" />
                   {messages.nav.lessons}
                 </Link>
               </Button>
-              <Button asChild variant="outline" size="sm">
-                <Link href="/vocabulary" prefetch={false}>
-                  <BookOpen className="mr-1.5 h-3.5 w-3.5" />
-                  {messages.nav.passiveVocabulary}
+              <Button asChild size="sm">
+                <Link href="/quizzes/new" prefetch={false}>
+                  <PlusCircle className="mr-1.5 h-3.5 w-3.5" />
+                  {messages.dashboard.student.createQuizButton}
                 </Link>
               </Button>
             </div>

@@ -40,6 +40,7 @@ interface StudentConnectionRow {
 interface StudentTutorConnectionRow {
   tutor_id: string;
   lesson_price_cents: number;
+  miro_board_url?: string | null;
   tutor_profile: {
     full_name: string | null;
     email: string;
@@ -86,6 +87,7 @@ interface TutorLessonRow {
 
 interface StudentLessonRow {
   id: string;
+  tutor_id: string;
   title: string | null;
   lesson_date: string;
   start_time: string | null;
@@ -187,6 +189,7 @@ function mapStudentLessons(
       notes: row.notes,
       status: row.status,
       priceCents: row.price_cents,
+      tutorId: row.tutor_id,
       participantName:
         row.tutor_profile?.full_name || row.tutor_profile?.email || "Tutor",
       participantLabel: "Tutor",
@@ -335,7 +338,7 @@ export default async function LessonsPage({
       supabaseAdmin
         .from("tutor_student_lessons")
         .select(
-          "id, title, lesson_date, start_time, end_time, time_zone, start_at, end_at, notes, status, price_cents, meet_url, tutor_profile:profiles!tutor_student_lessons_tutor_id_fkey(full_name, email)",
+          "id, tutor_id, title, lesson_date, start_time, end_time, time_zone, start_at, end_at, notes, status, price_cents, meet_url, tutor_profile:profiles!tutor_student_lessons_tutor_id_fkey(full_name, email)",
         )
         .eq("student_id", userId)
         .order("lesson_date", { ascending: true })
@@ -343,7 +346,7 @@ export default async function LessonsPage({
       supabaseAdmin
         .from("tutor_students")
         .select(
-          "tutor_id, lesson_price_cents, tutor_profile:profiles!tutor_students_tutor_id_fkey(full_name, email)",
+          "tutor_id, lesson_price_cents, miro_board_url, tutor_profile:profiles!tutor_students_tutor_id_fkey(full_name, email)",
         )
         .eq("student_id", userId)
         .eq("status", "active"),
@@ -368,6 +371,12 @@ export default async function LessonsPage({
       []) as LessonBalanceTransactionRow[];
     const completedLessonCharges = (completedLessonsResult ??
       []) as CompletedLessonChargeRow[];
+    const miroBoardByTutorId = new Map(
+      tutorConnections.map((row) => [
+        row.tutor_id,
+        row.miro_board_url ?? null,
+      ]),
+    );
     const lessonBalanceSummaries = buildLessonBalanceSummaries(
       tutorConnections
         .map((row) => ({
@@ -389,7 +398,10 @@ export default async function LessonsPage({
         completedLessonCharges,
         "tutor_id",
       ),
-    );
+    ).map((summary) => ({
+      ...summary,
+      miroBoardUrl: miroBoardByTutorId.get(summary.participantId) ?? null,
+    }));
 
     return (
       <LessonsScheduleClient

@@ -1,16 +1,16 @@
+import Link from "next/link";
+import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { redirect } from "next/navigation";
 import { BillingPageHeader } from "@/components/billing/billing-page-header";
 import {
   Card,
   CardContent,
-  CardDescription,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Separator } from "@/components/ui/separator";
+import { Button } from "@/components/ui/button";
 import {
   CreditCard,
   Captions,
@@ -53,10 +53,10 @@ import {
   GEMINI_TRANSCRIPTION_MODEL,
   GEMINI_TTS_MODEL,
 } from "@/lib/gemini/client";
+import { cn } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
-/* ─── helpers ─── */
 function pct(used: number, total: number) {
   if (!isFinite(total) || total === 0) return 0;
   return Math.min(100, Math.round((used / total) * 100));
@@ -82,7 +82,6 @@ function isCurrentMonth(
   );
 }
 
-/* ─── Page ─── */
 export default async function BillingPage() {
   const supabase = await createClient();
 
@@ -104,7 +103,6 @@ export default async function BillingPage() {
   const plan = await getPlan(profile.plan);
   const isSuperadmin = role === "superadmin";
 
-  /* ── Auto-reset monthly counter if needed ── */
   const resetAt = new Date(profile.ai_calls_reset_at);
   const monthStart = new Date();
   monthStart.setDate(1);
@@ -112,7 +110,6 @@ export default async function BillingPage() {
 
   let aiCallsUsed = profile.ai_calls_this_month ?? 0;
   if (resetAt < monthStart) {
-    // New month — reset counter (fire-and-forget)
     aiCallsUsed = 0;
     supabase
       .from("profiles")
@@ -124,7 +121,6 @@ export default async function BillingPage() {
       .then(() => {});
   }
 
-  /* ── Personal usage this month ── */
   const monthISO = monthStart.toISOString();
 
   let quizUsed = 0;
@@ -148,7 +144,7 @@ export default async function BillingPage() {
   }
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-5">
       <BillingPageHeader
         currentSection="usage"
         title={messages.billing.title}
@@ -159,56 +155,71 @@ export default async function BillingPage() {
         }
       />
 
-      {!isSuperadmin && (
-        <Card>
-          <CardHeader>
-            <div className="flex items-center justify-between">
-              <CardTitle className="text-lg flex items-center gap-2">
-                <Crown className="h-5 w-5 text-yellow-500" />
+      {!isSuperadmin ? (
+        <Card className="border-primary/30 bg-card/70 shadow-xs">
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <CardTitle className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
                 {messages.billing.currentPlanTitle(
                   getLocalizedPlanName(messages, plan.key),
                 )}
               </CardTitle>
-              <Badge variant={plan.badge}>
+              <Badge variant={plan.badge} className="text-[11px]">
                 {plan.price === 0
                   ? messages.billing.freeBadge
                   : messages.billing.paidBadge(plan.price)}
               </Badge>
             </div>
-            <CardDescription>
-              {plan.key === "free"
-                ? messages.billing.freePlanDescription
-                : messages.billing.subscribedDescription(
-                    getLocalizedPlanName(messages, plan.key),
-                  )}
-            </CardDescription>
+            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-amber-500/15 text-amber-500">
+              <Crown className="h-3.5 w-3.5" />
+            </div>
           </CardHeader>
-          <CardContent>
-            <ul className="grid gap-2 sm:grid-cols-2">
+          <CardContent className="space-y-3">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+              <p className="text-xs text-muted-foreground">
+                {plan.key === "free"
+                  ? messages.billing.freePlanDescription
+                  : messages.billing.subscribedDescription(
+                      getLocalizedPlanName(messages, plan.key),
+                    )}
+              </p>
+              <Button
+                asChild
+                variant="outline"
+                size="sm"
+                className="h-7 shrink-0 px-2.5 text-xs"
+              >
+                <Link href="/billing/plans" prefetch={false}>
+                  {messages.billing.plansTab}
+                </Link>
+              </Button>
+            </div>
+            <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
               {getLocalizedPlanFeatures(messages, plan).map((f) => (
-                <li key={f} className="flex items-start gap-2 text-sm">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-green-500" />
-                  {f}
+                <li
+                  key={f}
+                  className="flex items-start gap-2 text-xs text-foreground/90"
+                >
+                  <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-500" />
+                  <span>{f}</span>
                 </li>
               ))}
             </ul>
           </CardContent>
         </Card>
-      )}
+      ) : null}
 
-      {/* ═══════════════════════════════════════ */}
-      {/*  Usage meters                           */}
-      {/* ═══════════════════════════════════════ */}
       {isSuperadmin ? (
         <SuperadminOverviewCards
           appLanguage={appLanguage}
           messages={messages}
         />
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           <UsageMeter
             title={messages.billing.usageTitles.aiCalls}
-            icon={<Cpu className="h-4 w-4 text-muted-foreground" />}
+            icon={<Cpu className="h-3.5 w-3.5" />}
+            iconBgClass="bg-violet-500/10 text-violet-400"
             used={aiCallsUsed}
             limit={plan.aiCallsPerMonth}
             color="bg-violet-500"
@@ -216,15 +227,17 @@ export default async function BillingPage() {
           />
           <UsageMeter
             title={messages.billing.usageTitles.quizzesCreated}
-            icon={<BookOpen className="h-4 w-4 text-muted-foreground" />}
+            icon={<BookOpen className="h-3.5 w-3.5" />}
+            iconBgClass="bg-sky-500/10 text-sky-400"
             used={quizUsed}
             limit={plan.quizzesPerMonth}
-            color="bg-blue-500"
+            color="bg-sky-500"
             messages={messages}
           />
           <UsageMeter
             title={messages.billing.usageTitles.wordBanks}
-            icon={<Database className="h-4 w-4 text-muted-foreground" />}
+            icon={<Database className="h-3.5 w-3.5" />}
+            iconBgClass="bg-amber-500/10 text-amber-400"
             used={wbUsed}
             limit={plan.wordBanks}
             color="bg-amber-500"
@@ -234,12 +247,9 @@ export default async function BillingPage() {
         </div>
       )}
 
-      {/* ═══════════════════════════════════════ */}
-      {/*  Superadmin: Platform AI cost section   */}
-      {/* ═══════════════════════════════════════ */}
-      {role === "superadmin" && (
+      {role === "superadmin" ? (
         <AdminUsageSection appLanguage={appLanguage} messages={messages} />
-      )}
+      ) : null}
     </div>
   );
 }
@@ -293,16 +303,18 @@ async function SuperadminOverviewCards({
   const monthLabel = formatMonthNameForAppLanguage(appLanguage, new Date());
 
   return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
       <PlatformStatCard
         title={messages.billing.usageTitles.aiCalls}
-        icon={<Cpu className="h-4 w-4 text-muted-foreground" />}
+        icon={<Cpu className="h-3.5 w-3.5" />}
+        iconBgClass="bg-violet-500/10 text-violet-400"
         value={totalAiCallsThisMonth.toLocaleString()}
         description={messages.billing.platformDescriptions.aiCalls(monthLabel)}
       />
       <PlatformStatCard
         title={messages.billing.usageTitles.quizzesCreated}
-        icon={<BookOpen className="h-4 w-4 text-muted-foreground" />}
+        icon={<BookOpen className="h-3.5 w-3.5" />}
+        iconBgClass="bg-sky-500/10 text-sky-400"
         value={totalQuizzes.toLocaleString()}
         description={messages.billing.platformDescriptions.quizzesCreated(
           monthlyQuizzes.toLocaleString(),
@@ -310,7 +322,8 @@ async function SuperadminOverviewCards({
       />
       <PlatformStatCard
         title={messages.billing.usageTitles.wordBanks}
-        icon={<Database className="h-4 w-4 text-muted-foreground" />}
+        icon={<Database className="h-3.5 w-3.5" />}
+        iconBgClass="bg-amber-500/10 text-amber-400"
         value={totalWordBanks.toLocaleString()}
         description={messages.billing.platformDescriptions.wordBanks}
       />
@@ -321,34 +334,50 @@ async function SuperadminOverviewCards({
 function PlatformStatCard({
   title,
   icon,
+  iconBgClass,
   value,
   description,
+  cardClassName,
 }: {
   title: string;
   icon: React.ReactNode;
+  iconBgClass: string;
   value: string;
   description: string;
+  cardClassName?: string;
 }) {
   return (
-    <Card>
-      <CardHeader className="flex flex-row items-center justify-between pb-2">
-        <CardTitle className="text-sm font-medium">{title}</CardTitle>
-        {icon}
+    <Card
+      className={cn(
+        "border-border/70 bg-card/70 shadow-xs",
+        cardClassName,
+      )}
+    >
+      <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+        <CardTitle className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+          {title}
+        </CardTitle>
+        <div
+          className={cn(
+            "flex h-7 w-7 shrink-0 items-center justify-center rounded-md",
+            iconBgClass,
+          )}
+        >
+          {icon}
+        </div>
       </CardHeader>
       <CardContent>
-        <div className="text-2xl font-bold">{value}</div>
-        <p className="text-xs text-muted-foreground">{description}</p>
+        <div className="text-2xl font-bold tabular-nums">{value}</div>
+        <p className="mt-1 text-xs text-muted-foreground">{description}</p>
       </CardContent>
     </Card>
   );
 }
 
-/* ─────────────────────────── */
-/*  Reusable usage meter card  */
-/* ─────────────────────────── */
 function UsageMeter({
   title,
   icon,
+  iconBgClass,
   used,
   limit,
   color,
@@ -357,6 +386,7 @@ function UsageMeter({
 }: {
   title: string;
   icon: React.ReactNode;
+  iconBgClass: string;
   used: number;
   limit: number;
   color: string;
@@ -368,21 +398,49 @@ function UsageMeter({
   const isOver = percentage >= 100;
 
   return (
-    <Card>
-      <CardHeader className="flex flex-row items-center justify-between pb-2">
-        <CardTitle className="text-sm font-medium">{title}</CardTitle>
-        {icon}
+    <Card
+      className={cn(
+        "shadow-xs",
+        isOver
+          ? "border-destructive/45 bg-destructive/[0.05]"
+          : isWarning
+            ? "border-amber-500/40 bg-amber-500/[0.05]"
+            : "border-border/70 bg-card/70",
+      )}
+    >
+      <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+        <CardTitle className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+          {title}
+        </CardTitle>
+        <div
+          className={cn(
+            "flex h-7 w-7 shrink-0 items-center justify-center rounded-md",
+            iconBgClass,
+          )}
+        >
+          {icon}
+        </div>
       </CardHeader>
       <CardContent className="space-y-2">
-        <div className="text-2xl font-bold">
-          {used.toLocaleString()}{" "}
-          <span className="text-sm font-normal text-muted-foreground">
-            / {fmtLimit(limit)}
-          </span>
+        <div className="flex items-baseline justify-between gap-2">
+          <div className="text-2xl font-bold tabular-nums">
+            {used.toLocaleString()}{" "}
+            <span className="text-sm font-normal text-muted-foreground">
+              / {fmtLimit(limit)}
+            </span>
+          </div>
+          {isFinite(limit) ? (
+            <span className="text-xs font-medium tabular-nums text-muted-foreground">
+              {percentage}%
+            </span>
+          ) : null}
         </div>
-        <div className="relative h-2 w-full overflow-hidden rounded-full bg-muted">
+        <div className="relative h-1.5 w-full overflow-hidden rounded-full bg-muted">
           <div
-            className={`h-full rounded-full transition-all ${isOver ? "bg-red-500" : isWarning ? "bg-amber-500" : color}`}
+            className={cn(
+              "h-full rounded-full transition-all",
+              isOver ? "bg-destructive" : isWarning ? "bg-amber-500" : color,
+            )}
             style={{ width: `${Math.min(percentage, 100)}%` }}
           />
         </div>
@@ -402,9 +460,6 @@ function UsageMeter({
   );
 }
 
-/* ─────────────────────────────────────────── */
-/*  Admin-only: platform-wide AI cost section  */
-/* ─────────────────────────────────────────── */
 async function AdminUsageSection({
   appLanguage,
   messages,
@@ -439,15 +494,17 @@ async function AdminUsageSection({
     });
 
     return (
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-lg">
+      <Card className="border-destructive/40 bg-destructive/[0.05] shadow-xs">
+        <CardHeader className="pb-2">
+          <CardTitle className="text-xs font-medium uppercase tracking-wider text-destructive">
             {messages.billing.loadFailedTitle}
           </CardTitle>
-          <CardDescription>
-            {messages.billing.loadFailedDescription}
-          </CardDescription>
         </CardHeader>
+        <CardContent>
+          <p className="text-xs text-muted-foreground">
+            {messages.billing.loadFailedDescription}
+          </p>
+        </CardContent>
       </Card>
     );
   }
@@ -521,14 +578,12 @@ async function AdminUsageSection({
   const totalTrackedCost = textCost + speechToTextCost + ttsCost;
 
   return (
-    <>
-      <Separator className="my-2" />
-
-      <div>
-        <h2 className="text-xl font-semibold tracking-tight">
+    <div className="space-y-4">
+      <div className="space-y-0.5 border-t border-border/50 pt-4">
+        <h2 className="text-base font-semibold tracking-tight">
           {messages.billing.platformAiUsageTitle}
         </h2>
-        <p className="text-sm text-muted-foreground">
+        <p className="text-xs text-muted-foreground">
           {messages.billing.platformAiUsageDescription(
             GEMINI_MODEL,
             GEMINI_TTS_MODEL,
@@ -538,179 +593,136 @@ async function AdminUsageSection({
         </p>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-5">
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium">
-              {messages.billing.usageTitles.generalTextRequests}
-            </CardTitle>
-            <Cpu className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">
-              {textRequestCount.toLocaleString()}
-            </div>
-            <p className="text-xs text-muted-foreground">
-              {messages.billing.generalTextRequestsSummary(
-                formatApproxUsd(textCost),
-                textPromptTokens.toLocaleString(),
-                textResponseTokens.toLocaleString(),
-              )}
-            </p>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium">
-              {messages.billing.usageTitles.speechToTextRequests}
-            </CardTitle>
-            <Captions className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">
-              {speechToTextRequestCount.toLocaleString()}
-            </div>
-            <p className="text-xs text-muted-foreground">
-              {messages.billing.speechToTextRequestsSummary(
-                formatApproxUsd(speechToTextCost),
-                speechToTextPromptTokens.toLocaleString(),
-                speechToTextResponseTokens.toLocaleString(),
-              )}
-            </p>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium">
-              {messages.billing.usageTitles.ttsRequests}
-            </CardTitle>
-            <Zap className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">
-              {ttsRequestCount.toLocaleString()}
-            </div>
-            <p className="text-xs text-muted-foreground">
-              {messages.billing.ttsRequestsSummary(
-                formatApproxUsd(ttsCost),
-                ttsPromptTokens.toLocaleString(),
-                ttsAudioOutputTokens.toLocaleString(),
-              )}
-            </p>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium">
-              {messages.billing.usageTitles.trackedAiCost}
-            </CardTitle>
-            <CreditCard className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">
-              {formatApproxUsd(totalTrackedCost)}
-            </div>
-            <p className="text-xs text-muted-foreground">
-              {messages.billing.trackedCostSummary(
-                trackedRequestCount.toLocaleString(),
-                monthLabel,
-              )}
-            </p>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium">
-              {messages.billing.usageTitles.unallocatedCalls}
-            </CardTitle>
-            <TrendingUp className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">
-              {legacyCombinedCalls.toLocaleString()}
-            </div>
-            <p className="text-xs text-muted-foreground">
-              {legacyCombinedCalls > 0
-                ? messages.billing.unallocatedCallsOld
-                : messages.billing.unallocatedCallsNone}
-            </p>
-          </CardContent>
-        </Card>
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+        <PlatformStatCard
+          title={messages.billing.usageTitles.generalTextRequests}
+          icon={<Cpu className="h-3.5 w-3.5" />}
+          iconBgClass="bg-sky-500/10 text-sky-400"
+          value={textRequestCount.toLocaleString()}
+          description={messages.billing.generalTextRequestsSummary(
+            formatApproxUsd(textCost),
+            textPromptTokens.toLocaleString(),
+            textResponseTokens.toLocaleString(),
+          )}
+        />
+        <PlatformStatCard
+          title={messages.billing.usageTitles.speechToTextRequests}
+          icon={<Captions className="h-3.5 w-3.5" />}
+          iconBgClass="bg-violet-500/10 text-violet-400"
+          value={speechToTextRequestCount.toLocaleString()}
+          description={messages.billing.speechToTextRequestsSummary(
+            formatApproxUsd(speechToTextCost),
+            speechToTextPromptTokens.toLocaleString(),
+            speechToTextResponseTokens.toLocaleString(),
+          )}
+        />
+        <PlatformStatCard
+          title={messages.billing.usageTitles.ttsRequests}
+          icon={<Zap className="h-3.5 w-3.5" />}
+          iconBgClass="bg-amber-500/10 text-amber-400"
+          value={ttsRequestCount.toLocaleString()}
+          description={messages.billing.ttsRequestsSummary(
+            formatApproxUsd(ttsCost),
+            ttsPromptTokens.toLocaleString(),
+            ttsAudioOutputTokens.toLocaleString(),
+          )}
+        />
+        <PlatformStatCard
+          title={messages.billing.usageTitles.trackedAiCost}
+          icon={<CreditCard className="h-3.5 w-3.5" />}
+          iconBgClass="bg-emerald-500/15 text-emerald-500"
+          cardClassName="border-emerald-500/35 bg-emerald-500/[0.05]"
+          value={formatApproxUsd(totalTrackedCost)}
+          description={messages.billing.trackedCostSummary(
+            trackedRequestCount.toLocaleString(),
+            monthLabel,
+          )}
+        />
+        <PlatformStatCard
+          title={messages.billing.usageTitles.unallocatedCalls}
+          icon={<TrendingUp className="h-3.5 w-3.5" />}
+          iconBgClass="bg-muted text-muted-foreground"
+          value={legacyCombinedCalls.toLocaleString()}
+          description={
+            legacyCombinedCalls > 0
+              ? messages.billing.unallocatedCallsOld
+              : messages.billing.unallocatedCallsNone
+          }
+        />
       </div>
 
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-lg">
+      <Card className="border-border/70 bg-card/70 shadow-xs">
+        <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+          <CardTitle className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
             {messages.billing.pricingBasisTitle}
           </CardTitle>
-          <CardDescription>
-            {messages.billing.pricingBasisDescription}
-          </CardDescription>
+          <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
+            <CreditCard className="h-3.5 w-3.5" />
+          </div>
         </CardHeader>
-        <CardContent className="space-y-3 text-sm text-muted-foreground">
-          <div className="grid gap-3 md:grid-cols-2">
-            <div className="rounded-lg border bg-muted/30 p-3">
-              <p className="font-medium text-foreground">{GEMINI_MODEL}</p>
-              <p>
+        <CardContent className="space-y-3">
+          <p className="text-xs text-muted-foreground">
+            {messages.billing.pricingBasisDescription}
+          </p>
+          <div className="grid gap-3 md:grid-cols-3">
+            <div className="space-y-1 rounded-lg border border-border/60 bg-background/50 p-3 text-xs tabular-nums">
+              <p className="font-semibold text-foreground">{GEMINI_MODEL}</p>
+              <p className="text-muted-foreground">
                 {messages.billing.inputTokensPrice(
                   formatApproxUsd(GEMINI_TEXT_INPUT_COST_PER_MILLION),
                 )}
               </p>
-              <p>
+              <p className="text-muted-foreground">
                 {messages.billing.outputTokensPrice(
                   formatApproxUsd(GEMINI_TEXT_OUTPUT_COST_PER_MILLION),
                 )}
               </p>
             </div>
-            <div className="rounded-lg border bg-muted/30 p-3">
-              <p className="font-medium text-foreground">{GEMINI_TTS_MODEL}</p>
-              <p>
+            <div className="space-y-1 rounded-lg border border-border/60 bg-background/50 p-3 text-xs tabular-nums">
+              <p className="font-semibold text-foreground">
+                {GEMINI_TTS_MODEL}
+              </p>
+              <p className="text-muted-foreground">
                 {messages.billing.inputTextTokensPrice(
                   formatApproxUsd(GEMINI_TTS_INPUT_COST_PER_MILLION),
                 )}
               </p>
-              <p>
+              <p className="text-muted-foreground">
                 {messages.billing.outputAudioTokensPrice(
                   formatApproxUsd(GEMINI_TTS_OUTPUT_COST_PER_MILLION),
                 )}
               </p>
             </div>
-            <div className="rounded-lg border bg-muted/30 p-3">
-              <p className="font-medium text-foreground">
+            <div className="space-y-1 rounded-lg border border-border/60 bg-background/50 p-3 text-xs tabular-nums">
+              <p className="font-semibold text-foreground">
                 {GEMINI_TRANSCRIPTION_MODEL}
               </p>
-              <p>
+              <p className="text-muted-foreground">
                 {messages.billing.inputAudioTokensPrice(
                   formatApproxUsd(GEMINI_STT_INPUT_COST_PER_MILLION),
                 )}
               </p>
-              <p>
+              <p className="text-muted-foreground">
                 {messages.billing.outputTokensPrice(
                   formatApproxUsd(GEMINI_STT_OUTPUT_COST_PER_MILLION),
                 )}
               </p>
             </div>
           </div>
-          <p className="text-xs">
-            {messages.billing.estimationNote(AUDIO_TOKENS_PER_SECOND)}
-          </p>
-          <p className="text-xs">
-            {messages.billing.estimatedRequests(estimatedEventCount)}
-          </p>
-          {legacyCombinedCalls > 0 && (
-            <p className="text-xs">
-              {messages.billing.legacyCombinedCalls(
-                monthLabel,
-                legacyCombinedCalls.toLocaleString(),
-              )}
-            </p>
-          )}
+          <div className="space-y-1 text-xs text-muted-foreground">
+            <p>{messages.billing.estimationNote(AUDIO_TOKENS_PER_SECOND)}</p>
+            <p>{messages.billing.estimatedRequests(estimatedEventCount)}</p>
+            {legacyCombinedCalls > 0 ? (
+              <p>
+                {messages.billing.legacyCombinedCalls(
+                  monthLabel,
+                  legacyCombinedCalls.toLocaleString(),
+                )}
+              </p>
+            ) : null}
+          </div>
         </CardContent>
       </Card>
-    </>
+    </div>
   );
 }

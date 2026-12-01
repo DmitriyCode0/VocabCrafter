@@ -12,12 +12,10 @@ import {
   GraduationCap,
   Users,
   ClipboardList,
-  MessageSquare,
   BarChart3,
   CreditCard,
   Settings,
   TrendingUp,
-  Brain,
   History,
   UserCheck,
   UserPlus,
@@ -50,7 +48,6 @@ const SHARED_PAGE_ICONS = {
   classes: GraduationCap,
   lessons: CalendarDays,
   assignments: ClipboardList,
-  mastery: Brain,
   progress: TrendingUp,
   vocabulary: BookMarked,
   library: LibraryBig,
@@ -65,19 +62,6 @@ const NAV_ITEMS: NavItem[] = [
     icon: SHARED_PAGE_ICONS.dashboard,
     roles: ["student", "tutor", "superadmin"],
   },
-  // Student items
-  {
-    labelKey: "myQuizzes",
-    href: "/quizzes",
-    icon: SHARED_PAGE_ICONS.quizzes,
-    roles: ["student"],
-  },
-  {
-    labelKey: "myClasses",
-    href: "/classes",
-    icon: SHARED_PAGE_ICONS.classes,
-    roles: ["student"],
-  },
   {
     labelKey: "lessons",
     href: "/lessons",
@@ -85,53 +69,28 @@ const NAV_ITEMS: NavItem[] = [
     roles: ["student", "tutor"],
   },
   {
+    labelKey: "myQuizzes",
+    href: "/quizzes",
+    icon: SHARED_PAGE_ICONS.quizzes,
+    roles: ["student", "tutor"],
+  },
+  {
+    labelKey: "myClasses",
+    href: "/classes",
+    icon: SHARED_PAGE_ICONS.classes,
+    roles: ["student", "tutor"],
+  },
+  {
     labelKey: "assignments",
     href: "/assignments",
     icon: SHARED_PAGE_ICONS.assignments,
-    roles: ["student"],
-  },
-  {
-    labelKey: "progress",
-    href: "/progress",
-    icon: SHARED_PAGE_ICONS.progress,
-    roles: ["student"],
-  },
-  {
-    labelKey: "vocabMastery",
-    href: "/mastery",
-    icon: SHARED_PAGE_ICONS.mastery,
-    roles: ["student"],
-  },
-  {
-    labelKey: "feedback",
-    href: "/feedback",
-    icon: MessageSquare,
-    roles: ["student"],
+    roles: ["student", "tutor"],
   },
   {
     labelKey: "myTutors",
     href: "/tutors",
     icon: UserCheck,
     roles: ["student"],
-  },
-  // Tutor items
-  {
-    labelKey: "myQuizzes",
-    href: "/quizzes",
-    icon: SHARED_PAGE_ICONS.quizzes,
-    roles: ["tutor"],
-  },
-  {
-    labelKey: "myClasses",
-    href: "/classes",
-    icon: SHARED_PAGE_ICONS.classes,
-    roles: ["tutor"],
-  },
-  {
-    labelKey: "assignments",
-    href: "/assignments",
-    icon: SHARED_PAGE_ICONS.assignments,
-    roles: ["tutor"],
   },
   {
     labelKey: "myStudents",
@@ -141,11 +100,16 @@ const NAV_ITEMS: NavItem[] = [
   },
   {
     labelKey: "progress",
+    href: "/progress",
+    icon: SHARED_PAGE_ICONS.progress,
+    roles: ["student"],
+  },
+  {
+    labelKey: "progress",
     href: "/results",
     icon: SHARED_PAGE_ICONS.progress,
     roles: ["tutor"],
   },
-  // Shared items
   {
     labelKey: "history",
     href: "/history",
@@ -156,7 +120,7 @@ const NAV_ITEMS: NavItem[] = [
     labelKey: "passiveVocabulary",
     href: "/vocabulary",
     icon: SHARED_PAGE_ICONS.vocabulary,
-    roles: ["student", "tutor", "superadmin"],
+    roles: ["tutor", "superadmin"],
   },
   {
     labelKey: "library",

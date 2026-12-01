@@ -2,7 +2,7 @@
 
 import { useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { Crown, Save, Sparkles, Zap } from "lucide-react";
+import { Check, Crown, Save, Sparkles, Zap } from "lucide-react";
 import { toast } from "sonner";
 
 import { InfoLabel } from "@/components/shared/info-label";
@@ -18,6 +18,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
+  fmtLimit,
   PLAN_LIMIT_DETAILS,
   PLAN_LIMIT_DETAIL_ORDER,
   PLAN_ORDER,
@@ -32,6 +33,7 @@ import {
   getLocalizedPlanLimitDetail,
   getLocalizedPlanName,
 } from "@/lib/i18n/plans";
+import { cn } from "@/lib/utils";
 import type { Role } from "@/types/roles";
 import { savePlanLimits } from "@/app/(platform)/plans/actions";
 
@@ -100,16 +102,25 @@ function parseOptionalNumber(
   return parseRequiredNumber(normalized, label, messages);
 }
 
-function getPlanIcon(planKey: PlanKey) {
+function getPlanVisuals(planKey: PlanKey) {
   if (planKey === "premium") {
-    return Crown;
+    return {
+      icon: Crown,
+      iconClassName: "bg-amber-500/15 text-amber-500",
+    };
   }
 
   if (planKey === "pro") {
-    return Zap;
+    return {
+      icon: Zap,
+      iconClassName: "bg-primary/15 text-primary",
+    };
   }
 
-  return Sparkles;
+  return {
+    icon: Sparkles,
+    iconClassName: "bg-muted text-muted-foreground",
+  };
 }
 
 export function PlansPageContent({
@@ -236,19 +247,22 @@ export function PlansPageContent({
   }
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6">
       {showHeader ? (
-        <div>
+        <div className="border-b border-border/50 pb-4">
           <h1 className="text-2xl font-bold tracking-tight">
             {messages.plans.title}
           </h1>
-          <p className="text-muted-foreground">{messages.plans.description}</p>
+          <p className="text-sm text-muted-foreground">
+            {messages.plans.description}
+          </p>
         </div>
       ) : null}
 
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid gap-3 md:grid-cols-3">
         {orderedPlans.map((plan) => {
-          const Icon = getPlanIcon(plan.key);
+          const visuals = getPlanVisuals(plan.key);
+          const Icon = visuals.icon;
           const isCurrent = currentPlanKey === plan.key;
           const planName = getLocalizedPlanName(messages, plan.key);
           const planDescription = getLocalizedPlanDescription(
@@ -259,64 +273,65 @@ export function PlansPageContent({
           return (
             <Card
               key={plan.key}
-              className={
+              className={cn(
+                "border-border/70 bg-card/70 shadow-xs",
                 isCurrent
-                  ? "border-primary ring-2 ring-primary/20"
+                  ? "border-primary/50 bg-primary/[0.04] ring-1 ring-primary/20"
                   : plan.highlighted
-                    ? "border-primary/40"
-                    : ""
-              }
+                    ? "border-primary/30"
+                    : "",
+              )}
             >
-              <CardHeader className="pb-3">
-                <div className="flex items-center justify-between gap-3">
-                  <CardTitle className="flex items-center gap-2 text-base">
-                    <Icon
-                      className={
-                        plan.key === "premium"
-                          ? "h-4 w-4 text-yellow-500"
-                          : plan.key === "pro"
-                            ? "h-4 w-4 text-primary"
-                            : "h-4 w-4 text-muted-foreground"
-                      }
-                    />
+              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                <div className="flex flex-wrap items-center gap-2">
+                  <CardTitle className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
                     {planName}
                   </CardTitle>
-                  <div className="flex items-center gap-2">
-                    {isCurrent && (
-                      <Badge className="text-xs">
-                        {messages.plans.currentBadge}
-                      </Badge>
-                    )}
-                    {plan.highlighted && !isCurrent && (
-                      <Badge variant="secondary" className="text-xs">
-                        {messages.plans.popularBadge}
-                      </Badge>
-                    )}
-                  </div>
+                  {isCurrent ? (
+                    <Badge className="text-[11px]">
+                      {messages.plans.currentBadge}
+                    </Badge>
+                  ) : plan.highlighted ? (
+                    <Badge variant="secondary" className="text-[11px]">
+                      {messages.plans.popularBadge}
+                    </Badge>
+                  ) : null}
                 </div>
-                <div className="space-y-1 pt-1">
-                  <div>
-                    <span className="text-3xl font-bold">
+                <div
+                  className={cn(
+                    "flex h-7 w-7 shrink-0 items-center justify-center rounded-md",
+                    visuals.iconClassName,
+                  )}
+                >
+                  <Icon className="h-3.5 w-3.5" />
+                </div>
+              </CardHeader>
+
+              <CardContent className="space-y-4">
+                <div className="space-y-1">
+                  <div className="flex items-baseline gap-1">
+                    <span className="text-3xl font-bold tabular-nums">
                       {plan.price === 0
                         ? messages.plans.freePrice
                         : `$${plan.price}`}
                     </span>
-                    {plan.price > 0 && (
-                      <span className="text-sm text-muted-foreground">
-                        {" "}
+                    {plan.price > 0 ? (
+                      <span className="text-xs text-muted-foreground">
                         {messages.plans.perMonth}
                       </span>
-                    )}
+                    ) : null}
                   </div>
-                  <CardDescription>{planDescription}</CardDescription>
+                  <p className="text-xs text-muted-foreground">
+                    {planDescription}
+                  </p>
                 </div>
-              </CardHeader>
 
-              <CardContent className="space-y-5 pt-0 text-sm">
-                <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
-                  <div>
-                    <p className="font-medium">{plan.aiCallsPerMonth}</p>
-                    <p className="text-xs text-muted-foreground">
+                <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                  <div className="rounded-lg border border-border/55 bg-background/50 px-2.5 py-1.5">
+                    <p className="text-sm font-semibold tabular-nums">
+                      {fmtLimit(plan.aiCallsPerMonth)}
+                    </p>
+                    <p className="text-[11px] text-muted-foreground">
                       <InfoLabel
                         label={messages.plans.usageLabels.aiCalls}
                         description={
@@ -326,9 +341,11 @@ export function PlansPageContent({
                       />
                     </p>
                   </div>
-                  <div>
-                    <p className="font-medium">{plan.reportsPerMonth}</p>
-                    <p className="text-xs text-muted-foreground">
+                  <div className="rounded-lg border border-border/55 bg-background/50 px-2.5 py-1.5">
+                    <p className="text-sm font-semibold tabular-nums">
+                      {fmtLimit(plan.reportsPerMonth)}
+                    </p>
+                    <p className="text-[11px] text-muted-foreground">
                       <InfoLabel
                         label={messages.plans.usageLabels.reports}
                         description={
@@ -338,9 +355,11 @@ export function PlansPageContent({
                       />
                     </p>
                   </div>
-                  <div>
-                    <p className="font-medium">{plan.quizzesPerMonth}</p>
-                    <p className="text-xs text-muted-foreground">
+                  <div className="rounded-lg border border-border/55 bg-background/50 px-2.5 py-1.5">
+                    <p className="text-sm font-semibold tabular-nums">
+                      {fmtLimit(plan.quizzesPerMonth)}
+                    </p>
+                    <p className="text-[11px] text-muted-foreground">
                       <InfoLabel
                         label={messages.plans.usageLabels.quizzes}
                         description={
@@ -350,9 +369,11 @@ export function PlansPageContent({
                       />
                     </p>
                   </div>
-                  <div>
-                    <p className="font-medium">{plan.attemptsPerMonth}</p>
-                    <p className="text-xs text-muted-foreground">
+                  <div className="rounded-lg border border-border/55 bg-background/50 px-2.5 py-1.5">
+                    <p className="text-sm font-semibold tabular-nums">
+                      {fmtLimit(plan.attemptsPerMonth)}
+                    </p>
+                    <p className="text-[11px] text-muted-foreground">
                       <InfoLabel
                         label={messages.plans.usageLabels.attempts}
                         description={
@@ -362,9 +383,11 @@ export function PlansPageContent({
                       />
                     </p>
                   </div>
-                  <div>
-                    <p className="font-medium">{plan.wordBanks}</p>
-                    <p className="text-xs text-muted-foreground">
+                  <div className="rounded-lg border border-border/55 bg-background/50 px-2.5 py-1.5">
+                    <p className="text-sm font-semibold tabular-nums">
+                      {fmtLimit(plan.wordBanks)}
+                    </p>
+                    <p className="text-[11px] text-muted-foreground">
                       <InfoLabel
                         label={messages.plans.usageLabels.wordBanks}
                         description={
@@ -376,10 +399,10 @@ export function PlansPageContent({
                   </div>
                 </div>
 
-                <ul className="space-y-1.5 text-muted-foreground">
+                <ul className="space-y-1.5 text-xs text-muted-foreground">
                   {getLocalizedPlanFeatures(messages, plan).map((feature) => (
                     <li key={feature} className="flex items-start gap-2">
-                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                      <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-500" />
                       <span>{feature}</span>
                     </li>
                   ))}
@@ -390,17 +413,17 @@ export function PlansPageContent({
         })}
       </div>
 
-      <div className="space-y-4">
-        <div>
-          <h2 className="text-xl font-semibold tracking-tight">
+      <div className="space-y-3">
+        <div className="space-y-0.5">
+          <h2 className="text-base font-semibold tracking-tight">
             {messages.plans.howLimitsWorkTitle}
           </h2>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-xs text-muted-foreground">
             {messages.plans.howLimitsWorkDescription}
           </p>
         </div>
 
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-5">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {visibleLimitDetailOrder.map((detailKey) => {
             const detail = PLAN_LIMIT_DETAILS[detailKey];
             const localizedDetail = getLocalizedPlanLimitDetail(
@@ -409,18 +432,25 @@ export function PlansPageContent({
             );
 
             return (
-              <Card key={detailKey}>
-                <CardHeader className="pb-2">
-                  <CardTitle className="text-base flex items-center gap-2">
-                    <detail.icon className="h-4 w-4 text-primary" />
+              <Card
+                key={detailKey}
+                className="border-border/70 bg-card/70 shadow-xs"
+              >
+                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                  <CardTitle className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
                     {localizedDetail.title}
                   </CardTitle>
+                  <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
+                    <detail.icon className="h-3.5 w-3.5" />
+                  </div>
                 </CardHeader>
-                <CardContent className="space-y-2 text-sm text-muted-foreground">
+                <CardContent className="space-y-1.5 text-xs text-muted-foreground">
                   <p>{localizedDetail.description}</p>
-                  {localizedDetail.extra && (
-                    <p className="text-xs leading-5">{localizedDetail.extra}</p>
-                  )}
+                  {localizedDetail.extra ? (
+                    <p className="text-[11px] leading-relaxed text-muted-foreground/85">
+                      {localizedDetail.extra}
+                    </p>
+                  ) : null}
                 </CardContent>
               </Card>
             );
@@ -428,219 +458,265 @@ export function PlansPageContent({
         </div>
       </div>
 
-      {isSuperadmin && (
-        <div className="space-y-4">
-          <div>
-            <h2 className="text-xl font-semibold tracking-tight">
+      {isSuperadmin ? (
+        <div className="space-y-3">
+          <div className="space-y-0.5 border-t border-border/50 pt-4">
+            <h2 className="text-base font-semibold tracking-tight">
               {messages.plans.editor.title}
             </h2>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-xs text-muted-foreground">
               {messages.plans.editor.description}
             </p>
           </div>
 
-          <div className="grid gap-4 xl:grid-cols-3">
+          <div className="grid gap-3 xl:grid-cols-3">
             {orderedPlans.map((plan) => {
+              const visuals = getPlanVisuals(plan.key);
+              const Icon = visuals.icon;
               const draft = editorState[plan.key];
               const savingThisPlan = isPending && pendingPlanKey === plan.key;
 
               return (
-                <Card key={`${plan.key}-editor`}>
-                  <CardHeader>
-                    <CardTitle className="text-base">
-                      {getLocalizedPlanName(messages, plan.key)}
-                    </CardTitle>
-                    <CardDescription>
-                      {getLocalizedPlanDescription(messages, plan.key)}
-                    </CardDescription>
+                <Card
+                  key={`${plan.key}-editor`}
+                  className="border-border/70 bg-card/70 shadow-xs"
+                >
+                  <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                    <div>
+                      <CardTitle className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                        {getLocalizedPlanName(messages, plan.key)}
+                      </CardTitle>
+                      <CardDescription className="mt-1 text-xs">
+                        {getLocalizedPlanDescription(messages, plan.key)}
+                      </CardDescription>
+                    </div>
+                    <div
+                      className={cn(
+                        "flex h-7 w-7 shrink-0 items-center justify-center rounded-md",
+                        visuals.iconClassName,
+                      )}
+                    >
+                      <Icon className="h-3.5 w-3.5" />
+                    </div>
                   </CardHeader>
-                  <CardContent className="space-y-4">
-                    <div className="space-y-2">
-                      <div className="flex items-center gap-2">
-                        <Label htmlFor={`${plan.key}-price`}>
-                          {messages.plans.editor.monthlyPrice}
-                        </Label>
-                        <InfoLabel
-                          label=""
-                          className="[&>span:first-child]:sr-only"
-                          description={
-                            getLocalizedPlanLimitDetail(messages, "price")
-                              .description
+                  <CardContent className="space-y-3">
+                    <div className="grid gap-3 sm:grid-cols-2">
+                      <div className="space-y-1.5">
+                        <div className="flex items-center gap-1.5">
+                          <Label
+                            htmlFor={`${plan.key}-price`}
+                            className="text-xs"
+                          >
+                            {messages.plans.editor.monthlyPrice}
+                          </Label>
+                          <InfoLabel
+                            label=""
+                            className="[&>span:first-child]:sr-only"
+                            description={
+                              getLocalizedPlanLimitDetail(messages, "price")
+                                .description
+                            }
+                          />
+                        </div>
+                        <Input
+                          id={`${plan.key}-price`}
+                          type="number"
+                          min="0"
+                          step="1"
+                          value={draft.price}
+                          onChange={(event) =>
+                            updateField(plan.key, "price", event.target.value)
                           }
                         />
                       </div>
-                      <Input
-                        id={`${plan.key}-price`}
-                        type="number"
-                        min="0"
-                        step="1"
-                        value={draft.price}
-                        onChange={(event) =>
-                          updateField(plan.key, "price", event.target.value)
-                        }
-                      />
-                    </div>
 
-                    <div className="space-y-2">
-                      <div className="flex items-center gap-2">
-                        <Label htmlFor={`${plan.key}-ai-calls`}>
-                          {messages.plans.editor.aiCallsPerMonth}
-                        </Label>
-                        <InfoLabel
-                          label=""
-                          className="[&>span:first-child]:sr-only"
-                          description={
-                            getLocalizedPlanLimitDetail(messages, "aiCalls")
-                              .description
+                      <div className="space-y-1.5">
+                        <div className="flex items-center gap-1.5">
+                          <Label
+                            htmlFor={`${plan.key}-ai-calls`}
+                            className="text-xs"
+                          >
+                            {messages.plans.editor.aiCallsPerMonth}
+                          </Label>
+                          <InfoLabel
+                            label=""
+                            className="[&>span:first-child]:sr-only"
+                            description={
+                              getLocalizedPlanLimitDetail(messages, "aiCalls")
+                                .description
+                            }
+                          />
+                        </div>
+                        <Input
+                          id={`${plan.key}-ai-calls`}
+                          type="number"
+                          min="0"
+                          step="1"
+                          value={draft.aiCallsPerMonth}
+                          onChange={(event) =>
+                            updateField(
+                              plan.key,
+                              "aiCallsPerMonth",
+                              event.target.value,
+                            )
                           }
                         />
                       </div>
-                      <Input
-                        id={`${plan.key}-ai-calls`}
-                        type="number"
-                        min="0"
-                        step="1"
-                        value={draft.aiCallsPerMonth}
-                        onChange={(event) =>
-                          updateField(
-                            plan.key,
-                            "aiCallsPerMonth",
-                            event.target.value,
-                          )
-                        }
-                      />
-                    </div>
 
-                    <div className="space-y-2">
-                      <div className="flex items-center gap-2">
-                        <Label htmlFor={`${plan.key}-reports`}>
-                          {messages.plans.editor.reportsPerMonth}
-                        </Label>
-                        <InfoLabel
-                          label=""
-                          className="[&>span:first-child]:sr-only"
-                          description={
-                            getLocalizedPlanLimitDetail(messages, "reports")
-                              .description
+                      <div className="space-y-1.5">
+                        <div className="flex items-center gap-1.5">
+                          <Label
+                            htmlFor={`${plan.key}-reports`}
+                            className="text-xs"
+                          >
+                            {messages.plans.editor.reportsPerMonth}
+                          </Label>
+                          <InfoLabel
+                            label=""
+                            className="[&>span:first-child]:sr-only"
+                            description={
+                              getLocalizedPlanLimitDetail(messages, "reports")
+                                .description
+                            }
+                          />
+                        </div>
+                        <Input
+                          id={`${plan.key}-reports`}
+                          type="number"
+                          min="0"
+                          step="1"
+                          placeholder={messages.plans.editor.reportsPlaceholder}
+                          value={draft.reportsPerMonth}
+                          onChange={(event) =>
+                            updateField(
+                              plan.key,
+                              "reportsPerMonth",
+                              event.target.value,
+                            )
                           }
                         />
                       </div>
-                      <Input
-                        id={`${plan.key}-reports`}
-                        type="number"
-                        min="0"
-                        step="1"
-                        placeholder={messages.plans.editor.reportsPlaceholder}
-                        value={draft.reportsPerMonth}
-                        onChange={(event) =>
-                          updateField(
-                            plan.key,
-                            "reportsPerMonth",
-                            event.target.value,
-                          )
-                        }
-                      />
-                    </div>
 
-                    <div className="space-y-2">
-                      <div className="flex items-center gap-2">
-                        <Label htmlFor={`${plan.key}-quizzes`}>
-                          {messages.plans.editor.quizzesPerMonth}
-                        </Label>
-                        <InfoLabel
-                          label=""
-                          className="[&>span:first-child]:sr-only"
-                          description={
-                            getLocalizedPlanLimitDetail(messages, "quizzes")
-                              .description
+                      <div className="space-y-1.5">
+                        <div className="flex items-center gap-1.5">
+                          <Label
+                            htmlFor={`${plan.key}-quizzes`}
+                            className="text-xs"
+                          >
+                            {messages.plans.editor.quizzesPerMonth}
+                          </Label>
+                          <InfoLabel
+                            label=""
+                            className="[&>span:first-child]:sr-only"
+                            description={
+                              getLocalizedPlanLimitDetail(messages, "quizzes")
+                                .description
+                            }
+                          />
+                        </div>
+                        <Input
+                          id={`${plan.key}-quizzes`}
+                          type="number"
+                          min="0"
+                          step="1"
+                          placeholder={
+                            messages.plans.editor.unlimitedPlaceholder
+                          }
+                          value={draft.quizzesPerMonth}
+                          onChange={(event) =>
+                            updateField(
+                              plan.key,
+                              "quizzesPerMonth",
+                              event.target.value,
+                            )
                           }
                         />
                       </div>
-                      <Input
-                        id={`${plan.key}-quizzes`}
-                        type="number"
-                        min="0"
-                        step="1"
-                        placeholder={messages.plans.editor.unlimitedPlaceholder}
-                        value={draft.quizzesPerMonth}
-                        onChange={(event) =>
-                          updateField(
-                            plan.key,
-                            "quizzesPerMonth",
-                            event.target.value,
-                          )
-                        }
-                      />
-                    </div>
 
-                    <div className="space-y-2">
-                      <div className="flex items-center gap-2">
-                        <Label htmlFor={`${plan.key}-attempts`}>
-                          {messages.plans.editor.attemptsPerMonth}
-                        </Label>
-                        <InfoLabel
-                          label=""
-                          className="[&>span:first-child]:sr-only"
-                          description={
-                            getLocalizedPlanLimitDetail(messages, "attempts")
-                              .description
+                      <div className="space-y-1.5">
+                        <div className="flex items-center gap-1.5">
+                          <Label
+                            htmlFor={`${plan.key}-attempts`}
+                            className="text-xs"
+                          >
+                            {messages.plans.editor.attemptsPerMonth}
+                          </Label>
+                          <InfoLabel
+                            label=""
+                            className="[&>span:first-child]:sr-only"
+                            description={
+                              getLocalizedPlanLimitDetail(messages, "attempts")
+                                .description
+                            }
+                          />
+                        </div>
+                        <Input
+                          id={`${plan.key}-attempts`}
+                          type="number"
+                          min="0"
+                          step="1"
+                          placeholder={
+                            messages.plans.editor.unlimitedPlaceholder
+                          }
+                          value={draft.attemptsPerMonth}
+                          onChange={(event) =>
+                            updateField(
+                              plan.key,
+                              "attemptsPerMonth",
+                              event.target.value,
+                            )
                           }
                         />
                       </div>
-                      <Input
-                        id={`${plan.key}-attempts`}
-                        type="number"
-                        min="0"
-                        step="1"
-                        placeholder={messages.plans.editor.unlimitedPlaceholder}
-                        value={draft.attemptsPerMonth}
-                        onChange={(event) =>
-                          updateField(
-                            plan.key,
-                            "attemptsPerMonth",
-                            event.target.value,
-                          )
-                        }
-                      />
-                    </div>
 
-                    <div className="space-y-2">
-                      <div className="flex items-center gap-2">
-                        <Label htmlFor={`${plan.key}-word-banks`}>
-                          {messages.plans.editor.wordBanks}
-                        </Label>
-                        <InfoLabel
-                          label=""
-                          className="[&>span:first-child]:sr-only"
-                          description={
-                            getLocalizedPlanLimitDetail(messages, "wordBanks")
-                              .description
+                      <div className="space-y-1.5">
+                        <div className="flex items-center gap-1.5">
+                          <Label
+                            htmlFor={`${plan.key}-word-banks`}
+                            className="text-xs"
+                          >
+                            {messages.plans.editor.wordBanks}
+                          </Label>
+                          <InfoLabel
+                            label=""
+                            className="[&>span:first-child]:sr-only"
+                            description={
+                              getLocalizedPlanLimitDetail(messages, "wordBanks")
+                                .description
+                            }
+                          />
+                        </div>
+                        <Input
+                          id={`${plan.key}-word-banks`}
+                          type="number"
+                          min="0"
+                          step="1"
+                          placeholder={
+                            messages.plans.editor.unlimitedPlaceholder
+                          }
+                          value={draft.wordBanks}
+                          onChange={(event) =>
+                            updateField(
+                              plan.key,
+                              "wordBanks",
+                              event.target.value,
+                            )
                           }
                         />
                       </div>
-                      <Input
-                        id={`${plan.key}-word-banks`}
-                        type="number"
-                        min="0"
-                        step="1"
-                        placeholder={messages.plans.editor.unlimitedPlaceholder}
-                        value={draft.wordBanks}
-                        onChange={(event) =>
-                          updateField(plan.key, "wordBanks", event.target.value)
-                        }
-                      />
                     </div>
 
-                    <p className="text-xs text-muted-foreground">
+                    <p className="text-[11px] text-muted-foreground">
                       {messages.plans.editor.helperText}
                     </p>
 
                     <Button
+                      size="sm"
                       onClick={() => handleSave(plan.key)}
                       disabled={savingThisPlan}
                       className="w-full"
                     >
-                      <Save className="h-4 w-4" />
+                      <Save className="mr-1.5 h-3.5 w-3.5" />
                       {savingThisPlan
                         ? messages.plans.editor.saving
                         : messages.plans.editor.save}
@@ -651,7 +727,7 @@ export function PlansPageContent({
             })}
           </div>
         </div>
-      )}
+      ) : null}
     </div>
   );
 }

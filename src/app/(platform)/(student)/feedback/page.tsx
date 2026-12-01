@@ -44,9 +44,13 @@ export default async function StudentFeedbackPage() {
 
   const { data: profile } = await supabase
     .from("profiles")
-    .select("app_language")
+    .select("role, app_language")
     .eq("id", user.id)
     .single();
+
+  if (profile?.role === "student") {
+    redirect("/dashboard");
+  }
 
   const appLanguage = normalizeAppLanguage(profile?.app_language);
   const messages = getAppMessages(appLanguage);

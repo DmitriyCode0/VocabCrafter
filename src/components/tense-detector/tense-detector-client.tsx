@@ -20,6 +20,7 @@ import {
   ArrowLeft,
   ArrowLeftRight,
   ArrowRight,
+  BookOpen,
   Check,
   CheckCircle2,
   ChevronDown,
@@ -108,6 +109,16 @@ import {
   PrepositionsChartView,
   type PrepositionsCustomSpotlight,
 } from "@/components/tense-detector/prepositions-chart-view";
+import {
+  ARTICLES_ANCHOR_RULE_UK,
+  getArticleGroupMeta,
+  type ArticleKey,
+  type ArticleRuleItem,
+} from "@/lib/grammar/articles-chart-data";
+import {
+  ArticlesChartView,
+  type ArticlesCustomSpotlight,
+} from "@/components/tense-detector/articles-chart-view";
 import { cn } from "@/lib/utils";
 import type { Role } from "@/types/roles";
 
@@ -151,6 +162,10 @@ interface AIAnalysisResult {
   prepositionRuleIds?: string[];
   prepositionExampleTagged?: string | null;
   prepositionContrastNoteUk?: string | null;
+  articleChoice?: ArticleKey;
+  articleRuleIds?: string[];
+  articleExampleTagged?: string | null;
+  articleContrastNoteUk?: string | null;
 }
 
 const UKRAINIAN_QUICK_EXAMPLES: Record<DetectorMode, string[]> = {
@@ -175,6 +190,11 @@ const UKRAINIAN_QUICK_EXAMPLES: Record<DetectorMode, string[]> = {
     "Курс почнеться через 2 тижні влітку",
     "На картині є кіт, а на її поверхні — пил",
   ],
+  articles: [
+    "Вона художниця, і вчора я подивився коротке відео про неї",
+    "Місяць дуже красивий, а Альпи — найгарніші гори в Італії",
+    "Вони подають сніданок, а ввечері вона грає на піаніно",
+  ],
 };
 
 const MODE_LABELS_UK: Record<DetectorMode, string> = {
@@ -183,6 +203,7 @@ const MODE_LABELS_UK: Record<DetectorMode, string> = {
   reported: "Непряма мова",
   passive: "Пасивний стан",
   prepositions: "IN / ON / AT",
+  articles: "A / AN · THE · Ø",
 };
 
 function detectUkrainianText(text: string): boolean {
@@ -402,6 +423,44 @@ export function TenseDetectorClient({
       cancelAnimationFrame(frame2);
     };
   }, [prepAnalysisScrollTick, reduceMotion]);
+
+  // ── Articles A / AN / THE / Zero State ───────────────────────────
+  const [activeArticleGroup, setActiveArticleGroup] =
+    useState<ArticleKey | null>(null);
+  const [selectedArticleRuleId, setSelectedArticleRuleId] = useState<
+    string | null
+  >("a-first-mention");
+  const [focusedArticleRuleId, setFocusedArticleRuleId] = useState<
+    string | null
+  >(null);
+  const [customArticleSpotlight, setCustomArticleSpotlight] =
+    useState<ArticlesCustomSpotlight | null>(null);
+  const articlesChartRef = useRef<HTMLDivElement | null>(null);
+  const [articleAnalysisScrollTick, setArticleAnalysisScrollTick] = useState(0);
+
+  useEffect(() => {
+    if (articleAnalysisScrollTick === 0) return;
+
+    let frame1 = 0;
+    let frame2 = 0;
+    frame1 = requestAnimationFrame(() => {
+      frame2 = requestAnimationFrame(() => {
+        const target = articlesChartRef.current;
+        if (!target) return;
+        const fitsInViewport =
+          target.getBoundingClientRect().height <= window.innerHeight - 96;
+        target.scrollIntoView({
+          behavior: reduceMotion ? "auto" : "smooth",
+          block: fitsInViewport ? "center" : "end",
+        });
+      });
+    });
+
+    return () => {
+      cancelAnimationFrame(frame1);
+      cancelAnimationFrame(frame2);
+    };
+  }, [articleAnalysisScrollTick, reduceMotion]);
 
   // ── AI Sentence Helper State ─────────────────────────────────────
   const [inputSentence, setInputSentence] = useState("");
@@ -886,12 +945,17 @@ export function TenseDetectorClient({
       });
       setPassiveFocus("passive");
       setPassiveStep(3);
-    } else {
+    } else if (mode === "prepositions") {
       setActivePrepTier(null);
       setPrepAxisFilter("all");
       setSelectedPrepRuleId("in-time-parts-of-day");
       setFocusedPrepRuleId(null);
       setCustomPrepSpotlight(null);
+    } else {
+      setActiveArticleGroup(null);
+      setSelectedArticleRuleId("a-first-mention");
+      setFocusedArticleRuleId(null);
+      setCustomArticleSpotlight(null);
     }
   }
 
@@ -941,7 +1005,7 @@ export function TenseDetectorClient({
           forms: result.passiveForms,
         });
       }
-    } else {
+    } else if (targetMode === "prepositions") {
       const choice = result.prepositionChoice ?? "in";
       const axis = result.prepositionAxis ?? "both";
       const matchedRuleIds = result.prepositionRuleIds ?? [];
@@ -977,6 +1041,21 @@ export function TenseDetectorClient({
           result.prepositionExampleTagged || result.correctedSentence,
         labelUk: result.shortLabelUk || "Приклад на дошці",
         contrastNoteUk: result.prepositionContrastNoteUk ?? result.explanationUk,
+      });
+    } else {
+      const choice = result.articleChoice ?? "the";
+      const matchedRuleIds = result.articleRuleIds ?? [];
+      setActiveArticleGroup(choice);
+      setFocusedArticleRuleId(null);
+      if (matchedRuleIds.length > 0) {
+        setSelectedArticleRuleId(matchedRuleIds[0]);
+      }
+      setCustomArticleSpotlight({
+        article: choice,
+        matchedRuleIds,
+        sentenceTagged: result.articleExampleTagged || result.correctedSentence,
+        labelUk: result.shortLabelUk || "Приклад на дошці",
+        contrastNoteUk: result.articleContrastNoteUk ?? result.explanationUk,
       });
     }
   }
@@ -1026,6 +1105,8 @@ export function TenseDetectorClient({
       applyAIResultToGraph(clampedResult);
       if (targetMode === "prepositions") {
         setPrepAnalysisScrollTick((tick) => tick + 1);
+      } else if (targetMode === "articles") {
+        setArticleAnalysisScrollTick((tick) => tick + 1);
       }
 
       const uniqueId = `custom-${Date.now()}`;
@@ -1091,6 +1172,9 @@ export function TenseDetectorClient({
   const activePrepTierMeta = activePrepTier
     ? getPrepositionTierMeta(activePrepTier)
     : null;
+  const activeArticleGroupMeta = activeArticleGroup
+    ? getArticleGroupMeta(activeArticleGroup)
+    : null;
 
   const activeStructureFormula =
     mode === "aspects"
@@ -1101,9 +1185,13 @@ export function TenseDetectorClient({
           ? activeReportedCategoryMeta.formula
           : mode === "passive"
             ? activePassiveCategoryMeta.structureFormula
-            : activePrepTierMeta
-              ? activePrepTierMeta.formulaSummary
-              : "IN (Загальне) → ON (Опора) → AT (Точка)";
+            : mode === "prepositions"
+              ? activePrepTierMeta
+                ? activePrepTierMeta.formulaSummary
+                : "IN (Загальне) → ON (Опора) → AT (Точка)"
+              : activeArticleGroupMeta
+                ? activeArticleGroupMeta.formulaSummary
+                : "A / AN (Вперше) · THE (Конкретне) · Ø (Загалом)";
 
   const condIfPosMeta = CONDITIONAL_POSITIONS[condIfSlot];
   const condResultPosMeta = CONDITIONAL_POSITIONS[condResultSlot];
@@ -1271,6 +1359,33 @@ export function TenseDetectorClient({
                 </span>
               </button>
             ) : null}
+            {effectiveAllowedModes.includes("articles") ? (
+              <button
+                type="button"
+                aria-pressed={mode === "articles"}
+                onClick={() => handleSelectMode("articles")}
+                className={cn(
+                  "relative inline-flex items-center rounded-lg px-3.5 py-1.5 text-sm font-semibold transition-colors",
+                  FOCUS_RING_CLASS,
+                  mode === "articles"
+                    ? "text-primary-foreground"
+                    : "text-muted-foreground hover:text-foreground",
+                )}
+              >
+                {mode === "articles" ? (
+                  <motion.span
+                    layoutId="detector-mode-pill"
+                    transition={getSpringTransition(false, reduceMotion)}
+                    aria-hidden="true"
+                    className="absolute inset-0 rounded-lg bg-primary shadow-xs"
+                  />
+                ) : null}
+                <span className="relative z-10 inline-flex items-center gap-1.5">
+                  <BookOpen className="h-4 w-4" aria-hidden="true" />
+                  A / AN · THE · Ø
+                </span>
+              </button>
+            ) : null}
           </div>
         ) : null}
       </div>
@@ -1379,7 +1494,9 @@ export function TenseDetectorClient({
                           ? "Введіть пасив чи кальку українською (напр. Я хочу, щоб мені сказали...) або англійською..."
                           : mode === "prepositions"
                             ? "Введіть речення з часом або місцем українською чи англійською (напр. о 8 ранку біля станції)..."
-                            : "Введіть речення українською (щоб обрати час) або англійською (для перевірки)..."
+                            : mode === "articles"
+                              ? "Введіть речення українською чи англійською (напр. Вона художниця або She plays piano)..."
+                              : "Введіть речення українською (щоб обрати час) або англійською (для перевірки)..."
                   }
                   className={cn(
                     "h-11 bg-card pl-11 text-sm shadow-xs sm:text-base",
@@ -1618,11 +1735,13 @@ export function TenseDetectorClient({
                       ? activeReportedCategoryMeta.headerTitleUk
                       : mode === "passive"
                         ? activePassiveCategoryMeta.headerTitleUk
-                        : "Прийменники часу та місця"}
+                        : mode === "prepositions"
+                          ? "Прийменники часу та місця"
+                          : "Артиклі (A / AN · THE · Ø)"}
               </CardTitle>
 
               {/* Виразний рядок структури (виділений блок прямо біля назви часу) */}
-              {mode !== "prepositions" ? (
+              {mode !== "prepositions" && mode !== "articles" ? (
                 <div className="inline-flex max-w-full flex-wrap items-center gap-2 rounded-xl border-2 border-primary/45 bg-primary/12 px-3 py-1 shadow-xs">
                   <span className="text-[11px] font-bold uppercase tracking-wider text-primary/85">
                     Структура
@@ -1800,6 +1919,33 @@ export function TenseDetectorClient({
                       AT
                     </span>
                     .
+                  </p>
+                </div>
+              </div>
+            ) : mode === "articles" ? (
+              <div
+                aria-label={ARTICLES_ANCHOR_RULE_UK}
+                className="flex h-full min-h-0 items-center gap-3.5 rounded-xl border border-primary/45 bg-gradient-to-r from-primary/14 via-primary/8 to-card/70 px-4 py-3 text-left shadow-xs lg:col-span-2"
+              >
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-primary/35 bg-primary/15 text-primary shadow-2xs">
+                  <Anchor className="h-5 w-5" aria-hidden="true" />
+                </div>
+                <div className="min-w-0 space-y-1">
+                  <p className="text-sm font-semibold leading-snug text-foreground sm:text-base">
+                    <span className="mr-1 inline-flex items-center rounded-md border border-emerald-500/45 bg-emerald-500/20 px-1.5 py-0.5 text-xs font-extrabold uppercase tracking-wide text-emerald-700 dark:text-emerald-300">
+                      A / AN
+                    </span>
+                    — вперше, професія, будь-який один (злічувана однина).
+                  </p>
+                  <p className="text-sm font-semibold leading-snug text-foreground sm:text-base">
+                    <span className="mr-1 inline-flex items-center rounded-md border border-rose-500/45 bg-rose-500/20 px-1.5 py-0.5 text-xs font-extrabold uppercase tracking-wide text-rose-700 dark:text-rose-300">
+                      THE
+                    </span>
+                    — конкретне, вже відоме, унікальне;{" "}
+                    <span className="mx-0.5 inline-flex items-center rounded-md border border-violet-500/45 bg-violet-500/20 px-1.5 py-0.5 text-xs font-extrabold uppercase tracking-wide text-violet-700 dark:text-violet-300">
+                      Ø
+                    </span>
+                    — множина й незлічувані загалом.
                   </p>
                 </div>
               </div>
@@ -2062,7 +2208,11 @@ export function TenseDetectorClient({
                       ? "AI визначає пасивну конструкцію, verb pattern і кроки утворення..."
                       : mode === "reported"
                         ? "AI перевіряє узгодження часів, порядок слів і маркери..."
-                        : "AI аналізує час, аспект і граматичну будову..."}
+                        : mode === "prepositions"
+                          ? "AI визначає прийменник (IN / ON / AT) і категорії часу та місця..."
+                          : mode === "articles"
+                            ? "AI визначає артикль (A / AN · THE · Ø) та підсвічує відповідні правила..."
+                            : "AI аналізує час, аспект і граматичну будову..."}
                   </div>
                 </>
               ) : aiError ? (
@@ -4812,6 +4962,38 @@ export function TenseDetectorClient({
                   setFocusedPrepRuleId(null);
                   setActivePrepTier(null);
                   setPrepAxisFilter("all");
+                }}
+              />
+            </div>
+          ) : null}
+
+          {mode === "articles" ? (
+            <div ref={articlesChartRef} className="scroll-my-4">
+              <ArticlesChartView
+                activeGroup={activeArticleGroup}
+                onSelectGroup={(nextGroup) => {
+                  setCustomArticleSpotlight(null);
+                  setFocusedArticleRuleId(null);
+                  setActiveArticleGroup(nextGroup);
+                }}
+                selectedRuleId={selectedArticleRuleId}
+                focusedRuleId={focusedArticleRuleId}
+                onSelectRule={(rule: ArticleRuleItem) => {
+                  setCustomArticleSpotlight(null);
+                  if (focusedArticleRuleId === rule.id) {
+                    setFocusedArticleRuleId(null);
+                    setActiveArticleGroup(null);
+                  } else {
+                    setSelectedArticleRuleId(rule.id);
+                    setFocusedArticleRuleId(rule.id);
+                    setActiveArticleGroup(rule.article);
+                  }
+                }}
+                customSpotlight={customArticleSpotlight}
+                onClearCustomSpotlight={() => {
+                  setCustomArticleSpotlight(null);
+                  setFocusedArticleRuleId(null);
+                  setActiveArticleGroup(null);
                 }}
               />
             </div>

@@ -21,6 +21,7 @@ import {
   isThinkingPanelEnabledForMode,
 } from "@/lib/grammar/tense-detector-rollout";
 import { ALL_PREPOSITION_RULES } from "@/lib/grammar/prepositions-chart-data";
+import { ALL_ARTICLE_RULES } from "@/lib/grammar/articles-chart-data";
 import { isProfileApproved } from "@/lib/rbac/require-role";
 import type { Role } from "@/types/roles";
 
@@ -65,7 +66,14 @@ const PASSIVE_CATEGORY_KEYS: readonly PassiveCategory[] = [
 const requestSchema = z.object({
   sentence: z.string().trim().min(2).max(400),
   preferredMode: z
-    .enum(["aspects", "conditionals", "reported", "passive", "prepositions"])
+    .enum([
+      "aspects",
+      "conditionals",
+      "reported",
+      "passive",
+      "prepositions",
+      "articles",
+    ])
     .optional(),
 });
 
@@ -125,12 +133,17 @@ const aiResponseSchema = z.object({
     "reported",
     "passive",
     "prepositions",
+    "articles",
   ]),
   prepositionChoice: z.enum(["in", "on", "at"]).catch("in"),
   prepositionAxis: z.enum(["time", "place", "both"]).catch("both"),
   prepositionRuleIds: z.array(z.string()).max(4).optional().catch([]),
   prepositionExampleTagged: z.string().trim().max(500).nullable().optional().catch(null),
   prepositionContrastNoteUk: z.string().trim().max(320).nullable().optional().catch(null),
+  articleChoice: z.enum(["a_an", "the", "zero"]).catch("the"),
+  articleRuleIds: z.array(z.string()).max(6).optional().catch([]),
+  articleExampleTagged: z.string().trim().max(500).nullable().optional().catch(null),
+  articleContrastNoteUk: z.string().trim().max(320).nullable().optional().catch(null),
   detectedTitle: z.string().trim().min(1).max(100),
   explanationUk: z.string().trim().min(1).max(1200),
   time: z.enum(["past", "present", "future"]).catch("present"),
@@ -464,6 +477,11 @@ export async function POST(request: Request) {
         `- ${rule.id} (${rule.preposition.toUpperCase()} · ${rule.axis}): ${rule.categoryUk} / ${rule.categoryEn} (e.g. ${rule.sampleEn})`,
     ).join("\n");
 
+    const articlesGuide = ALL_ARTICLE_RULES.map(
+      (rule) =>
+        `- ${rule.id} (${rule.article === "a_an" ? "A/AN" : rule.article === "the" ? "THE" : "ZERO"}): ${rule.categoryUk} / ${rule.categoryEn} (e.g. ${rule.sampleEn})`,
+    ).join("\n");
+
     const prompt = `Analyze the following sentence submitted by an English tutor or Ukrainian learner on the "Grammar Charts" interactive board:
 
 INPUT SENTENCE: "${sentence}"
@@ -482,7 +500,9 @@ CRITICAL TOPIC SCOPE RULE:
             ? '"reportedForms" with all 4 reported categories'
             : scopedMode === "passive"
               ? '"passiveForms" with all 4 passive categories'
-              : '"prepositionChoice", "prepositionAxis", "prepositionExampleTagged", and "prepositionContrastNoteUk"'
+              : scopedMode === "prepositions"
+                ? '"prepositionChoice", "prepositionAxis", "prepositionExampleTagged", and "prepositionContrastNoteUk"'
+                : '"articleChoice", "articleRuleIds", "articleExampleTagged", and "articleContrastNoteUk"'
     }). NEVER switch "detectedMode" to another tab!
 - If the input sentence does NOT naturally require "${scopedMode}" (for instance, a Passive or Conditional idea while locked on "${scopedMode}", or vice versa), set "fitsCurrentTopic": false and write a brief 1-sentence "topicScopeNoteUk" explaining how it maps onto "${scopedMode}" (do NOT instruct the user to visit topics outside [${allowedModes.join(", ")}]). Otherwise set "fitsCurrentTopic": true and "topicScopeNoteUk": null.
 
@@ -528,7 +548,15 @@ YOUR TASKS:
        : `For LOCKED TOPIC SCOPE "${scopedMode}", set "thinkingSteps": [] and "ukTrapNote": null.`
    }
 3. Graph Mode & Coordinates (STRICTLY scoped to "${scopedMode}"):
-   - If LOCKED TOPIC SCOPE is "prepositions":
+   - If LOCKED TOPIC SCOPE is "articles":
+     * "detectedMode": "articles"
+     * "articleChoice": "a_an" | "the" | "zero" (the primary article rule demonstrated or corrected)
+     * "articleRuleIds": pick 1 to 5 exact IDs from the Articles chart guide below matching EVERY article or zero-article case applied in the corrected sentence:
+${articlesGuide}
+     * "articleExampleTagged": tag the natural corrected English sentence wrapping EVERY applied article in [[a]], [[an]], [[the]], or [[–]] (for zero article!) and its target noun phrase in {{...}} (e.g., "I watched [[a]] {{short video}} about [[the]] {{Alps}} in [[–]] {{Italy}}." or "She plays [[the]] {{piano}} and eats [[–]] {{breakfast}}.").
+     * "articleContrastNoteUk": 1 crisp Ukrainian note explaining why a/an, the, or zero article is chosen here (e.g. first mention vs already known, uncountable general vs specific, single mountain vs mountain range, institution main purpose).
+     * Set "detectedTitle" to e.g. "THE · Вже згадане раніше", "A / AN · Перша згадка", or "Ø · Множина та незлічувані".
+   - Else if LOCKED TOPIC SCOPE is "prepositions":
      * "detectedMode": "prepositions"
      * "prepositionChoice": "in" | "on" | "at" (the primary preposition demonstrated or corrected)
      * "prepositionAxis": "time" | "place" | "both"
@@ -703,6 +731,16 @@ Respond ONLY with valid JSON matching this exact structure:
           )
         : [];
 
+    const validArticleRuleIdSet = new Set(
+      ALL_ARTICLE_RULES.map((rule) => rule.id),
+    );
+    const validArticleRuleIds =
+      safeDetectedMode === "articles"
+        ? (result.articleRuleIds ?? []).filter((id) =>
+            validArticleRuleIdSet.has(id),
+          )
+        : [];
+
     return NextResponse.json({
       inputLanguage: detectedInputLang,
       fitsCurrentTopic: result.fitsCurrentTopic ?? true,
@@ -775,6 +813,18 @@ Respond ONLY with valid JSON matching this exact structure:
       prepositionContrastNoteUk:
         safeDetectedMode === "prepositions"
           ? result.prepositionContrastNoteUk ?? result.explanationUk
+          : undefined,
+      articleChoice:
+        safeDetectedMode === "articles" ? result.articleChoice : undefined,
+      articleRuleIds:
+        safeDetectedMode === "articles" ? validArticleRuleIds : undefined,
+      articleExampleTagged:
+        safeDetectedMode === "articles"
+          ? result.articleExampleTagged ?? result.correctedSentence
+          : undefined,
+      articleContrastNoteUk:
+        safeDetectedMode === "articles"
+          ? result.articleContrastNoteUk ?? result.explanationUk
           : undefined,
     });
   } catch (error) {

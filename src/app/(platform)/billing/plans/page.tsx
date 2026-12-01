@@ -36,7 +36,7 @@ export default async function BillingPlansPage() {
   const messages = getAppMessages(appLanguage);
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-5">
       <BillingPageHeader
         currentSection="plans"
         title={messages.billing.title}

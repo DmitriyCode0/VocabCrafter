@@ -3,7 +3,6 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import {
   Card,
   CardContent,
-  CardDescription,
   CardFooter,
   CardHeader,
   CardTitle,
@@ -13,13 +12,13 @@ import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import Link from "next/link";
 import {
-  ArrowRight,
   BookOpen,
+  CheckCircle2,
   ClipboardList,
   Flame,
   PlusCircle,
-  Sparkles,
   Target,
+  Ticket,
   Trophy,
 } from "lucide-react";
 import { getPlan } from "@/lib/plans-server";
@@ -31,7 +30,7 @@ import {
 } from "@/lib/progress/profile-metrics";
 import { getPublishedTutorTimeAdjustment } from "@/lib/progress/published-tutor-time-adjustment";
 import {
-  StudentGoogleMeetBanner,
+  StudentNextUpCard,
   type StudentLessonBalanceItem,
   type StudentNextLesson,
 } from "@/components/dashboard/student-google-meet-banner";
@@ -90,6 +89,14 @@ function formatDueDateShort(isoDate: string | null) {
     day: "numeric",
     month: "short",
   }).format(parsed);
+}
+
+function formatLessonsLeftLabel(lessonsLeft: number): string {
+  if (lessonsLeft < 0) {
+    const overdue = Math.abs(lessonsLeft);
+    return `${overdue} ${overdue === 1 ? "lesson" : "lessons"} overdue`;
+  }
+  return `${lessonsLeft} ${lessonsLeft === 1 ? "lesson" : "lessons"} left`;
 }
 
 export async function StudentDashboard({
@@ -206,7 +213,7 @@ export async function StudentDashboard({
     : [];
   const latestLessonPreviewTerms = Array.from(
     new Set(latestLessonWordsAll.map((row) => row.term.trim()).filter(Boolean)),
-  ).slice(0, 4);
+  ).slice(0, 3);
 
   const effectiveProgressSnapshot =
     publishedTutorTimeAdjustment != null
@@ -230,143 +237,192 @@ export async function StudentDashboard({
   const performanceBand =
     PERFORMANCE_BAND_STYLES[effectiveProgressSnapshot.overallPerformance.band];
 
+  const configuredBalances = lessonBalances.filter(
+    (entry): entry is StudentLessonBalanceItem & { lessonsLeft: number } =>
+      entry.lessonsLeft !== null,
+  );
+  const primaryBalance =
+    (nextLesson?.tutorId
+      ? configuredBalances.find((entry) => entry.tutorId === nextLesson.tutorId)
+      : undefined) ??
+    (configuredBalances.length === 1 ? configuredBalances[0] : null);
+  const totalLessonsLeft = primaryBalance
+    ? primaryBalance.lessonsLeft
+    : configuredBalances.length > 0
+      ? configuredBalances.reduce((sum, entry) => sum + entry.lessonsLeft, 0)
+      : null;
+  const balanceState =
+    totalLessonsLeft === null
+      ? "none"
+      : totalLessonsLeft <= 0
+        ? "critical"
+        : totalLessonsLeft === 1
+          ? "warning"
+          : "healthy";
+
+  const firstPendingAssignment = pendingAssignments[0] ?? null;
+  const firstPendingDue = formatDueDateShort(
+    firstPendingAssignment?.due_date ?? null,
+  );
+
   return (
-    <div className="space-y-6">
-      {/* Row 1: Hero Next Lesson & Remaining Balance */}
-      <StudentGoogleMeetBanner
-        nextLesson={nextLesson}
-        upcomingLessons={upcomingLessons}
-        todayIso={todayIso}
-        lessonBalances={lessonBalances}
-      />
+    <div className="space-y-5">
+      {/* Unified 8-Card Bento Dashboard Grid */}
+      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        {/* 1. Next Lesson */}
+        <StudentNextUpCard
+          nextLesson={nextLesson}
+          upcomingLessons={upcomingLessons}
+          todayIso={todayIso}
+          lessonBalances={lessonBalances}
+        />
 
-      {/* Conditional Strip: Tutor-Assigned Homework (only when pending) */}
-      {pendingAssignments.length > 0 ? (
-        <Card className="border-primary/25 bg-primary/5">
-          <CardContent className="flex flex-col gap-3 p-4 lg:flex-row lg:items-center lg:justify-between">
-            <div className="flex items-center gap-3">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/15 text-primary">
-                <ClipboardList className="h-4 w-4" />
-              </div>
-              <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-sm font-semibold">
-                    Assigned by Tutor
-                  </span>
-                  <Badge
-                    variant="secondary"
-                    className="h-5 px-2 text-[11px] font-semibold tabular-nums"
-                  >
-                    {pendingAssignments.length} pending
-                  </Badge>
-                </div>
-                <p className="text-xs text-muted-foreground">
-                  {pendingAssignments
-                    .slice(0, 2)
-                    .map((a) => {
-                      const due = formatDueDateShort(a.due_date);
-                      return `${a.quizzes?.title ?? "Quiz"}${due ? ` (due ${due})` : ""}`;
-                    })
-                    .join(" · ")}
-                </p>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2">
-              {pendingAssignments.slice(0, 2).map((assignment) => (
-                <Button
-                  key={assignment.id}
-                  asChild
-                  size="sm"
-                  variant="outline"
-                  className="h-8 bg-background/80 text-xs"
-                >
-                  <Link href={`/quizzes/${assignment.quiz_id}`} prefetch={false}>
-                    Start: {assignment.quizzes?.title ?? "Quiz"}
-                  </Link>
-                </Button>
-              ))}
-              {pendingAssignments.length > 2 ? (
-                <Button asChild size="sm" variant="ghost" className="h-8 text-xs">
-                  <Link href="/assignments" prefetch={false}>
-                    View all
-                    <ArrowRight className="ml-1 h-3.5 w-3.5" />
-                  </Link>
-                </Button>
-              ) : null}
-            </div>
-          </CardContent>
-        </Card>
-      ) : null}
-
-      {/* Row 2: Two Clear Study Actions */}
-      <div className="grid gap-4 md:grid-cols-2">
-        {/* Card A: Primary CTA — Daily Practice / Review */}
+        {/* 2. Lesson Balance */}
         <Card
-          data-tour-id="student-review-activity"
-          className="flex flex-col border-primary/30 bg-card shadow-xs"
+          className={cn(
+            "shadow-xs",
+            balanceState === "critical"
+              ? "border-rose-500/40 bg-rose-500/[0.06]"
+              : balanceState === "warning"
+                ? "border-amber-500/40 bg-amber-500/[0.06]"
+                : "border-border/70 bg-card/70",
+          )}
         >
-          <CardHeader className="flex flex-row items-start gap-3 pb-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-              <Target className="h-5 w-5" />
-            </div>
-            <div className="min-w-0 flex-1 space-y-1">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <CardTitle className="text-base">
-                  {messages.dashboard.student.reviewTitle}
-                </CardTitle>
-                <Badge
-                  variant="outline"
-                  className={cn(
-                    "tabular-nums text-[11px] font-semibold",
-                    dueWordsCount > 0
-                      ? "border-primary/30 bg-primary/10 text-primary"
-                      : "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
-                  )}
-                >
-                  {dueWordsCount > 0
-                    ? `${dueWordsCount} ${dueWordsCount === 1 ? "word" : "words"} due`
-                    : totalWordsTracked > 0
-                      ? "All caught up"
-                      : "Ready to start"}
-                </Badge>
-              </div>
-              <CardDescription>
-                {messages.dashboard.student.reviewDescription}
-              </CardDescription>
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+              Lesson Balance
+            </CardTitle>
+            <div
+              className={cn(
+                "flex h-7 w-7 shrink-0 items-center justify-center rounded-md",
+                balanceState === "critical"
+                  ? "bg-rose-500/15 text-rose-500"
+                  : balanceState === "warning"
+                    ? "bg-amber-500/15 text-amber-500"
+                    : "bg-emerald-500/10 text-emerald-500",
+              )}
+            >
+              <Ticket className="h-3.5 w-3.5" />
             </div>
           </CardHeader>
-
-          <CardContent className="flex-1 pb-4">
-            {latestLessonPreviewTerms.length > 0 ? (
-              <div className="rounded-lg border border-border/60 bg-muted/30 p-3">
-                <div className="mb-1.5 flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-                  <Sparkles className="h-3.5 w-3.5 text-primary" />
-                  <span>
-                    From your last lesson ({latestLessonWordsAll.length})
+          <CardContent className="space-y-1.5">
+            <div className="flex items-baseline justify-between gap-2">
+              {totalLessonsLeft !== null ? (
+                <div className="flex items-center gap-2">
+                  <span
+                    className={cn(
+                      "text-2xl font-bold tabular-nums",
+                      balanceState === "critical"
+                        ? "text-rose-500"
+                        : balanceState === "warning"
+                          ? "text-amber-500"
+                          : "text-foreground",
+                    )}
+                  >
+                    {totalLessonsLeft}
                   </span>
+                  <Badge
+                    variant={
+                      balanceState === "critical" ? "destructive" : "outline"
+                    }
+                    className={cn(
+                      "text-[11px]",
+                      balanceState === "warning" &&
+                        "border-amber-500/35 bg-amber-500/10 text-amber-600 dark:text-amber-300",
+                      balanceState === "healthy" &&
+                        "border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-300",
+                    )}
+                  >
+                    {formatLessonsLeftLabel(totalLessonsLeft)}
+                  </Badge>
                 </div>
-                <div className="flex flex-wrap gap-1.5">
-                  {latestLessonPreviewTerms.map((term) => (
-                    <span
-                      key={term}
-                      className="rounded-md bg-background/80 px-2 py-0.5 text-xs font-medium text-foreground ring-1 ring-border/60"
-                    >
-                      {term}
-                    </span>
-                  ))}
-                  {latestLessonWordsAll.length > latestLessonPreviewTerms.length ? (
-                    <span className="px-1 py-0.5 text-xs text-muted-foreground">
-                      +{latestLessonWordsAll.length - latestLessonPreviewTerms.length} more
-                    </span>
-                  ) : null}
-                </div>
-              </div>
-            ) : null}
+              ) : (
+                <span className="text-sm font-semibold text-muted-foreground">
+                  No active balance
+                </span>
+              )}
+              <Button
+                asChild
+                variant="outline"
+                size="sm"
+                className="h-7 shrink-0 px-2.5 text-xs"
+              >
+                <Link href="/lessons" prefetch={false}>
+                  Schedule
+                </Link>
+              </Button>
+            </div>
+            <p className="truncate text-xs text-muted-foreground">
+              {primaryBalance
+                ? `With ${primaryBalance.tutorName}`
+                : configuredBalances.length > 1
+                  ? `Across ${configuredBalances.length} tutors`
+                  : "Balance updates as lessons complete."}
+            </p>
           </CardContent>
+        </Card>
 
-          <CardFooter className="mt-auto pt-0">
-            <Button asChild className="w-full">
+        {/* 3. Review Activity */}
+        <Card
+          data-tour-id="student-review-activity"
+          className="flex flex-col justify-between border-border/70 bg-card/70 shadow-xs"
+        >
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+              {messages.dashboard.student.reviewTitle}
+            </CardTitle>
+            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
+              <Target className="h-3.5 w-3.5" />
+            </div>
+          </CardHeader>
+          <CardContent className="space-y-1.5">
+            <div className="flex items-center gap-2">
+              <span className="text-2xl font-bold tabular-nums">
+                {dueWordsCount}
+              </span>
+              <Badge
+                variant="outline"
+                className={cn(
+                  "text-[11px] tabular-nums",
+                  dueWordsCount > 0
+                    ? "border-primary/35 bg-primary/10 text-primary"
+                    : "border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-300",
+                )}
+              >
+                {dueWordsCount > 0
+                  ? `${dueWordsCount === 1 ? "word" : "words"} due`
+                  : totalWordsTracked > 0
+                    ? "All caught up"
+                    : "Ready"}
+              </Badge>
+            </div>
+            {latestLessonPreviewTerms.length > 0 ? (
+              <div className="flex flex-wrap items-center gap-1 pt-0.5">
+                {latestLessonPreviewTerms.map((term) => (
+                  <span
+                    key={term}
+                    className="rounded border border-border/60 bg-background/70 px-1.5 py-0.5 text-[11px] font-medium text-foreground"
+                  >
+                    {term}
+                  </span>
+                ))}
+                {latestLessonWordsAll.length >
+                latestLessonPreviewTerms.length ? (
+                  <span className="text-[11px] text-muted-foreground">
+                    +
+                    {latestLessonWordsAll.length -
+                      latestLessonPreviewTerms.length}
+                  </span>
+                ) : null}
+              </div>
+            ) : (
+              <p className="text-xs text-muted-foreground">
+                {messages.dashboard.student.reviewDescription}
+              </p>
+            )}
+          </CardContent>
+          <CardFooter className="pt-2">
+            <Button asChild size="sm" className="w-full">
               <Link href="/quizzes/review" prefetch={false}>
                 {messages.dashboard.student.startReviewButton}
               </Link>
@@ -374,52 +430,120 @@ export async function StudentDashboard({
           </CardFooter>
         </Card>
 
-        {/* Card B: Secondary CTA — Create Custom Quiz */}
+        {/* 4. New Quiz */}
         <Card
           data-tour-id="student-new-quiz"
-          className="flex flex-col border-border/70 bg-card shadow-xs"
+          className="flex flex-col justify-between border-border/70 bg-card/70 shadow-xs"
         >
-          <CardHeader className="flex flex-row items-start gap-3 pb-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-muted text-foreground">
-              <PlusCircle className="h-5 w-5" />
-            </div>
-            <div className="min-w-0 flex-1 space-y-1">
-              <CardTitle className="text-base">
-                {messages.dashboard.student.newQuizTitle}
-              </CardTitle>
-              <CardDescription>
-                {messages.dashboard.student.newQuizDescription}
-              </CardDescription>
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+              {messages.dashboard.student.newQuizTitle}
+            </CardTitle>
+            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
+              <PlusCircle className="h-3.5 w-3.5" />
             </div>
           </CardHeader>
-
-          <CardContent className="flex-1 pb-4">
+          <CardContent className="space-y-1">
+            <p className="text-xs text-muted-foreground">
+              {messages.dashboard.student.newQuizDescription}
+            </p>
             {showQuotaWarning ? (
-              <p className="text-xs text-amber-700 dark:text-amber-300">
+              <p className="text-xs text-amber-600 dark:text-amber-300">
                 <Link
                   href="/billing"
                   prefetch={false}
                   className="font-medium underline-offset-2 hover:underline"
                 >
-                  {messages.dashboard.student.remainingThisMonth(remainingQuizzes)}
+                  {messages.dashboard.student.remainingThisMonth(
+                    remainingQuizzes,
+                  )}
                 </Link>
               </p>
             ) : null}
           </CardContent>
-
-          <CardFooter className="mt-auto pt-0">
-            <Button asChild variant="outline" className="w-full">
+          <CardFooter className="pt-2">
+            <Button asChild variant="outline" size="sm" className="w-full">
               <Link href="/quizzes/new" prefetch={false}>
                 {messages.dashboard.student.createQuizButton}
               </Link>
             </Button>
           </CardFooter>
         </Card>
-      </div>
 
-      {/* Row 3: Compact 3-Tile Progress Strip */}
-      <div className="grid gap-4 md:grid-cols-3">
-        {/* Tile 1: Day Streak */}
+        {/* 5. Homework */}
+        <Card
+          className={cn(
+            "flex flex-col justify-between shadow-xs",
+            pendingAssignments.length > 0
+              ? "border-primary/35 bg-primary/[0.05]"
+              : "border-border/70 bg-card/70",
+          )}
+        >
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+              {messages.nav.assignments}
+            </CardTitle>
+            <div
+              className={cn(
+                "flex h-7 w-7 shrink-0 items-center justify-center rounded-md",
+                pendingAssignments.length > 0
+                  ? "bg-primary/15 text-primary"
+                  : "bg-emerald-500/10 text-emerald-500",
+              )}
+            >
+              <ClipboardList className="h-3.5 w-3.5" />
+            </div>
+          </CardHeader>
+          <CardContent className="space-y-1">
+            {pendingAssignments.length > 0 ? (
+              <>
+                <div className="flex items-center gap-2">
+                  <span className="text-2xl font-bold tabular-nums">
+                    {pendingAssignments.length}
+                  </span>
+                  <Badge variant="secondary" className="text-[11px]">
+                    pending
+                  </Badge>
+                </div>
+                <p className="truncate text-xs text-muted-foreground">
+                  {firstPendingAssignment?.quizzes?.title ?? "Quiz"}
+                  {firstPendingDue ? ` · due ${firstPendingDue}` : ""}
+                </p>
+              </>
+            ) : (
+              <>
+                <Badge
+                  variant="outline"
+                  className="gap-1.5 border-emerald-500/30 bg-emerald-500/10 text-xs text-emerald-500"
+                >
+                  <CheckCircle2 className="h-3.5 w-3.5" />
+                  All caught up
+                </Badge>
+                <p className="text-xs text-muted-foreground">
+                  No pending homework from your tutor.
+                </p>
+              </>
+            )}
+          </CardContent>
+          <CardFooter className="pt-2">
+            <Button asChild variant="outline" size="sm" className="w-full">
+              <Link
+                href={
+                  pendingAssignments.length === 1 && firstPendingAssignment
+                    ? `/quizzes/${firstPendingAssignment.quiz_id}`
+                    : "/assignments"
+                }
+                prefetch={false}
+              >
+                {pendingAssignments.length === 1
+                  ? "Start Homework"
+                  : "View Homework"}
+              </Link>
+            </Button>
+          </CardFooter>
+        </Card>
+
+        {/* 6. Day Streak */}
         <Card
           data-tour-id="student-day-streak"
           className="border-border/70 bg-card/70 shadow-xs"
@@ -430,7 +554,7 @@ export async function StudentDashboard({
             </CardTitle>
             <div
               className={cn(
-                "flex h-7 w-7 items-center justify-center rounded-md",
+                "flex h-7 w-7 shrink-0 items-center justify-center rounded-md",
                 dayStreak > 0
                   ? "bg-amber-500/15 text-amber-500"
                   : "bg-muted text-muted-foreground",
@@ -449,7 +573,7 @@ export async function StudentDashboard({
           </CardContent>
         </Card>
 
-        {/* Tile 2: Vocabulary Deck */}
+        {/* 7. Total Words Tracked */}
         <Card
           data-tour-id="student-total-words"
           className="border-border/70 bg-card/70 shadow-xs"
@@ -458,22 +582,13 @@ export async function StudentDashboard({
             <CardTitle className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
               {messages.dashboard.student.totalWordsTitle}
             </CardTitle>
-            <div className="flex h-7 w-7 items-center justify-center rounded-md bg-sky-500/10 text-sky-500">
+            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-sky-500/10 text-sky-400">
               <BookOpen className="h-3.5 w-3.5" />
             </div>
           </CardHeader>
           <CardContent>
-            <div className="flex items-baseline justify-between gap-2">
-              <div className="text-2xl font-bold tabular-nums">
-                {totalWordsTracked}
-              </div>
-              <Link
-                href="/mastery"
-                prefetch={false}
-                className="text-xs font-medium text-primary hover:underline"
-              >
-                View deck
-              </Link>
+            <div className="text-2xl font-bold tabular-nums">
+              {totalWordsTracked}
             </div>
             <p className="mt-1 text-xs text-muted-foreground tabular-nums">
               {masteredWordsCount} mastered · {dueWordsCount} due
@@ -481,13 +596,13 @@ export async function StudentDashboard({
           </CardContent>
         </Card>
 
-        {/* Tile 3: Level & Progress */}
+        {/* 8. Progress */}
         <Card className="border-border/70 bg-card/70 shadow-xs">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
               {messages.nav.progress}
             </CardTitle>
-            <div className="flex h-7 w-7 items-center justify-center rounded-md bg-emerald-500/10 text-emerald-500">
+            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-emerald-500/10 text-emerald-400">
               <Trophy className="h-3.5 w-3.5" />
             </div>
           </CardHeader>
@@ -506,34 +621,22 @@ export async function StudentDashboard({
                   </span>
                 </span>
               </div>
-              {performanceBand ? (
-                <Badge
-                  variant="outline"
-                  className={cn("text-[11px]", performanceBand.badgeClassName)}
-                >
-                  {performanceBand.label}
-                </Badge>
-              ) : (
-                <Link
-                  href="/progress#overall-performance"
-                  prefetch={false}
-                  className="text-xs font-medium text-primary hover:underline"
-                >
-                  Details
-                </Link>
-              )}
+              <Link
+                href="/progress#overall-performance"
+                prefetch={false}
+                className="text-xs font-medium text-primary hover:underline"
+              >
+                Details
+              </Link>
             </div>
             <Progress value={overallScore} className="h-1.5" />
             {performanceBand ? (
-              <div className="flex justify-end">
-                <Link
-                  href="/progress#overall-performance"
-                  prefetch={false}
-                  className="text-xs font-medium text-primary hover:underline"
-                >
-                  View progress
-                </Link>
-              </div>
+              <Badge
+                variant="outline"
+                className={cn("text-[11px]", performanceBand.badgeClassName)}
+              >
+                {performanceBand.label}
+              </Badge>
             ) : null}
           </CardContent>
         </Card>

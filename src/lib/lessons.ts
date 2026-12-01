@@ -36,6 +36,7 @@ export interface MonthlyLessonItem {
   status: LessonStatus;
   priceCents: number;
   studentId?: string | null;
+  tutorId?: string | null;
   participantName: string;
   participantLabel: string;
   meetUrl?: string | null;
@@ -57,6 +58,7 @@ export interface LessonBalanceSummaryItem {
   lessonsLeft: number | null;
   historyEntries: LessonBalanceHistoryEntry[];
   archivedAt?: string | null;
+  miroBoardUrl?: string | null;
 }
 
 export interface LessonBalanceHistoryEntry {

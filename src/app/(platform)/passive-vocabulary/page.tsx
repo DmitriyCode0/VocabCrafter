@@ -327,20 +327,19 @@ async function PassiveVocabularyPageContent({
   }
 
   const role = profile.role as Role;
+  if (role === "student") {
+    redirect("/dashboard");
+  }
+
   const studentOptions =
-    role === "student"
-      ? []
-      : role === "tutor"
-        ? await fetchTutorStudentOptions(user.id)
-        : await fetchSuperadminStudentOptions();
-  const selectedStudentId =
-    role === "student"
-      ? user.id
-      : resolveSelectedStudentId(
-          resolvedSearchParams.student,
-          studentOptions,
-          studentOptions.length === 1 ? studentOptions[0].id : null,
-        );
+    role === "tutor"
+      ? await fetchTutorStudentOptions(user.id)
+      : await fetchSuperadminStudentOptions();
+  const selectedStudentId = resolveSelectedStudentId(
+    resolvedSearchParams.student,
+    studentOptions,
+    studentOptions.length === 1 ? studentOptions[0].id : null,
+  );
   const workspace = selectedStudentId
     ? await loadStudentVocabularyWorkspace(selectedStudentId)
     : null;
@@ -348,42 +347,38 @@ async function PassiveVocabularyPageContent({
   return (
     <div className="space-y-6">
       <div className="space-y-2">
-        <h1 className="text-2xl font-bold tracking-tight">
-          {role === "student" ? "My Dictionary" : "Vocabulary"}
-        </h1>
+        <h1 className="text-2xl font-bold tracking-tight">Vocabulary</h1>
         <p className="text-muted-foreground">{getHeaderDescription(role)}</p>
       </div>
 
-      {role !== "student" ? (
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-base">Choose Student</CardTitle>
-            <CardDescription>
-              Tutors and admins can switch between students the same way they do
-              on the history page.
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            {studentOptions.length === 0 ? (
-              <div className="rounded-lg border border-dashed px-4 py-8 text-center text-sm text-muted-foreground">
-                {role === "tutor"
-                  ? "No connected students yet. Connect a student first to manage their dictionary."
-                  : "No students found yet."}
-              </div>
-            ) : (
-              <PassiveVocabularyStudentFilter
-                students={studentOptions.map((student) => ({
-                  id: student.id,
-                  label: buildStudentLabel(student),
-                }))}
-                activeStudentId={selectedStudentId}
-              />
-            )}
-          </CardContent>
-        </Card>
-      ) : null}
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-base">Choose Student</CardTitle>
+          <CardDescription>
+            Tutors and admins can switch between students the same way they do
+            on the history page.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          {studentOptions.length === 0 ? (
+            <div className="rounded-lg border border-dashed px-4 py-8 text-center text-sm text-muted-foreground">
+              {role === "tutor"
+                ? "No connected students yet. Connect a student first to manage their dictionary."
+                : "No students found yet."}
+            </div>
+          ) : (
+            <PassiveVocabularyStudentFilter
+              students={studentOptions.map((student) => ({
+                id: student.id,
+                label: buildStudentLabel(student),
+              }))}
+              activeStudentId={selectedStudentId}
+            />
+          )}
+        </CardContent>
+      </Card>
 
-      {!workspace && role !== "student" ? (
+      {!workspace ? (
         <div className="rounded-lg border border-dashed px-4 py-8 text-center text-sm text-muted-foreground">
           Choose a student to view their dictionary.
         </div>
@@ -395,9 +390,7 @@ async function PassiveVocabularyPageContent({
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <h2 className="text-xl font-semibold">{workspace.studentName}</h2>
-                {role !== "student" ? (
-                  <Badge variant="outline">Student Workspace</Badge>
-                ) : null}
+                <Badge variant="outline">Student Workspace</Badge>
                 <Badge variant="secondary">Target {workspace.cefrLevel}</Badge>
               </div>
               <p className="text-sm text-muted-foreground">
@@ -408,7 +401,7 @@ async function PassiveVocabularyPageContent({
 
           <ImportPassiveVocabularyCard
             targetLanguage={workspace.targetLanguage}
-            studentId={role === "student" ? undefined : workspace.studentId}
+            studentId={workspace.studentId}
             cardId="my-dictionary-import"
           />
 
@@ -424,7 +417,7 @@ async function PassiveVocabularyPageContent({
               <StudentVocabularyBrowser
                 key={workspace.studentId}
                 initialItems={workspace.items}
-                role={role === "student" ? "student" : role}
+                role={role}
               />
             </CardContent>
           </Card>

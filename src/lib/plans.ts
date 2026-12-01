@@ -186,9 +186,9 @@ export function buildPlanFeatures(plan: PlanDefinition): string[] {
   return [...features, ...PLAN_EXTRA_FEATURES[plan.key]];
 }
 
-/** Format a limit number for display (∞ for Infinity) */
-export function fmtLimit(n: number): string {
-  if (!isFinite(n)) return "∞";
+/** Format a limit number for display (∞ for Infinity or serialized null) */
+export function fmtLimit(n: number | null | undefined): string {
+  if (typeof n !== "number" || !Number.isFinite(n)) return "∞";
   return n.toLocaleString();
 }
 

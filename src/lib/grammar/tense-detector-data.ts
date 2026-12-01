@@ -5,7 +5,8 @@ export type DetectorMode =
   | "conditionals"
   | "reported"
   | "passive"
-  | "prepositions";
+  | "prepositions"
+  | "articles";
 
 export interface MarkerStyleSpec {
   badge: string;
