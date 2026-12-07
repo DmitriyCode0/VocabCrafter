@@ -54,6 +54,73 @@ export const GRAMMAR_CHART_TOPICS: readonly GrammarChartTopicMeta[] = [
     ],
   },
   {
+    id: "be_vs_do",
+    titleUk: "Present Simple: to be чи to do",
+    shortTitle: "To Be vs To Do",
+    subtitleUk:
+      "Блок-схема «Є дієслово?»: вибір між am/is/are та do/does у + / - / ? реченнях.",
+    category: "verbs",
+    cefrRange: "A1–A2",
+    thinkingPanelEnabled: isThinkingPanelEnabledForMode("be_vs_do"),
+    placeholderUk:
+      "Введіть речення у Present Simple українською чи англійською (напр. Мій друг не співак або Are you work here?)...",
+    analyzingMessageUk:
+      "AI перевіряє, чи є в реченні дієслово, та будує форми + / - / ?...",
+    quickExamplesUk: [
+      "Мій друг не співак",
+      "Він ходить у школу?",
+      "Я не працюю на фермі",
+    ],
+    keywords: [
+      "to be",
+      "to do",
+      "am",
+      "is",
+      "are",
+      "do",
+      "does",
+      "don't",
+      "doesn't",
+      "present simple",
+      "дієслово",
+      "заперечення",
+      "питання",
+    ],
+  },
+  {
+    id: "past_vs_perfect",
+    titleUk: "Минулий час: коли vs результат",
+    shortTitle: "Past Simple vs Present Perfect",
+    subtitleUk:
+      "Блок-схема вибору між 2 реченнями: yesterday/last/ago/when чи усе інше.",
+    category: "verbs",
+    cefrRange: "A2–B1",
+    thinkingPanelEnabled: isThinkingPanelEnabledForMode("past_vs_perfect"),
+    placeholderUk:
+      "Введіть речення у минулому українською чи англійською (напр. Я бачив цей фільм вчора або I have lost my keys)...",
+    analyzingMessageUk:
+      "AI визначає маркер «коли» (yesterday/last/ago/when) та порівнює 2 речення...",
+    quickExamplesUk: [
+      "Я бачив цей фільм минулого тижня",
+      "Я вже бачив цей фільм",
+      "Ти коли-небудь був у Лондоні?",
+    ],
+    keywords: [
+      "past simple",
+      "present perfect",
+      "yesterday",
+      "last",
+      "ago",
+      "when",
+      "ever",
+      "already",
+      "минулий",
+      "досвід",
+      "результат",
+      "порівняння",
+    ],
+  },
+  {
     id: "passive",
     titleUk: "Пасивний стан",
     shortTitle: "Passive Voice",

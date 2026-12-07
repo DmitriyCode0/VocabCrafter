@@ -80,6 +80,21 @@ export interface AIAnalysisResult {
   articleRuleIds?: string[];
   articleExampleTagged?: string | null;
   articleContrastNoteUk?: string | null;
+  pastVsPerfectChoice?: "past_simple" | "present_perfect";
+  pastVsPerfectRuleId?: string | null;
+  pastVsPerfectCue?: string | null;
+  pastSimpleSentenceTagged?: string | null;
+  presentPerfectSentenceTagged?: string | null;
+  pastVsPerfectContrastNoteUk?: string | null;
+  beVsDoBranch?: "to_do" | "to_be";
+  beVsDoPolarity?: "positive" | "negative" | "question";
+  beVsDoSubjectCue?: string | null;
+  beVsDoForms?: {
+    positiveTagged: string;
+    negativeTagged: string;
+    questionTagged: string;
+  };
+  beVsDoContrastNoteUk?: string | null;
 }
 
 export interface GrammarChartTopicModuleProps {

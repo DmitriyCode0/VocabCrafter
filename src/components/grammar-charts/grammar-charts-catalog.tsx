@@ -10,8 +10,10 @@ import {
   Layers,
   MapPin,
   MessageSquareQuote,
+  Scale,
   Search,
   Sparkles,
+  Split,
   X,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -36,6 +38,8 @@ const TOPIC_ICON_MAP: Record<
   React.ComponentType<{ className?: string }>
 > = {
   aspects: Layers,
+  be_vs_do: Scale,
+  past_vs_perfect: Split,
   conditionals: GitBranch,
   reported: MessageSquareQuote,
   passive: ArrowLeftRight,
@@ -45,6 +49,8 @@ const TOPIC_ICON_MAP: Record<
 
 const TOPIC_ACCENT_STYLES: Record<DetectorMode, string> = {
   aspects: "bg-primary/12 text-primary",
+  be_vs_do: "bg-emerald-500/12 text-emerald-400",
+  past_vs_perfect: "bg-amber-500/12 text-amber-400",
   passive: "bg-sky-500/12 text-sky-400",
   conditionals: "bg-emerald-500/12 text-emerald-400",
   reported: "bg-amber-500/12 text-amber-400",

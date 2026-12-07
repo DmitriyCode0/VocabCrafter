@@ -39,6 +39,12 @@ export const thinkingStepSchema = z.object({
   reasonUk: z.string().trim().min(1).max(240),
 });
 
+export const beVsDoFormsSchema = z.object({
+  positiveTagged: z.string().trim().min(1),
+  negativeTagged: z.string().trim().min(1),
+  questionTagged: z.string().trim().min(1),
+});
+
 export const grammarChartAIResponseSchema = z.object({
   inputLanguage: z.enum(["uk", "en"]).optional(),
   fitsCurrentTopic: z.boolean().catch(true),
@@ -50,6 +56,8 @@ export const grammarChartAIResponseSchema = z.object({
   shortLabelUk: z.string().trim().min(1).max(60),
   detectedMode: z.enum([
     "aspects",
+    "be_vs_do",
+    "past_vs_perfect",
     "conditionals",
     "reported",
     "passive",
@@ -83,6 +91,45 @@ export const grammarChartAIResponseSchema = z.object({
     .optional()
     .catch(null),
   articleContrastNoteUk: z
+    .string()
+    .trim()
+    .max(320)
+    .nullable()
+    .optional()
+    .catch(null),
+  pastVsPerfectChoice: z
+    .enum(["past_simple", "present_perfect"])
+    .catch("past_simple"),
+  pastVsPerfectRuleId: z.string().trim().max(80).nullable().optional().catch(null),
+  pastVsPerfectCue: z.string().trim().max(120).nullable().optional().catch(null),
+  pastSimpleSentenceTagged: z
+    .string()
+    .trim()
+    .max(500)
+    .nullable()
+    .optional()
+    .catch(null),
+  presentPerfectSentenceTagged: z
+    .string()
+    .trim()
+    .max(500)
+    .nullable()
+    .optional()
+    .catch(null),
+  pastVsPerfectContrastNoteUk: z
+    .string()
+    .trim()
+    .max(320)
+    .nullable()
+    .optional()
+    .catch(null),
+  beVsDoBranch: z.enum(["to_do", "to_be"]).catch("to_be"),
+  beVsDoPolarity: z
+    .enum(["positive", "negative", "question"])
+    .catch("positive"),
+  beVsDoSubjectCue: z.string().trim().max(120).nullable().optional().catch(null),
+  beVsDoForms: beVsDoFormsSchema.nullable().optional().catch(null),
+  beVsDoContrastNoteUk: z
     .string()
     .trim()
     .max(320)

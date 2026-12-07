@@ -42,6 +42,22 @@ const AspectsTopicModule = dynamic<GrammarChartTopicModuleProps>(
   { loading: () => <TopicModuleSkeleton /> },
 );
 
+const BeVsDoTopicModule = dynamic<GrammarChartTopicModuleProps>(
+  () =>
+    import("@/components/grammar-charts/topics/be-vs-do-topic-module").then(
+      (mod) => mod.BeVsDoTopicModule,
+    ),
+  { loading: () => <TopicModuleSkeleton /> },
+);
+
+const PastVsPerfectTopicModule = dynamic<GrammarChartTopicModuleProps>(
+  () =>
+    import(
+      "@/components/grammar-charts/topics/past-vs-perfect-topic-module"
+    ).then((mod) => mod.PastVsPerfectTopicModule),
+  { loading: () => <TopicModuleSkeleton /> },
+);
+
 const ConditionalsTopicModule = dynamic<GrammarChartTopicModuleProps>(
   () =>
     import(
@@ -189,6 +205,17 @@ export function GrammarChartsShell({
     switch (mode) {
       case "aspects":
         return <AspectsTopicModule key={`aspects-${resetTick}`} {...sharedProps} />;
+      case "be_vs_do":
+        return (
+          <BeVsDoTopicModule key={`be_vs_do-${resetTick}`} {...sharedProps} />
+        );
+      case "past_vs_perfect":
+        return (
+          <PastVsPerfectTopicModule
+            key={`past_vs_perfect-${resetTick}`}
+            {...sharedProps}
+          />
+        );
       case "conditionals":
         return (
           <ConditionalsTopicModule

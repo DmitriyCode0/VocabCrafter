@@ -18,6 +18,8 @@ const requestSchema = z.object({
   preferredMode: z
     .enum([
       "aspects",
+      "be_vs_do",
+      "past_vs_perfect",
       "conditionals",
       "reported",
       "passive",

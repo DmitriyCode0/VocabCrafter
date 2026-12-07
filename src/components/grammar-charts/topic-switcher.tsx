@@ -12,7 +12,9 @@ import {
   Layers,
   MapPin,
   MessageSquareQuote,
+  Scale,
   Search,
+  Split,
   X,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -33,6 +35,8 @@ const TOPIC_ICON_MAP: Record<
   React.ComponentType<{ className?: string }>
 > = {
   aspects: Layers,
+  be_vs_do: Scale,
+  past_vs_perfect: Split,
   conditionals: GitBranch,
   reported: MessageSquareQuote,
   passive: ArrowLeftRight,

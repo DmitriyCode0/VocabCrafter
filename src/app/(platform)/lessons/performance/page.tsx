@@ -4,7 +4,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { LessonsPageHeader } from "@/components/lessons/lessons-page-header";
 import { getAppMessages } from "@/lib/i18n/messages";
 import { getLessonsViewerAccess } from "@/lib/lessons-access";
-import { formatLessonMonthParam } from "@/lib/lessons";
+import { formatLessonCurrency, formatLessonMonthParam } from "@/lib/lessons";
 import { autoCompleteOverduePlannedLessons } from "@/lib/lessons-server";
 
 const TutorPerformanceDashboard = dynamicImport(
@@ -308,6 +308,49 @@ function formatLessonAverage(value: number) {
   return `${value.toFixed(1)} lessons`;
 }
 
+function computeCompletedMonthsMonthlySalary(
+  lessons: PerformanceLessonItem[],
+  selectedYearStart: Date,
+  today: Date,
+) {
+  const selectedYear = selectedYearStart.getFullYear();
+  const todayYear = today.getFullYear();
+  const completedMonthsCount =
+    selectedYear < todayYear
+      ? 12
+      : selectedYear === todayYear
+        ? today.getMonth()
+        : 0;
+
+  if (completedMonthsCount <= 0) {
+    return {
+      value: "—",
+      title: `No completed months yet in ${selectedYear}`,
+    };
+  }
+
+  const completedMonthsEnd = new Date(selectedYear, completedMonthsCount, 0);
+  const completedMonthsEarningsCents = sumLessonEarningsInRange(
+    lessons,
+    selectedYearStart,
+    completedMonthsEnd,
+  );
+  const averageMonthlySalaryCents = Math.round(
+    completedMonthsEarningsCents / completedMonthsCount,
+  );
+  const endMonthLabel = new Intl.DateTimeFormat("en-US", {
+    month: "short",
+  }).format(completedMonthsEnd);
+
+  return {
+    value: formatLessonCurrency(averageMonthlySalaryCents),
+    title:
+      completedMonthsCount === 1
+        ? `Jan ${selectedYear} (1 completed month)`
+        : `Jan–${endMonthLabel} ${selectedYear} (${completedMonthsCount} completed months)`,
+  };
+}
+
 function formatFormulaDate(date: Date) {
   return new Intl.DateTimeFormat("en-GB", {
     day: "2-digit",
@@ -566,6 +609,11 @@ export default async function LessonsPerformancePage({
     workdaysInSelectedYear > 0
       ? selectedYearTotalHours / workdaysInSelectedYear
       : 0;
+  const selectedYearMonthlySalary = computeCompletedMonthsMonthlySalary(
+    completedLessons,
+    selectedYearStart,
+    today,
+  );
   const averageHoursPerDay =
     daysSinceCurrentYearStart > 0
       ? currentYearTotalHours / daysSinceCurrentYearStart
@@ -711,6 +759,11 @@ export default async function LessonsPerformancePage({
               {
                 label: "5-day avg",
                 value: formatHours(selectedYearAverageHoursPerWorkday),
+              },
+              {
+                label: "Avg salary / mo",
+                value: selectedYearMonthlySalary.value,
+                title: selectedYearMonthlySalary.title,
               },
             ],
           },

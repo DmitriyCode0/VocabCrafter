@@ -2,6 +2,8 @@ export type MarkerColor = "amber" | "sky" | "emerald";
 
 export type DetectorMode =
   | "aspects"
+  | "be_vs_do"
+  | "past_vs_perfect"
   | "conditionals"
   | "reported"
   | "passive"

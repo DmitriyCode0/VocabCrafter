@@ -85,6 +85,7 @@ interface PeriodMetric {
   stats?: Array<{
     label: string;
     value: string;
+    title?: string;
   }>;
   iconKey: "week" | "month" | "year";
   accentClassName: string;
@@ -95,7 +96,7 @@ interface PeriodMetric {
 }
 
 const PERIOD_METRICS_CACHE_KEY =
-  "vocab-crafter.lessons-performance.period-metrics";
+  "vocab-crafter.lessons-performance.period-metrics.v2";
 const PERIOD_METRICS_CACHE_TTL_MS = 1000 * 60 * 15;
 const PERIOD_METRICS_CACHE_MAX_ENTRIES = 24;
 
@@ -391,6 +392,49 @@ function formatClientLessonAverage(value: number) {
   return `${value.toFixed(1)} lessons`;
 }
 
+function computeClientCompletedMonthsMonthlySalary(
+  lessons: PerformanceLessonClientItem[],
+  selectedYearStart: Date,
+  today: Date,
+) {
+  const selectedYear = selectedYearStart.getFullYear();
+  const todayYear = today.getFullYear();
+  const completedMonthsCount =
+    selectedYear < todayYear
+      ? 12
+      : selectedYear === todayYear
+        ? today.getMonth()
+        : 0;
+
+  if (completedMonthsCount <= 0) {
+    return {
+      value: "—",
+      title: `No completed months yet in ${selectedYear}`,
+    };
+  }
+
+  const completedMonthsEnd = new Date(selectedYear, completedMonthsCount, 0);
+  const completedMonthsEarningsCents = sumClientLessonEarningsInRange(
+    lessons,
+    selectedYearStart,
+    completedMonthsEnd,
+  );
+  const averageMonthlySalaryCents = Math.round(
+    completedMonthsEarningsCents / completedMonthsCount,
+  );
+  const endMonthLabel = new Intl.DateTimeFormat("en-US", {
+    month: "short",
+  }).format(completedMonthsEnd);
+
+  return {
+    value: formatLessonCurrency(averageMonthlySalaryCents),
+    title:
+      completedMonthsCount === 1
+        ? `Jan ${selectedYear} (1 completed month)`
+        : `Jan–${endMonthLabel} ${selectedYear} (${completedMonthsCount} completed months)`,
+  };
+}
+
 function buildClientPerformanceHref(
   pathname: string,
   weekOffset: number,
@@ -499,10 +543,11 @@ function MetricCard({
               {metric.stats.map((stat) => (
                 <div
                   key={stat.label}
-                  className="flex items-center justify-between gap-3 text-sm"
+                  title={stat.title}
+                  className="flex items-center justify-between gap-2 text-sm"
                 >
                   <span className="text-muted-foreground">{stat.label}</span>
-                  <span className="font-semibold tracking-tight text-foreground">
+                  <span className="shrink-0 whitespace-nowrap text-right font-semibold tabular-nums tracking-tight text-foreground">
                     {stat.value}
                   </span>
                 </div>
@@ -700,6 +745,11 @@ export function TutorPerformanceDashboard({
       workdaysInSelectedYear > 0
         ? selectedYearTotalHours / workdaysInSelectedYear
         : 0;
+    const selectedYearMonthlySalary = computeClientCompletedMonthsMonthlySalary(
+      completedLessons,
+      selectedYearStart,
+      today,
+    );
 
     const canGoToPreviousWeek = firstLessonDate
       ? selectedWeekStart.getTime() > startOfClientWeek(firstLessonDate).getTime()
@@ -819,6 +869,11 @@ export function TutorPerformanceDashboard({
           {
             label: "5-day avg",
             value: formatClientHours(selectedYearAverageHoursPerWorkday),
+          },
+          {
+            label: "Avg salary / mo",
+            value: selectedYearMonthlySalary.value,
+            title: selectedYearMonthlySalary.title,
           },
         ],
       },

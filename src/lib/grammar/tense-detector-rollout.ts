@@ -3,6 +3,8 @@ import type { Role } from "@/types/roles";
 
 export const ALL_TENSE_DETECTOR_MODES: readonly DetectorMode[] = [
   "aspects",
+  "be_vs_do",
+  "past_vs_perfect",
   "conditionals",
   "reported",
   "passive",
@@ -19,6 +21,8 @@ export const ALL_TENSE_DETECTOR_MODES: readonly DetectorMode[] = [
  */
 export const STUDENT_RELEASED_TENSE_DETECTOR_MODES: readonly DetectorMode[] = [
   "aspects",
+  "be_vs_do",
+  "past_vs_perfect",
   // "conditionals",
   // "reported",
   // "passive",
@@ -48,6 +52,8 @@ export const TENSE_DETECTOR_THINKING_PANEL_ENABLED: Record<
   boolean
 > = {
   aspects: true,
+  be_vs_do: false,
+  past_vs_perfect: false,
   conditionals: true,
   reported: true,
   passive: true,
