@@ -88,7 +88,7 @@ export function LessonsSectionTabs({
         setLoadingTab(nextSection.value);
         router.push(nextSection.href);
       }}
-      className="w-auto"
+      className="max-w-full overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
     >
       <TabsList className="inline-flex h-auto items-center gap-1 rounded-xl border border-border/70 bg-card/70 p-1 shadow-xs">
         {sections.map((section) => {
@@ -99,7 +99,7 @@ export function LessonsSectionTabs({
               key={section.value}
               value={section.value}
               className={cn(
-                "h-9 gap-2 rounded-lg border border-transparent px-3.5 py-1.5 text-sm font-medium text-muted-foreground transition-all after:hidden",
+                "h-8 shrink-0 gap-1.5 whitespace-nowrap rounded-lg border border-transparent px-2.5 py-1.5 text-xs font-medium text-muted-foreground transition-all after:hidden sm:h-9 sm:gap-2 sm:px-3.5 sm:text-sm",
                 "hover:bg-accent/30 hover:text-foreground",
                 "data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-xs",
                 "dark:data-[state=active]:border-transparent dark:data-[state=active]:bg-primary dark:data-[state=active]:text-primary-foreground",

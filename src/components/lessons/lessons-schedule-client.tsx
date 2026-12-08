@@ -16,6 +16,8 @@ import {
 import { CreateLessonDialog } from "@/components/lessons/create-lesson-dialog";
 import { GoogleCalendarSyncCard } from "@/components/lessons/google-calendar-sync-card";
 import { LessonsPageHeader } from "@/components/lessons/lessons-page-header";
+import { LessonsSectionTabs } from "@/components/lessons/lessons-section-tabs";
+import { MobileWeeklyLessonsView } from "@/components/lessons/mobile-weekly-lessons-view";
 import { MonthlyLessonsCalendar } from "@/components/lessons/monthly-lessons-calendar";
 import { useClientTimeZone } from "@/components/providers/timezone-cookie-sync";
 import {
@@ -299,6 +301,22 @@ export function LessonsScheduleClient({
     );
   }
 
+  function handleLessonDeleted(lessonId: string) {
+    setLessonsState((prev) => prev.filter((item) => item.id !== lessonId));
+  }
+
+  function handleVisibleMonthChange(nextParam: string) {
+    if (nextParam === monthParam) {
+      return;
+    }
+
+    setMonthParam(nextParam);
+
+    if (typeof window !== "undefined") {
+      window.history.replaceState(null, "", `/lessons?month=${nextParam}`);
+    }
+  }
+
   function handleStepMonth(offset: number) {
     const nextDate = new Date(
       monthDate.getFullYear(),
@@ -333,34 +351,36 @@ export function LessonsScheduleClient({
       tutorMetrics.nextUpcomingTiming.minutesUntilStart <= 15);
 
   return (
-    <div className="space-y-5">
-      <LessonsPageHeader
-        role={role}
-        currentSection="schedule"
-        title={title}
-        description={description}
-        scheduleHref={scheduleHref}
-        actions={
-          role !== "student" ? (
-            <CreateLessonDialog students={connectedStudents} />
-          ) : clientTimeZone ? (
-            <div className="inline-flex items-center gap-1.5 rounded-lg border border-border/70 bg-card/70 px-2.5 py-1.5 text-xs text-muted-foreground shadow-xs">
-              <Globe className="h-3.5 w-3.5 shrink-0 text-primary/80" />
-              <span className="font-medium text-foreground/90">
-                {clientTimeZone}
-              </span>
-              {timeZoneShortLabel ? (
-                <span className="tabular-nums text-muted-foreground">
-                  ({timeZoneShortLabel})
+    <div className={role === "student" ? "space-y-5" : "md:space-y-5"}>
+      <div className={cn(role !== "student" && "hidden md:block")}>
+        <LessonsPageHeader
+          role={role}
+          currentSection="schedule"
+          title={title}
+          description={description}
+          scheduleHref={scheduleHref}
+          actions={
+            role !== "student" ? (
+              <CreateLessonDialog students={connectedStudents} />
+            ) : clientTimeZone ? (
+              <div className="inline-flex items-center gap-1.5 rounded-lg border border-border/70 bg-card/70 px-2.5 py-1.5 text-xs text-muted-foreground shadow-xs">
+                <Globe className="h-3.5 w-3.5 shrink-0 text-primary/80" />
+                <span className="font-medium text-foreground/90">
+                  {clientTimeZone}
                 </span>
-              ) : null}
-            </div>
-          ) : undefined
-        }
-      />
+                {timeZoneShortLabel ? (
+                  <span className="tabular-nums text-muted-foreground">
+                    ({timeZoneShortLabel})
+                  </span>
+                ) : null}
+              </div>
+            ) : undefined
+          }
+        />
+      </div>
 
       {role !== "student" && clientTimeZone ? (
-        <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
+        <div className="hidden items-center gap-1.5 text-xs text-muted-foreground md:flex">
           <Globe className="h-3.5 w-3.5 shrink-0" />
           <span>
             Times shown in your local timezone: {clientTimeZone}
@@ -688,7 +708,7 @@ export function LessonsScheduleClient({
         </div>
       ) : (
         <div className="space-y-4">
-          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="hidden gap-3 md:grid md:grid-cols-2 xl:grid-cols-4">
             <Card className="border-border/70 bg-card/70 shadow-xs">
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                 <CardTitle className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
@@ -832,33 +852,63 @@ export function LessonsScheduleClient({
             </Card>
           </div>
 
-          <GoogleCalendarSyncCard
-            available={googleCalendarAvailable}
-            connectHref={connectHref}
-            connection={googleCalendarConnection}
-          />
+          <div className="hidden md:block">
+            <GoogleCalendarSyncCard
+              available={googleCalendarAvailable}
+              connectHref={connectHref}
+              connection={googleCalendarConnection}
+            />
+          </div>
 
-          <MonthlyLessonsCalendar
-            month={monthDate}
-            lessons={monthLessons}
-            showDailyEarnings
-            emptyMessage={
-              connectedStudents.length > 0
-                ? "No lessons scheduled in this month yet. Add a one-time lesson or one for a connected student."
-                : "No lessons scheduled in this month yet. Add a one-time lesson or connect a student."
-            }
-            canManageLessons
-            studentOptions={connectedStudents}
-            onStepMonth={handleStepMonth}
-            onJumpToToday={handleJumpToToday}
-            previousLabel={previousLabel}
-            nextLabel={nextLabel}
-            onLessonUpdated={handleLessonUpdated}
-            hasTranscriptScope={
-              googleCalendarConnection?.hasTranscriptScope ?? false
-            }
-            googleConnectHref={connectHref}
-          />
+          <div className="-mx-4 -mt-4 md:hidden">
+            <MobileWeeklyLessonsView
+              lessons={localizedLessons}
+              referenceMonth={monthDate}
+              todayIso={tutorMetrics.todayIso}
+              timeZoneShortLabel={timeZoneShortLabel}
+              canManageLessons
+              studentOptions={connectedStudents}
+              onLessonUpdated={handleLessonUpdated}
+              onLessonDeleted={handleLessonDeleted}
+              onVisibleMonthChange={handleVisibleMonthChange}
+              headerTabs={
+                <LessonsSectionTabs
+                  role={role}
+                  currentSection="schedule"
+                  scheduleHref={scheduleHref}
+                />
+              }
+              googleCalendarSync={{
+                available: googleCalendarAvailable,
+                connectHref,
+                connection: googleCalendarConnection,
+              }}
+            />
+          </div>
+
+          <div className="hidden md:block">
+            <MonthlyLessonsCalendar
+              month={monthDate}
+              lessons={monthLessons}
+              showDailyEarnings
+              emptyMessage={
+                connectedStudents.length > 0
+                  ? "No lessons scheduled in this month yet. Add a one-time lesson or one for a connected student."
+                  : "No lessons scheduled in this month yet. Add a one-time lesson or connect a student."
+              }
+              canManageLessons
+              studentOptions={connectedStudents}
+              onStepMonth={handleStepMonth}
+              onJumpToToday={handleJumpToToday}
+              previousLabel={previousLabel}
+              nextLabel={nextLabel}
+              onLessonUpdated={handleLessonUpdated}
+              hasTranscriptScope={
+                googleCalendarConnection?.hasTranscriptScope ?? false
+              }
+              googleConnectHref={connectHref}
+            />
+          </div>
         </div>
       )}
     </div>

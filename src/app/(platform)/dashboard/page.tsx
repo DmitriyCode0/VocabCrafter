@@ -303,7 +303,12 @@ export default async function DashboardPage() {
 
     dashboardContent = (
       <Suspense fallback={<DashboardSkeleton />}>
-        <TutorDashboard userId={user.id} messages={messages} />
+        <TutorDashboard
+          userId={user.id}
+          messages={messages}
+          displayName={displayName}
+          planKey={profile.plan}
+        />
       </Suspense>
     );
   } else if (role === "superadmin") {
@@ -319,11 +324,11 @@ export default async function DashboardPage() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className={role === "tutor" ? "md:space-y-6" : "space-y-6"}>
       <div
         className={
           role === "tutor"
-            ? "flex flex-col gap-4 border-b border-border/50 pb-4 lg:flex-row lg:items-center lg:justify-between"
+            ? "hidden flex-col gap-4 border-b border-border/50 pb-4 md:flex lg:flex-row lg:items-center lg:justify-between"
             : undefined
         }
       >

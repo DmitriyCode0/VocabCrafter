@@ -31,10 +31,15 @@ import {
   getTutorLessonBalanceSummaries,
 } from "@/lib/lessons-server";
 import {
+  TutorMobileDashboard,
+  type TutorMobileScheduleLessonItem,
+} from "@/components/dashboard/tutor-mobile-dashboard";
+import {
   TutorNextUpCard,
   type TutorDashboardLessonItem,
 } from "@/components/dashboard/tutor-next-up-cards";
 import { cn } from "@/lib/utils";
+import type { LessonStudentOption } from "@/lib/lessons";
 import type { AppMessages } from "@/lib/i18n/messages";
 
 function countPendingJsonItems(arr: unknown): number {
@@ -58,9 +63,20 @@ interface UpcomingLessonRow {
   time_zone?: string | null;
   start_at?: string | null;
   end_at?: string | null;
+  notes?: string | null;
   status: "planned" | "completed" | "cancelled";
   price_cents: number;
   meet_url?: string | null;
+  student_profile: {
+    full_name: string | null;
+    email: string;
+  } | null;
+}
+
+interface TutorStudentConnectionRow {
+  student_id: string;
+  lesson_price_cents: number;
+  miro_board_url: string | null;
   student_profile: {
     full_name: string | null;
     email: string;
@@ -93,9 +109,13 @@ interface StudentQuizAttemptRow {
 export async function TutorDashboard({
   userId,
   messages,
+  displayName = "Tutor",
+  planKey = null,
 }: {
   userId: string;
   messages: AppMessages;
+  displayName?: string;
+  planKey?: string | null;
 }) {
   const supabaseAdmin = createAdminClient();
 
@@ -133,7 +153,7 @@ export async function TutorDashboard({
     supabaseAdmin
       .from("tutor_students")
       .select(
-        "student_id, miro_board_url, student_profile:profiles!tutor_students_student_id_fkey(full_name, email)",
+        "student_id, lesson_price_cents, miro_board_url, student_profile:profiles!tutor_students_student_id_fkey(full_name, email)",
       )
       .eq("tutor_id", userId)
       .eq("status", "active")
@@ -142,15 +162,15 @@ export async function TutorDashboard({
     supabaseAdmin
       .from("tutor_student_lessons")
       .select(
-        "id, student_id, title, lesson_date, start_time, end_time, time_zone, start_at, end_at, status, price_cents, meet_url, student_profile:profiles!tutor_student_lessons_student_id_fkey(full_name, email)",
+        "id, student_id, title, lesson_date, start_time, end_time, time_zone, start_at, end_at, notes, status, price_cents, meet_url, student_profile:profiles!tutor_student_lessons_student_id_fkey(full_name, email)",
       )
       .eq("tutor_id", userId)
-      .eq("status", "planned")
+      .in("status", ["planned", "completed", "cancelled"])
       .gte("lesson_date", yesterdayIso)
       .lte("lesson_date", nextWeekIso)
       .order("lesson_date", { ascending: true })
       .order("start_time", { ascending: true })
-      .limit(40),
+      .limit(60),
     supabaseAdmin
       .from("tutor_student_lessons")
       .select("id, student_id, lesson_date, end_time, updated_at")
@@ -167,13 +187,25 @@ export async function TutorDashboard({
       .eq("tutor_id", userId),
   ]);
 
-  const activeConnections = (connections ?? []).filter(
-    (connection) => connection.student_id !== userId,
-  );
+  const activeConnections = (
+    (connections ?? []) as TutorStudentConnectionRow[]
+  ).filter((connection) => connection.student_id !== userId);
   const connectedStudentIds = Array.from(
     new Set(activeConnections.map((connection) => connection.student_id)),
   );
   const totalStudents = connectedStudentIds.length;
+  const connectedStudents: LessonStudentOption[] = activeConnections
+    .map((connection) => ({
+      id: connection.student_id,
+      name:
+        connection.student_profile?.full_name ||
+        connection.student_profile?.email ||
+        "Student",
+      lessonPriceCents: connection.lesson_price_cents,
+    }))
+    .sort((left, right) =>
+      left.name.localeCompare(right.name, undefined, { sensitivity: "base" }),
+    );
 
   const { data: recentAttemptsData } =
     connectedStudentIds.length > 0
@@ -204,42 +236,84 @@ export async function TutorDashboard({
       (summary.lessonPriceCents > 0 && (summary.lessonsLeft ?? 0) <= 0),
   );
 
-  const serializedUpcomingLessons: TutorDashboardLessonItem[] = (
-    (upcomingLessonsData ?? []) as UpcomingLessonRow[]
-  ).map((lesson) => {
-    const studentName =
-      lesson.student_profile?.full_name ||
-      lesson.student_profile?.email ||
-      getLessonDisplayTitle(lesson.title);
-    const balanceSummary = lesson.student_id
-      ? balanceByStudentId.get(lesson.student_id)
-      : undefined;
-    const lessonsLeft = balanceSummary?.lessonsLeft ?? null;
-    const isLowBalance = Boolean(
-      balanceSummary &&
-        (balanceSummary.balanceCents < 0 ||
-          (balanceSummary.lessonPriceCents > 0 && (lessonsLeft ?? 0) <= 0)),
-    );
+  const windowLessonRows = (upcomingLessonsData ?? []) as UpcomingLessonRow[];
 
-    return {
-      id: lesson.id,
-      studentId: lesson.student_id,
-      studentName,
-      lessonDate: lesson.lesson_date,
-      startTime: lesson.start_time,
-      endTime: lesson.end_time,
-      timeZone: lesson.time_zone ?? null,
-      startAt: lesson.start_at ?? null,
-      endAt: lesson.end_at ?? null,
-      status: lesson.status,
-      meetUrl: lesson.meet_url ?? null,
-      miroBoardUrl: lesson.student_id
-        ? (miroBoardByStudentId.get(lesson.student_id) ?? null)
-        : null,
-      lessonsLeft,
-      isLowBalance,
-    };
-  });
+  const serializedUpcomingLessons: TutorDashboardLessonItem[] = windowLessonRows
+    .filter((lesson) => lesson.status === "planned")
+    .map((lesson) => {
+      const studentName =
+        lesson.student_profile?.full_name ||
+        lesson.student_profile?.email ||
+        getLessonDisplayTitle(lesson.title);
+      const balanceSummary = lesson.student_id
+        ? balanceByStudentId.get(lesson.student_id)
+        : undefined;
+      const lessonsLeft = balanceSummary?.lessonsLeft ?? null;
+      const isLowBalance = Boolean(
+        balanceSummary &&
+          (balanceSummary.balanceCents < 0 ||
+            (balanceSummary.lessonPriceCents > 0 && (lessonsLeft ?? 0) <= 0)),
+      );
+
+      return {
+        id: lesson.id,
+        studentId: lesson.student_id,
+        studentName,
+        lessonDate: lesson.lesson_date,
+        startTime: lesson.start_time,
+        endTime: lesson.end_time,
+        timeZone: lesson.time_zone ?? null,
+        startAt: lesson.start_at ?? null,
+        endAt: lesson.end_at ?? null,
+        status: lesson.status,
+        meetUrl: lesson.meet_url ?? null,
+        miroBoardUrl: lesson.student_id
+          ? (miroBoardByStudentId.get(lesson.student_id) ?? null)
+          : null,
+        lessonsLeft,
+        isLowBalance,
+      };
+    });
+
+  const mobileScheduleLessons: TutorMobileScheduleLessonItem[] =
+    windowLessonRows.map((lesson) => {
+      const participantName =
+        lesson.student_profile?.full_name ||
+        lesson.student_profile?.email ||
+        "One-time";
+      const balanceSummary = lesson.student_id
+        ? balanceByStudentId.get(lesson.student_id)
+        : undefined;
+      const lessonsLeft = balanceSummary?.lessonsLeft ?? null;
+      const isLowBalance = Boolean(
+        balanceSummary &&
+          (balanceSummary.balanceCents < 0 ||
+            (balanceSummary.lessonPriceCents > 0 && (lessonsLeft ?? 0) <= 0)),
+      );
+
+      return {
+        id: lesson.id,
+        title: lesson.title,
+        lessonDate: lesson.lesson_date,
+        startTime: lesson.start_time,
+        endTime: lesson.end_time,
+        timeZone: lesson.time_zone ?? null,
+        startAt: lesson.start_at ?? null,
+        endAt: lesson.end_at ?? null,
+        notes: lesson.notes ?? null,
+        status: lesson.status,
+        priceCents: lesson.price_cents,
+        studentId: lesson.student_id,
+        participantName,
+        participantLabel: lesson.student_id ? "Student" : "Type",
+        meetUrl: lesson.meet_url ?? null,
+        miroBoardUrl: lesson.student_id
+          ? (miroBoardByStudentId.get(lesson.student_id) ?? null)
+          : null,
+        lessonsLeft,
+        isLowBalance,
+      };
+    });
 
   const lastLessonByStudentId = new Map<
     string,
@@ -353,7 +427,29 @@ export async function TutorDashboard({
   const initialNowMs = now.getTime();
 
   return (
-    <div className="space-y-5">
+    <>
+      <div className="md:hidden">
+        <TutorMobileDashboard
+          displayName={displayName}
+          planKey={planKey}
+          todayAndUpcomingLessons={mobileScheduleLessons}
+          initialNowMs={initialNowMs}
+          connectedStudents={connectedStudents}
+          lowBalanceStudents={lowBalanceStudents.map((student) => ({
+            participantId: student.participantId,
+            participantName: student.participantName,
+            balanceCents: student.balanceCents,
+            lessonsLeft: student.lessonsLeft,
+          }))}
+          unapprovedTranscriptLessonsCount={unapprovedTranscriptLessonsCount}
+          totalHomeworkExercises={totalHomeworkExercises}
+          overallHomeworkAvg={overallHomeworkAvg}
+          studentsWithRecentPractice={studentsWithRecentPractice}
+          totalStudents={totalStudents}
+        />
+      </div>
+
+      <div className="hidden space-y-5 md:block">
       {/* Unified 8-Card Bento Dashboard Grid */}
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         {/* 1. Today & Next Up */}
@@ -640,6 +736,7 @@ export async function TutorDashboard({
           </CardContent>
         </Card>
       </div>
-    </div>
+      </div>
+    </>
   );
 }

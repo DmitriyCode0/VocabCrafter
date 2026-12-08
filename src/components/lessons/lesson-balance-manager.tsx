@@ -44,6 +44,7 @@ import {
   parseLessonCurrencyInput,
   type LessonBalanceSummaryItem,
 } from "@/lib/lessons";
+import { MobileLessonBalanceView } from "@/components/lessons/mobile-lesson-balance-view";
 import { cn } from "@/lib/utils";
 
 interface LessonBalanceManagerProps {
@@ -51,7 +52,7 @@ interface LessonBalanceManagerProps {
   canManage?: boolean;
 }
 
-interface LessonReportLessonItem {
+export interface LessonReportLessonItem {
   id: string;
   title: string | null;
   lesson_date: string;
@@ -59,7 +60,7 @@ interface LessonReportLessonItem {
   end_time: string | null;
 }
 
-function buildLessonReport(
+export function buildLessonReport(
   participantName: string,
   lessons: LessonReportLessonItem[],
 ) {
@@ -987,70 +988,78 @@ export function LessonBalanceManager({
   const archivedSummaries = summaries.filter((s) => Boolean(s.archivedAt));
 
   return (
-    <div className="space-y-8">
-      {activeSummaries.length > 0 ? (
-        <div
-          className={cn(
-            canManage
-              ? "grid gap-4 lg:grid-cols-2 xl:grid-cols-3"
-              : "grid gap-3 lg:grid-cols-2",
-          )}
-        >
-          {activeSummaries.map((summary) => (
-            <StudentBalanceCard
-              key={summary.participantId}
-              summary={summary}
-              canManage={canManage}
-              isArchived={false}
-            />
-          ))}
-        </div>
-      ) : (
-        <Card className="border-dashed border-border/70 bg-card/70 shadow-xs">
-          <CardContent className="py-8 text-center text-sm text-muted-foreground">
-            {canManage
-              ? "No active students. You can restore an archived student below or connect a new student."
-              : "No active tutor balances yet."}
-          </CardContent>
-        </Card>
-      )}
-
-      {archivedSummaries.length > 0 ? (
-        <div className="pt-6 border-t space-y-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <Archive className="h-5 w-5 text-muted-foreground" />
-              <h3 className="text-base font-semibold">
-                Archived Students ({archivedSummaries.length})
-              </h3>
-            </div>
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={() => setShowArchived((prev) => !prev)}
-            >
-              {showArchived ? "Hide Archived" : "Show Archived"}
-            </Button>
-          </div>
-          <p className="text-xs text-muted-foreground">
-            Inactive students hidden from your active schedule. Their balances, lesson prices, and payment histories remain preserved.
-          </p>
-
-          {showArchived ? (
-            <div className="grid gap-4 lg:grid-cols-2 xl:grid-cols-3">
-              {archivedSummaries.map((summary) => (
-                <StudentBalanceCard
-                  key={summary.participantId}
-                  summary={summary}
-                  canManage={canManage}
-                  isArchived={true}
-                />
-              ))}
-            </div>
-          ) : null}
+    <>
+      {canManage ? (
+        <div className="md:hidden">
+          <MobileLessonBalanceView summaries={summaries} />
         </div>
       ) : null}
-    </div>
+
+      <div className={cn("space-y-8", canManage && "hidden md:block")}>
+        {activeSummaries.length > 0 ? (
+          <div
+            className={cn(
+              canManage
+                ? "grid gap-4 lg:grid-cols-2 xl:grid-cols-3"
+                : "grid gap-3 lg:grid-cols-2",
+            )}
+          >
+            {activeSummaries.map((summary) => (
+              <StudentBalanceCard
+                key={summary.participantId}
+                summary={summary}
+                canManage={canManage}
+                isArchived={false}
+              />
+            ))}
+          </div>
+        ) : (
+          <Card className="border-dashed border-border/70 bg-card/70 shadow-xs">
+            <CardContent className="py-8 text-center text-sm text-muted-foreground">
+              {canManage
+                ? "No active students. You can restore an archived student below or connect a new student."
+                : "No active tutor balances yet."}
+            </CardContent>
+          </Card>
+        )}
+
+        {archivedSummaries.length > 0 ? (
+          <div className="space-y-4 border-t pt-6">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <Archive className="h-5 w-5 text-muted-foreground" />
+                <h3 className="text-base font-semibold">
+                  Archived Students ({archivedSummaries.length})
+                </h3>
+              </div>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => setShowArchived((prev) => !prev)}
+              >
+                {showArchived ? "Hide Archived" : "Show Archived"}
+              </Button>
+            </div>
+            <p className="text-xs text-muted-foreground">
+              Inactive students hidden from your active schedule. Their balances, lesson prices, and payment histories remain preserved.
+            </p>
+
+            {showArchived ? (
+              <div className="grid gap-4 lg:grid-cols-2 xl:grid-cols-3">
+                {archivedSummaries.map((summary) => (
+                  <StudentBalanceCard
+                    key={summary.participantId}
+                    summary={summary}
+                    canManage={canManage}
+                    isArchived={true}
+                  />
+                ))}
+              </div>
+            ) : null}
+          </div>
+        ) : null}
+      </div>
+    </>
   );
 }

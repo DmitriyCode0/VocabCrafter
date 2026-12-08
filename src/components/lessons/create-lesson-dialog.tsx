@@ -45,6 +45,8 @@ import { useClientTimeZone } from "@/components/providers/timezone-cookie-sync";
 interface CreateLessonDialogProps {
   students: LessonStudentOption[];
   defaultLessonDate?: string;
+  defaultStartTime?: string;
+  defaultEndTime?: string;
   defaultStudentId?: string;
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
@@ -196,6 +198,8 @@ function normalizeSelectedStudentValue(value: string) {
 export function CreateLessonDialog({
   students,
   defaultLessonDate,
+  defaultStartTime,
+  defaultEndTime,
   defaultStudentId,
   open,
   onOpenChange,
@@ -204,6 +208,12 @@ export function CreateLessonDialog({
   const router = useRouter();
   const [internalOpen, setInternalOpen] = useState(false);
   const resolvedDefaultLessonDate = defaultLessonDate ?? getTodayIsoDate();
+  const resolvedDefaultStartTime = defaultStartTime ?? "";
+  const resolvedDefaultEndTime =
+    defaultEndTime ??
+    (resolvedDefaultStartTime
+      ? getSuggestedLessonEndTime(resolvedDefaultStartTime)
+      : "");
   const resolvedDefaultStudentId = useMemo(() => {
     if (defaultStudentId && isOneTimeLessonStudentValue(defaultStudentId)) {
       return ONE_TIME_LESSON_OPTION_VALUE;
@@ -234,8 +244,8 @@ export function CreateLessonDialog({
   const [studentId, setStudentId] = useState(resolvedDefaultStudentId);
   const [title, setTitle] = useState("");
   const [lessonDate, setLessonDate] = useState(resolvedDefaultLessonDate);
-  const [startTime, setStartTime] = useState("");
-  const [endTime, setEndTime] = useState("");
+  const [startTime, setStartTime] = useState(resolvedDefaultStartTime);
+  const [endTime, setEndTime] = useState(resolvedDefaultEndTime);
   const [notes, setNotes] = useState("");
   const [status, setStatus] = useState<LessonStatus>(() =>
     getDefaultStatusForLessonDate(resolvedDefaultLessonDate),
@@ -300,8 +310,8 @@ export function CreateLessonDialog({
     setStudentId(resolvedDefaultStudentId);
     setTitle("");
     setLessonDate(resolvedDefaultLessonDate);
-    setStartTime("");
-    setEndTime("");
+    setStartTime(resolvedDefaultStartTime);
+    setEndTime(resolvedDefaultEndTime);
     setNotes("");
     setStatus(getDefaultStatusForLessonDate(resolvedDefaultLessonDate));
     setHasManualStatusOverride(false);

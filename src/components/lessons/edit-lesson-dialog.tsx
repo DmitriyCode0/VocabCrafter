@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { PencilLine } from "lucide-react";
 import { toast } from "sonner";
@@ -53,6 +53,8 @@ interface EditLessonDialogProps {
     priceCents: number;
   };
   students: LessonStudentOption[];
+  trigger?: ReactNode;
+  onUpdated?: () => void;
 }
 
 interface LessonMutationResponse {
@@ -71,7 +73,12 @@ function normalizeSelectedStudentValue(value: string) {
   return isOneTimeLessonStudentValue(value) ? null : value;
 }
 
-export function EditLessonDialog({ lesson, students }: EditLessonDialogProps) {
+export function EditLessonDialog({
+  lesson,
+  students,
+  trigger,
+  onUpdated,
+}: EditLessonDialogProps) {
   const initialSuggestedEndTime = getSuggestedLessonEndTime(lesson.startTime);
   const displayTitle = getLessonDisplayTitle(lesson.title);
   const router = useRouter();
@@ -206,6 +213,7 @@ export function EditLessonDialog({ lesson, students }: EditLessonDialogProps) {
         toast.error(data.calendarSync.message);
       }
       setOpen(false);
+      onUpdated?.();
       router.refresh();
     } catch (error) {
       toast.error(
@@ -227,12 +235,14 @@ export function EditLessonDialog({ lesson, students }: EditLessonDialogProps) {
       }}
     >
       <DialogTrigger asChild>
-        <Button variant="ghost" size="icon" className="h-7 w-7 shrink-0">
-          <PencilLine className="h-4 w-4 text-muted-foreground" />
-          <span className="sr-only">Edit {displayTitle}</span>
-        </Button>
+        {trigger ?? (
+          <Button variant="ghost" size="icon" className="h-7 w-7 shrink-0">
+            <PencilLine className="h-4 w-4 text-muted-foreground" />
+            <span className="sr-only">Edit {displayTitle}</span>
+          </Button>
+        )}
       </DialogTrigger>
-      <DialogContent>
+      <DialogContent className="max-h-[90dvh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>Edit lesson</DialogTitle>
           <DialogDescription>

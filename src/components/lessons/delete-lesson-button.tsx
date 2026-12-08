@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { Trash2 } from "lucide-react";
 import { toast } from "sonner";
@@ -20,6 +20,7 @@ interface DeleteLessonButtonProps {
   lessonId: string;
   title?: string | null;
   onDeleted?: () => void;
+  trigger?: ReactNode;
 }
 
 interface DeleteLessonResponse {
@@ -34,6 +35,7 @@ export function DeleteLessonButton({
   lessonId,
   title,
   onDeleted,
+  trigger,
 }: DeleteLessonButtonProps) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
@@ -78,10 +80,12 @@ export function DeleteLessonButton({
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button variant="ghost" size="icon" className="h-7 w-7 shrink-0">
-          <Trash2 className="h-4 w-4 text-muted-foreground" />
-          <span className="sr-only">Delete {displayTitle}</span>
-        </Button>
+        {trigger ?? (
+          <Button variant="ghost" size="icon" className="h-7 w-7 shrink-0">
+            <Trash2 className="h-4 w-4 text-muted-foreground" />
+            <span className="sr-only">Delete {displayTitle}</span>
+          </Button>
+        )}
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>

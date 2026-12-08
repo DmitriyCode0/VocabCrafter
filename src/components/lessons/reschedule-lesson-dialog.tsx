@@ -39,6 +39,8 @@ import {
 interface RescheduleLessonDialogProps {
   lesson: MonthlyLessonItem | null;
   targetDate: string | null;
+  targetStartTime?: string | null;
+  targetEndTime?: string | null;
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onRescheduled: (updatedLesson: MonthlyLessonItem) => void;
@@ -98,14 +100,16 @@ function isFutureSchedule(dateIso: string, startTimeValue: string) {
 export function RescheduleLessonDialog({
   lesson,
   targetDate,
+  targetStartTime,
+  targetEndTime,
   open,
   onOpenChange,
   onRescheduled,
 }: RescheduleLessonDialogProps) {
   const router = useRouter();
   const initialDate = targetDate ?? lesson?.lessonDate ?? "";
-  const initialStartTime = lesson?.startTime ?? "";
-  const initialEndTime = lesson?.endTime ?? "";
+  const initialStartTime = targetStartTime ?? lesson?.startTime ?? "";
+  const initialEndTime = targetEndTime ?? lesson?.endTime ?? "";
 
   const originalDurationMinutes = useMemo(() => {
     const startMinutes = parseTimeToMinutes(lesson?.startTime);
@@ -263,7 +267,7 @@ export function RescheduleLessonDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-md">
+      <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-md">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <CalendarClock className="h-5 w-5 text-primary" />
@@ -285,10 +289,16 @@ export function RescheduleLessonDialog({
               </Badge>
             </div>
             <div className="mt-2 flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
-              <span>{formatLessonDayLabel(lesson.lessonDate)}</span>
+              <span>
+                {formatLessonDayLabel(lesson.lessonDate)}
+                {lesson.startTime ? ` · ${lesson.startTime}` : ""}
+              </span>
               <ArrowRight className="h-3.5 w-3.5 text-primary" />
               <span className="font-medium text-foreground">
                 {nextDate ? formatLessonDayLabel(nextDate) : "Select date"}
+                {startTime
+                  ? ` · ${startTime}${endTime ? `–${endTime}` : ""}`
+                  : ""}
               </span>
             </div>
           </div>

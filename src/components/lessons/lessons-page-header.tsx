@@ -23,13 +23,15 @@ export function LessonsPageHeader({
   scheduleHref,
 }: LessonsPageHeaderProps) {
   return (
-    <div className="flex flex-col gap-4 border-b border-border/50 pb-4 lg:flex-row lg:items-center lg:justify-between">
+    <div className="flex flex-col gap-3 border-b border-border/50 pb-3 md:gap-4 md:pb-4 lg:flex-row lg:items-center lg:justify-between">
       <div className="space-y-1">
-        <h1 className="text-2xl font-bold tracking-tight">{title}</h1>
-        <p className="max-w-2xl text-sm text-muted-foreground">{description}</p>
+        <h1 className="text-xl font-bold tracking-tight md:text-2xl">{title}</h1>
+        <p className="hidden max-w-2xl text-sm text-muted-foreground sm:block">
+          {description}
+        </p>
       </div>
 
-      <div className="flex flex-wrap items-center gap-2.5">
+      <div className="flex flex-wrap items-center gap-2 md:gap-2.5">
         <LessonsSectionTabs
           role={role}
           currentSection={currentSection}

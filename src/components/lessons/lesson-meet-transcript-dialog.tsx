@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import {
   ArrowRightLeft,
   BookOpen,
@@ -49,6 +49,7 @@ interface LessonMeetTranscriptDialogProps {
     lessonId: string,
     summary: LessonTranscriptSummary,
   ) => void;
+  trigger?: ReactNode;
 }
 
 type ReviewCategory = "learning" | "active" | "passive";
@@ -195,6 +196,7 @@ export function LessonMeetTranscriptDialog({
   connectHref,
   summary,
   onSummaryUpdated,
+  trigger,
 }: LessonMeetTranscriptDialogProps) {
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -737,29 +739,31 @@ export function LessonMeetTranscriptDialog({
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          title="Google Meet transcript & AI vocabulary"
-          className={
-            hasPendingBadge
-              ? "h-7 border-amber-500/40 bg-amber-500/10 px-2 text-xs text-amber-700 hover:bg-amber-500/20 dark:text-amber-300"
-              : effectiveSummary
-                ? "h-7 border-sky-500/30 bg-sky-500/10 px-2 text-xs text-sky-700 hover:bg-sky-500/20 dark:text-sky-300"
-                : "h-7 px-2 text-xs"
-          }
-        >
-          <FileText className="mr-1 h-3.5 w-3.5" />
-          Transcript
-          {hasPendingBadge ? (
-            <span className="ml-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-amber-500 px-1 text-[10px] font-bold text-white">
-              Review
-            </span>
-          ) : effectiveSummary ? (
-            <CheckCircle2 className="ml-1 h-3 w-3 text-emerald-500" />
-          ) : null}
-        </Button>
+        {trigger ?? (
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            title="Google Meet transcript & AI vocabulary"
+            className={
+              hasPendingBadge
+                ? "h-7 border-amber-500/40 bg-amber-500/10 px-2 text-xs text-amber-700 hover:bg-amber-500/20 dark:text-amber-300"
+                : effectiveSummary
+                  ? "h-7 border-sky-500/30 bg-sky-500/10 px-2 text-xs text-sky-700 hover:bg-sky-500/20 dark:text-sky-300"
+                  : "h-7 px-2 text-xs"
+            }
+          >
+            <FileText className="mr-1 h-3.5 w-3.5" />
+            Transcript
+            {hasPendingBadge ? (
+              <span className="ml-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-amber-500 px-1 text-[10px] font-bold text-white">
+                Review
+              </span>
+            ) : effectiveSummary ? (
+              <CheckCircle2 className="ml-1 h-3 w-3 text-emerald-500" />
+            ) : null}
+          </Button>
+        )}
       </DialogTrigger>
 
       <DialogContent className="flex max-h-[88vh] max-w-3xl flex-col overflow-hidden">

@@ -26,7 +26,7 @@ export default async function LessonsBalancePage() {
   const currentMonth = new Date();
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 md:space-y-6">
       <LessonsPageHeader
         role={role}
         currentSection="balance"
@@ -34,13 +34,15 @@ export default async function LessonsBalancePage() {
         description={messages.lessons.balanceDescription}
         scheduleHref={`/lessons?month=${formatLessonMonthParam(currentMonth)}`}
         actions={
-          <Badge variant="secondary">{messages.lessons.tutorOnlyBadge}</Badge>
+          <Badge variant="secondary" className="hidden md:inline-flex">
+            {messages.lessons.tutorOnlyBadge}
+          </Badge>
         }
       />
 
       {lessonBalanceSummaries.length > 0 ? (
         <div className="space-y-3">
-          <div>
+          <div className="hidden md:block">
             <h2 className="text-lg font-semibold">Student Balances</h2>
             <p className="text-sm text-muted-foreground">
               Set lesson pricing, record top-ups, and track how many completed
