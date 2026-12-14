@@ -2636,6 +2636,250 @@ export interface Database {
           },
         ];
       };
+      lesson_catalog: {
+        Row: {
+          id: string;
+          title: string;
+          cefr_level: string;
+          category: "grammar" | "vocab_anytime" | "vocab_seasonal" | "unavailable";
+          grammar_focus: string | null;
+          season_months: number[] | null;
+          target_vocab: Json;
+          legacy_keys: string[];
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          title: string;
+          cefr_level: string;
+          category: "grammar" | "vocab_anytime" | "vocab_seasonal" | "unavailable";
+          grammar_focus?: string | null;
+          season_months?: number[] | null;
+          target_vocab?: Json;
+          legacy_keys?: string[];
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          title?: string;
+          cefr_level?: string;
+          category?: "grammar" | "vocab_anytime" | "vocab_seasonal" | "unavailable";
+          grammar_focus?: string | null;
+          season_months?: number[] | null;
+          target_vocab?: Json;
+          legacy_keys?: string[];
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      student_roadmap_profiles: {
+        Row: {
+          student_id: string;
+          current_cefr_level: string;
+          interests: string[];
+          recurring_weak_spots: string[];
+          teacher_notes: string;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          student_id: string;
+          current_cefr_level?: string;
+          interests?: string[];
+          recurring_weak_spots?: string[];
+          teacher_notes?: string;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          student_id?: string;
+          current_cefr_level?: string;
+          interests?: string[];
+          recurring_weak_spots?: string[];
+          teacher_notes?: string;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "student_roadmap_profiles_student_id_fkey";
+            columns: ["student_id"];
+            isOneToOne: true;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      student_lesson_logs: {
+        Row: {
+          id: string;
+          student_id: string;
+          lesson_id: string | null;
+          custom_title: string | null;
+          status: "planned" | "completed" | "skipped";
+          completed_at: string | null;
+          summary_bullets: Json;
+          key_corrections: Json;
+          loose_ends: string[];
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          student_id: string;
+          lesson_id?: string | null;
+          custom_title?: string | null;
+          status: "planned" | "completed" | "skipped";
+          completed_at?: string | null;
+          summary_bullets?: Json;
+          key_corrections?: Json;
+          loose_ends?: string[];
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          student_id?: string;
+          lesson_id?: string | null;
+          custom_title?: string | null;
+          status?: "planned" | "completed" | "skipped";
+          completed_at?: string | null;
+          summary_bullets?: Json;
+          key_corrections?: Json;
+          loose_ends?: string[];
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "student_lesson_logs_student_id_fkey";
+            columns: ["student_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "student_lesson_logs_lesson_id_fkey";
+            columns: ["lesson_id"];
+            isOneToOne: false;
+            referencedRelation: "lesson_catalog";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      lesson_recommendation_batches: {
+        Row: {
+          id: string;
+          student_id: string;
+          source_lesson_log_id: string | null;
+          options: Json;
+          student_selected_lesson_id: string | null;
+          tutor_confirmed_lesson_id: string | null;
+          status: "pending_vote" | "student_voted" | "confirmed" | "dismissed";
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          student_id: string;
+          source_lesson_log_id?: string | null;
+          options?: Json;
+          student_selected_lesson_id?: string | null;
+          tutor_confirmed_lesson_id?: string | null;
+          status?: "pending_vote" | "student_voted" | "confirmed" | "dismissed";
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          student_id?: string;
+          source_lesson_log_id?: string | null;
+          options?: Json;
+          student_selected_lesson_id?: string | null;
+          tutor_confirmed_lesson_id?: string | null;
+          status?: "pending_vote" | "student_voted" | "confirmed" | "dismissed";
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "lesson_recommendation_batches_student_id_fkey";
+            columns: ["student_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "lesson_recommendation_batches_source_lesson_log_id_fkey";
+            columns: ["source_lesson_log_id"];
+            isOneToOne: false;
+            referencedRelation: "student_lesson_logs";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "lesson_recommendation_batches_student_selected_lesson_id_fkey";
+            columns: ["student_selected_lesson_id"];
+            isOneToOne: false;
+            referencedRelation: "lesson_catalog";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "lesson_recommendation_batches_tutor_confirmed_lesson_id_fkey";
+            columns: ["tutor_confirmed_lesson_id"];
+            isOneToOne: false;
+            referencedRelation: "lesson_catalog";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      student_vocab_practice_progress: {
+        Row: {
+          id: string;
+          student_id: string;
+          lesson_id: string;
+          mastered_words: string[];
+          last_practiced_at: string;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          student_id: string;
+          lesson_id: string;
+          mastered_words?: string[];
+          last_practiced_at?: string;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          student_id?: string;
+          lesson_id?: string;
+          mastered_words?: string[];
+          last_practiced_at?: string;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "student_vocab_practice_progress_student_id_fkey";
+            columns: ["student_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "student_vocab_practice_progress_lesson_id_fkey";
+            columns: ["lesson_id"];
+            isOneToOne: false;
+            referencedRelation: "lesson_catalog";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
     };
     Views: {
       [_ in never]: never;

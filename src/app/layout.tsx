@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist } from "next/font/google";
+import { Geist, Press_Start_2P, VT323 } from "next/font/google";
 import NextTopLoader from "nextjs-toploader";
 import { ThemeProvider } from "@/components/theme-provider";
 import { ColorThemeProvider } from "@/components/providers/color-theme-provider";
@@ -7,6 +7,18 @@ import "./globals.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
+  subsets: ["latin"],
+});
+
+const pixelHeader = Press_Start_2P({
+  weight: "400",
+  variable: "--font-pixel-header",
+  subsets: ["latin"],
+});
+
+const pixelAccent = VT323({
+  weight: "400",
+  variable: "--font-pixel-accent",
   subsets: ["latin"],
 });
 
@@ -35,7 +47,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: COLOR_THEME_INIT_SCRIPT }} />
       </head>
       <body
-        className={`${geistSans.variable} antialiased`}
+        className={`${geistSans.variable} ${pixelHeader.variable} ${pixelAccent.variable} antialiased`}
       >
         <NextTopLoader
           color="var(--primary)"

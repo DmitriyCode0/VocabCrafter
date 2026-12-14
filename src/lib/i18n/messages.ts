@@ -1408,6 +1408,7 @@ const EN_MESSAGES = {
     title: "Progress",
     tutorTabs: {
       overview: "Overview",
+      roadmap: "Lesson Roadmap",
       students: "All Students",
       vocabulary: "Vocabulary",
       plan: "Plan & Curriculum",
@@ -1415,6 +1416,7 @@ const EN_MESSAGES = {
     },
     studentTabs: {
       overview: "Overview",
+      roadmap: "Lesson Roadmap",
       monthly: "Monthly",
       plan: "My Plan",
       reports: "Reports",
@@ -1422,6 +1424,8 @@ const EN_MESSAGES = {
     tutorDescriptions: {
       overview:
         "Review holistic progress, CEFR readiness, radar profile, recommendations, and 30-day activity.",
+      roadmap:
+        "Track curriculum coverage, confirm next-lesson votes, log lesson wrap-ups, and manage target vocabulary.",
       students:
         "Compare all active students across Learning, Passive, and Active vocabulary tiers.",
       vocabulary:
@@ -1434,6 +1438,8 @@ const EN_MESSAGES = {
     studentDescriptions: {
       overview:
         "Track your overall CEFR progress, guided hours, skills profile, and learning insights.",
+      roadmap:
+        "See your upcoming lesson, vote on your next topic, study pre-lesson words, and review past takeaways.",
       monthly:
         "Compare this month against last month and inspect your 30-day quiz and lesson activity.",
       plan:
@@ -3293,6 +3299,7 @@ const UK_MESSAGES: AppMessages = {
     title: "Прогрес",
     tutorTabs: {
       overview: "Огляд",
+      roadmap: "Lesson Roadmap",
       students: "Усі учні",
       vocabulary: "Словник",
       plan: "План і програма",
@@ -3300,6 +3307,7 @@ const UK_MESSAGES: AppMessages = {
     },
     studentTabs: {
       overview: "Огляд",
+      roadmap: "Lesson Roadmap",
       monthly: "За місяць",
       plan: "Мій план",
       reports: "Звіти",
@@ -3307,6 +3315,8 @@ const UK_MESSAGES: AppMessages = {
     tutorDescriptions: {
       overview:
         "Комплексний огляд успішності, готовності за CEFR, профілю навичок, рекомендацій та 30-денної активності.",
+      roadmap:
+        "Track curriculum coverage, confirm next-lesson votes, log lesson wrap-ups, and manage target vocabulary.",
       students:
         "Порівнюйте всіх активних учнів за етапами навчального, пасивного й активного словника.",
       vocabulary:
@@ -3319,6 +3329,8 @@ const UK_MESSAGES: AppMessages = {
     studentDescriptions: {
       overview:
         "Відстежуйте загальний прогрес за CEFR, навчальні години, профіль навичок і персональні інсайти.",
+      roadmap:
+        "See your upcoming lesson, vote on your next topic, study pre-lesson words, and review past takeaways.",
       monthly:
         "Порівнюйте поточний місяць із попереднім та переглядайте активність вікторин і уроків за 30 днів.",
       plan:

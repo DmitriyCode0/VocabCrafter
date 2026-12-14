@@ -35,6 +35,9 @@ import { ResultsStudentFilter } from "@/components/progress/results-student-filt
 import { StudentResultsSummary } from "@/components/progress/student-results-summary";
 import { TutorAllStudentsMatrix } from "@/components/progress/tutor-all-students-matrix";
 import { TutorLessonLibrary } from "@/components/progress/tutor-lesson-library";
+import { TutorLessonRoadmapWorkspace } from "@/components/roadmap/tutor-lesson-roadmap-workspace";
+import type { RoadmapSummaryPayload } from "@/components/roadmap/roadmap-client-types";
+import { getStudentRoadmapSummary } from "@/lib/roadmap/service";
 import { TutorStudentMonthlyReportsWorkspace } from "@/components/progress/tutor-student-monthly-reports-workspace";
 import { TutorStudentPlanWorkspace } from "@/components/progress/tutor-student-plan-workspace";
 import { TutorStudentRecommendationsCard } from "@/components/progress/tutor-student-recommendations-card";
@@ -89,6 +92,7 @@ export const dynamic = "force-dynamic";
 
 type TutorProgressTab =
   | "overview"
+  | "roadmap"
   | "students"
   | "vocabulary"
   | "plan"
@@ -106,6 +110,7 @@ function resolveTutorTab(
   if (role === "tutor") {
     if (
       requestedTab === "overview" ||
+      requestedTab === "roadmap" ||
       requestedTab === "students" ||
       requestedTab === "vocabulary" ||
       requestedTab === "plan" ||
@@ -116,7 +121,10 @@ function resolveTutorTab(
     return "overview";
   }
 
-  return requestedTab === "vocabulary" ? "vocabulary" : "overview";
+  if (requestedTab === "roadmap" || requestedTab === "vocabulary") {
+    return requestedTab;
+  }
+  return "overview";
 }
 
 function StudentContextBanner({
@@ -190,6 +198,7 @@ export default async function ResultsPage({
     resolvedRole === "tutor"
       ? [
           { value: "overview", label: hub.tutorTabs.overview, icon: "overview" },
+          { value: "roadmap", label: hub.tutorTabs.roadmap, icon: "roadmap" },
           { value: "students", label: hub.tutorTabs.students, icon: "students" },
           {
             value: "vocabulary",
@@ -201,6 +210,7 @@ export default async function ResultsPage({
         ]
       : [
           { value: "overview", label: hub.tutorTabs.overview, icon: "overview" },
+          { value: "roadmap", label: hub.tutorTabs.roadmap, icon: "roadmap" },
           {
             value: "vocabulary",
             label: hub.tutorTabs.vocabulary,
@@ -445,6 +455,39 @@ export default async function ResultsPage({
             <StudentMonthlyProgressPanel trend={monthlyTrend} />
           </div>
         )}
+      </div>
+    );
+  }
+
+  // Tab 2: Student Lesson Roadmap (2nd subpage)
+  if (activeTab === "roadmap") {
+    const admin = createAdminClient();
+    const summary = (await getStudentRoadmapSummary(admin, activeStudentId, {
+      includeTutorPrivate: true,
+    })) as RoadmapSummaryPayload;
+
+    return (
+      <div className="space-y-6">
+        {header}
+        <StudentContextBanner
+          studentName={studentName}
+          targetLanguageLabel={getLearningLanguageLabel(
+            normalizeLearningLanguage(
+              typeof studentProfile.preferred_language === "string"
+                ? studentProfile.preferred_language
+                : null,
+            ),
+          )}
+          cefrLevel={summary.profile.current_cefr_level}
+          targetLabel={`${summary.profile.current_cefr_level} Roadmap`}
+          subtitle={hub.tutorDescriptions.roadmap}
+        />
+        <TutorLessonRoadmapWorkspace
+          key={activeStudentId}
+          studentId={activeStudentId}
+          studentName={studentName}
+          initialSummary={summary}
+        />
       </div>
     );
   }

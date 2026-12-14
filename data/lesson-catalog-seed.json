@@ -1,0 +1,5475 @@
+[
+  {
+    "title": "A1 A Night in the Clouds - Past Simple",
+    "cefr_level": "A1",
+    "category": "grammar",
+    "grammar_focus": "Past Simple",
+    "season_months": null,
+    "legacy_keys": [
+      "A1:A Night in the Clouds (Past Simple)"
+    ]
+  },
+  {
+    "title": "A1 Famous Faces Uncovered - to be",
+    "cefr_level": "A1",
+    "category": "grammar",
+    "grammar_focus": "to be",
+    "season_months": null,
+    "legacy_keys": [
+      "A1:Famous Faces Uncovered (Present Simple to be +, -, ?)"
+    ]
+  },
+  {
+    "title": "A1 Find It in the House - Preposition of place (Prepositions of Place)",
+    "cefr_level": "A1",
+    "category": "grammar",
+    "grammar_focus": "Prepositions of Place",
+    "season_months": null,
+    "legacy_keys": [
+      "A1:Find It in the House (Prepositions of Place)",
+      "A1:Find It in the House - Prepositions of Place"
+    ]
+  },
+  {
+    "title": "A1 In My Childhood (Past Simple: Regular Verbs)",
+    "cefr_level": "A1",
+    "category": "grammar",
+    "grammar_focus": "Past Simple: Regular Verbs",
+    "season_months": null,
+    "legacy_keys": [
+      "A1:In My Childhood (Past Simple: Regular Verbs)"
+    ]
+  },
+  {
+    "title": "A1 People and Their Things Possessive Pronouns",
+    "cefr_level": "A1",
+    "category": "grammar",
+    "grammar_focus": "Possessive Pronouns",
+    "season_months": null,
+    "legacy_keys": [
+      "A1:People and Their Things (Possessive Pronouns)",
+      "A1:People and Their Things Possessive Pronouns"
+    ]
+  },
+  {
+    "title": "A1 The Code of Daily Life (Numbers)",
+    "cefr_level": "A1",
+    "category": "grammar",
+    "grammar_focus": "Numbers",
+    "season_months": null,
+    "legacy_keys": [
+      "A1:The Code of Daily Life"
+    ]
+  },
+  {
+    "title": "A1 The Rhythm of Free Time Adverbs of frequency and expressions of frequency",
+    "cefr_level": "A1",
+    "category": "grammar",
+    "grammar_focus": "Adverbs of frequency and expressions of frequency",
+    "season_months": null,
+    "legacy_keys": [
+      "A1-A2:The Rhythm of Free Time - Adverbs of Frequency"
+    ]
+  },
+  {
+    "title": "A1 This or these? (Demonstrative Pronouns)",
+    "cefr_level": "A1",
+    "category": "grammar",
+    "grammar_focus": "Demonstrative Pronouns",
+    "season_months": null,
+    "legacy_keys": [
+      "A1:This or These (Demonstrative Pronouns)",
+      "A1:This or These - Demonstrative Pronouns"
+    ]
+  },
+  {
+    "title": "A1-A2 A Busy Evening - Past Continuous",
+    "cefr_level": "A1-A2",
+    "category": "grammar",
+    "grammar_focus": "Past Continuous",
+    "season_months": null,
+    "legacy_keys": []
+  },
+  {
+    "title": "A1-A2 Blooming Plurals (Plural Nouns)",
+    "cefr_level": "A1-A2",
+    "category": "grammar",
+    "grammar_focus": "Plural Nouns",
+    "season_months": null,
+    "legacy_keys": [
+      "A1:Blooming Plurals"
+    ]
+  },
+  {
+    "title": "A1-A2 City Life Present Continuous (Present Progressive)",
+    "cefr_level": "A1-A2",
+    "category": "grammar",
+    "grammar_focus": "Present Progressive",
+    "season_months": null,
+    "legacy_keys": [
+      "A1-A2:City Life (Present Continuous)"
+    ]
+  },
+  {
+    "title": "A1-A2 Have You Ever? (Present Perfect)",
+    "cefr_level": "A1-A2",
+    "category": "grammar",
+    "grammar_focus": "Present Perfect",
+    "season_months": null,
+    "legacy_keys": [
+      "A1-A2:Have You Ever? (present perfect)"
+    ]
+  },
+  {
+    "title": "A1-A2 How Much Is Too Much (How much / How many)",
+    "cefr_level": "A1-A2",
+    "category": "grammar",
+    "grammar_focus": "How much / How many",
+    "season_months": null,
+    "legacy_keys": [
+      "A1-A2:How Much Is Too Much"
+    ]
+  },
+  {
+    "title": "A1-A2 I Love Dancing, I Hate Cleaning - love like hate (love / like / hate + V-ing)",
+    "cefr_level": "A1-A2",
+    "category": "grammar",
+    "grammar_focus": "love / like / hate + V-ing",
+    "season_months": null,
+    "legacy_keys": []
+  },
+  {
+    "title": "A1-A2 Living City Moments – Present Continuous",
+    "cefr_level": "A1-A2",
+    "category": "grammar",
+    "grammar_focus": "Present Continuous",
+    "season_months": null,
+    "legacy_keys": [
+      "A1-A2:Living City Moments - Present Continuous"
+    ]
+  },
+  {
+    "title": "A1-A2 Making Requests In Everyday Situations (can/could for requests)",
+    "cefr_level": "A1-A2",
+    "category": "grammar",
+    "grammar_focus": "can/could for requests",
+    "season_months": null,
+    "legacy_keys": [
+      "A1:Making Requests In Everyday Situations (can/could for requests)",
+      "A1-A2:Making Requests In Everyday Situations"
+    ]
+  },
+  {
+    "title": "A1-A2 My Daily Vibes — Present Simple",
+    "cefr_level": "A1-A2",
+    "category": "grammar",
+    "grammar_focus": "Present Simple",
+    "season_months": null,
+    "legacy_keys": [
+      "A1-A2:My Daily Vibes - Present Simple"
+    ]
+  },
+  {
+    "title": "A1-A2 She Did It First (Past Simple: Irregular Verbs)",
+    "cefr_level": "A1-A2",
+    "category": "grammar",
+    "grammar_focus": "Past Simple: Irregular Verbs",
+    "season_months": null,
+    "legacy_keys": [
+      "A1-A2:She Did It First"
+    ]
+  },
+  {
+    "title": "A1-A2 Time to Pack and Plan - be going to",
+    "cefr_level": "A1-A2",
+    "category": "grammar",
+    "grammar_focus": "be going to",
+    "season_months": null,
+    "legacy_keys": [
+      "A1-A2:Time to Pack and Plan - Be Going To"
+    ]
+  },
+  {
+    "title": "A1 Amazing Autumn Days (Question Words)",
+    "cefr_level": "A1",
+    "category": "grammar",
+    "grammar_focus": "Question Words",
+    "season_months": null,
+    "legacy_keys": [
+      "A1:Amazing Autumn Days (Questions words)",
+      "A1-A2:Amazing Autumn Days"
+    ]
+  },
+  {
+    "title": "A1 Common Irregular Verbs (Part 3) (Past Simple: Irregular Verbs)",
+    "cefr_level": "A1",
+    "category": "grammar",
+    "grammar_focus": "Past Simple: Irregular Verbs",
+    "season_months": null,
+    "legacy_keys": [
+      "A1:Common Irregular Verbs (Past Simple: irregular verbs 20)",
+      "A1:Common Irregular Verbs (Part 3)"
+    ]
+  },
+  {
+    "title": "A1 Family Connections (Possessive 's)",
+    "cefr_level": "A1",
+    "category": "grammar",
+    "grammar_focus": "Possessive 's",
+    "season_months": null,
+    "legacy_keys": [
+      "A1:Family Connections (Possessive 's)",
+      "A1:Family Connections (Possessive)"
+    ]
+  },
+  {
+    "title": "A1 It Was a Nice Weekend (Past Simple: was/were)",
+    "cefr_level": "A1",
+    "category": "grammar",
+    "grammar_focus": "Past Simple: was/were",
+    "season_months": null,
+    "legacy_keys": [
+      "A1:It Was a Nice Weekend (Past Simple to be: was/were)",
+      "A1:It Was a Nice Weekend"
+    ]
+  },
+  {
+    "title": "A1 Let Us Get Started (First Lesson) (be vs have got)",
+    "cefr_level": "A1",
+    "category": "grammar",
+    "grammar_focus": "be vs have got",
+    "season_months": null,
+    "legacy_keys": [
+      "A1:Let Us Get Started - First Lesson (be vs have got)",
+      "A1:Let Us Get Started - First Lesson"
+    ]
+  },
+  {
+    "title": "A1 Most Common Irregular Verbs Part 2 (Past Simple: Irregular Verbs)",
+    "cefr_level": "A1",
+    "category": "grammar",
+    "grammar_focus": "Past Simple: Irregular Verbs",
+    "season_months": null,
+    "legacy_keys": [
+      "A1:Most Common Irregular Verbs (Past Simple: irregular verbs 40)",
+      "A1:Most Common Irregular Verbs (Part 2)"
+    ]
+  },
+  {
+    "title": "A1 My Day, My Way (Present Simple: to do)",
+    "cefr_level": "A1",
+    "category": "grammar",
+    "grammar_focus": "Present Simple: to do",
+    "season_months": null,
+    "legacy_keys": [
+      "A1:My Day, My Way (Present Simple to do)",
+      "A1:My Day, My Way (Daily Routine)"
+    ]
+  },
+  {
+    "title": "A1 Packing For A Trip (Prepositions of Place (in, on, at))",
+    "cefr_level": "A1",
+    "category": "grammar",
+    "grammar_focus": "Prepositions of Place (in, on, at)",
+    "season_months": null,
+    "legacy_keys": [
+      "A1:Packing For A Trip (prepositions of place in, on, at)",
+      "A1:Packing For A Trip"
+    ]
+  },
+  {
+    "title": "A1 What Did You Do Last Weekend? (Past Simple: Irregular Verbs)",
+    "cefr_level": "A1",
+    "category": "grammar",
+    "grammar_focus": "Past Simple: Irregular Verbs",
+    "season_months": null,
+    "legacy_keys": [
+      "A1:What Did You Do Last Weekend? (Past Simple: irregular verbs 20)",
+      "A1:What Did You Do Last Weekend? (20 most common irregular verbs)"
+    ]
+  },
+  {
+    "title": "A1 What Is In Your Fridge? (there is/are, countable/uncountable)",
+    "cefr_level": "A1",
+    "category": "grammar",
+    "grammar_focus": "there is/are, countable/uncountable",
+    "season_months": null,
+    "legacy_keys": [
+      "A1:What Is In Your Fridge? (there is, some/any, countable/uncountable)",
+      "A1:What Is In Your Fridge?"
+    ]
+  },
+  {
+    "title": "A1-A2 Step by Step (would like/love to)",
+    "cefr_level": "A1-A2",
+    "category": "grammar",
+    "grammar_focus": "would like/love to",
+    "season_months": null,
+    "legacy_keys": [
+      "A1-A2:Step by Step (would like/love to)"
+    ]
+  },
+  {
+    "title": "A1-A2 Marvels of Nature (degrees of comparison)",
+    "cefr_level": "A1-A2",
+    "category": "grammar",
+    "grammar_focus": "degrees of comparison",
+    "season_months": null,
+    "legacy_keys": [
+      "A1-A2:Marvels of Nature (Degrees of Comparison)"
+    ]
+  },
+  {
+    "title": "A1-A2 Summer Picnic Essentials (Question Words)",
+    "cefr_level": "A1-A2",
+    "category": "grammar",
+    "grammar_focus": "Question Words",
+    "season_months": null,
+    "legacy_keys": [
+      "A1-A2:Summer Picnic Essentials. Question Words"
+    ]
+  },
+  {
+    "title": "A1 Everyday Small Talk",
+    "cefr_level": "A1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A1:Everyday Small Talk"
+    ]
+  },
+  {
+    "title": "A1 Say Hello to the World",
+    "cefr_level": "A1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A1:Say Hello to the World",
+      "A1-A2:Say Hello to the World"
+    ]
+  },
+  {
+    "title": "A1-A2 A Busy Day in Town",
+    "cefr_level": "A1-A2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": []
+  },
+  {
+    "title": "A1-A2 At the Train Station",
+    "cefr_level": "A1-A2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": []
+  },
+  {
+    "title": "A1-A2 Birthday Buzz",
+    "cefr_level": "A1-A2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": []
+  },
+  {
+    "title": "A1-A2 End-of-Year Wrap-Up",
+    "cefr_level": "A1-A2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": []
+  },
+  {
+    "title": "A1-A2 Everyday Things 3.0",
+    "cefr_level": "A1-A2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": []
+  },
+  {
+    "title": "A1-A2 Everyday Things 4.0",
+    "cefr_level": "A1-A2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": []
+  },
+  {
+    "title": "A1-A2 London Unlocked",
+    "cefr_level": "A1-A2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A1-A2:London Unlocked"
+    ]
+  },
+  {
+    "title": "A1-A2 Mini Goals: Tiny Steps to Success",
+    "cefr_level": "A1-A2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A1-A2:Mini Goals: Tiny Steps to Success"
+    ]
+  },
+  {
+    "title": "A1-A2 My Daily Life",
+    "cefr_level": "A1-A2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": []
+  },
+  {
+    "title": "A1-A2 Press the Sunday Button",
+    "cefr_level": "A1-A2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": []
+  },
+  {
+    "title": "A1-A2 Talking About Outfits",
+    "cefr_level": "A1-A2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A1-A2:Talking About Outfits"
+    ]
+  },
+  {
+    "title": "A1-A2 Tastes of the Streets",
+    "cefr_level": "A1-A2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A1-A2:Tastes of the Streets"
+    ]
+  },
+  {
+    "title": "A1-A2 The Way of Living",
+    "cefr_level": "A1-A2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A1-A2:The Way of Living"
+    ]
+  },
+  {
+    "title": "A1-A2 Through the Street Window",
+    "cefr_level": "A1-A2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A1-A2:Through the Street Window"
+    ]
+  },
+  {
+    "title": "A1-A2 What is on Your Tongue",
+    "cefr_level": "A1-A2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A1-A2:What is on Your Tongue?"
+    ]
+  },
+  {
+    "title": "A1-A2 Wrap It Up! The Gift Guide",
+    "cefr_level": "A1-A2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A1-A2:Wrap It Up! The gift Guide"
+    ]
+  },
+  {
+    "title": "A1-A2 Yoga Basics",
+    "cefr_level": "A1-A2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A1-A2:Yoga Basics",
+      "A1:Yoga Basics"
+    ]
+  },
+  {
+    "title": "A1-A2 Apartment Hunting",
+    "cefr_level": "A1-A2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A1-A2:Apartment Hunting (Rent a Flat)"
+    ]
+  },
+  {
+    "title": "A1-A2 A Very Simple Apartment Tour",
+    "cefr_level": "A1-A2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A1-A2:A Very Simple Apartment Tour"
+    ]
+  },
+  {
+    "title": "A1 Are you ready to order?",
+    "cefr_level": "A1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A1:Are You Ready To Order?"
+    ]
+  },
+  {
+    "title": "A1 First Trip Together",
+    "cefr_level": "A1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A1:First Trip Together"
+    ]
+  },
+  {
+    "title": "A1 The Secret Language of Cats",
+    "cefr_level": "A1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A1:The Secret Language of Cats"
+    ]
+  },
+  {
+    "title": "A1 Weather Wonders",
+    "cefr_level": "A1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A1:Weather Wonders"
+    ]
+  },
+  {
+    "title": "A1-A2 Amazing Stories of Amazing Women",
+    "cefr_level": "A1-A2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A1-A2:Amazing Stories of Amazing Women"
+    ]
+  },
+  {
+    "title": "A1-A2 Doggie Discoveries",
+    "cefr_level": "A1-A2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A1-A2:Doggie Discoveries"
+    ]
+  },
+  {
+    "title": "A1-A2 Everyday Things",
+    "cefr_level": "A1-A2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A1-A2:Everyday Things"
+    ]
+  },
+  {
+    "title": "A1-A2 Exploring the City",
+    "cefr_level": "A1-A2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A1-A2:Exploring the City"
+    ]
+  },
+  {
+    "title": "A1-A2 Exploring the Jobs",
+    "cefr_level": "A1-A2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A1-A2:Exploring the Jobs"
+    ]
+  },
+  {
+    "title": "A1-A2 From Pan to Plate (Cooking Vocabulary)",
+    "cefr_level": "A1-A2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A1-A2:From Pan to Plate (Cooking Vocabulary)"
+    ]
+  },
+  {
+    "title": "A1-A2 Get To Know Your Emotions",
+    "cefr_level": "A1-A2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A1-A2:Get To Know Your Emotions"
+    ]
+  },
+  {
+    "title": "A1-A2 Shop Like a Pro",
+    "cefr_level": "A1-A2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A1-A2:Shop Like a Pro"
+    ]
+  },
+  {
+    "title": "A1-A2 Welcome to My Sims House",
+    "cefr_level": "A1-A2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A1-A2:Welcome to My Sims House"
+    ]
+  },
+  {
+    "title": "A1-A2 What About Shopping",
+    "cefr_level": "A1-A2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A1-A2:What about Shopping?"
+    ]
+  },
+  {
+    "title": "A1-A2 Box, Bag, and Beyond (Containers)",
+    "cefr_level": "A1-A2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A1-A2:Box, Bag, and Beyond (Containers)"
+    ]
+  },
+  {
+    "title": "A1-A2 Fun Ways to Look at Your Future: true or not?",
+    "cefr_level": "A1-A2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A1-A2:Fun Ways to Look at Your Future: true or not? Future Simple"
+    ]
+  },
+  {
+    "title": "A1 She Can Do That",
+    "cefr_level": "A1",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      3
+    ],
+    "legacy_keys": [
+      "A1:She Can Do That"
+    ]
+  },
+  {
+    "title": "A1 Spring Picnics",
+    "cefr_level": "A1",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      3,
+      4,
+      5
+    ],
+    "legacy_keys": [
+      "A1:Spring Picnics"
+    ]
+  },
+  {
+    "title": "A1 Summer vs Autumn",
+    "cefr_level": "A1",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      8,
+      9
+    ],
+    "legacy_keys": [
+      "A1:Summer vs Autumn - Back on Track Series",
+      "A1-A2:Summer vs Autumn - Back on Track Series"
+    ]
+  },
+  {
+    "title": "A1 The Golden Tastes of Autumn",
+    "cefr_level": "A1",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      9,
+      10,
+      11
+    ],
+    "legacy_keys": [
+      "A1:The Golden Tastes of Autumn",
+      "A1-A2:The Golden Tastes of Autumn"
+    ]
+  },
+  {
+    "title": "A1-A2 A Day for Saint Nicholas",
+    "cefr_level": "A1-A2",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      12
+    ],
+    "legacy_keys": [
+      "A1-A2:A Day for Saint Nicholas"
+    ]
+  },
+  {
+    "title": "A1-A2 Black Friday: Think Twice!",
+    "cefr_level": "A1-A2",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      11
+    ],
+    "legacy_keys": [
+      "A1-A2:Black Friday: Think Twice!"
+    ]
+  },
+  {
+    "title": "A1-A2 Bucket List: Summer Edition",
+    "cefr_level": "A1-A2",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      6,
+      7,
+      8
+    ],
+    "legacy_keys": [
+      "A1-A2:Bucket List: Summer Edition"
+    ]
+  },
+  {
+    "title": "A1-A2 Easter Egg Traditions Around The World",
+    "cefr_level": "A1-A2",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      3,
+      4
+    ],
+    "legacy_keys": [
+      "A1-A2:Easter Egg Traditions Around the World"
+    ]
+  },
+  {
+    "title": "A1-A2 Gifts! Yay or No Way",
+    "cefr_level": "A1-A2",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      12,
+      1,
+      2
+    ],
+    "legacy_keys": [
+      "A1-A2:Gifts! Yay or No Way?"
+    ]
+  },
+  {
+    "title": "A1-A2 Once Upon an Easter Cake",
+    "cefr_level": "A1-A2",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      3,
+      4
+    ],
+    "legacy_keys": []
+  },
+  {
+    "title": "A1-A2 Shamrocks, Leprechauns, and Luck",
+    "cefr_level": "A1-A2",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      3
+    ],
+    "legacy_keys": [
+      "A1-A2:Shamrocks, Leprechauns, and Luck"
+    ]
+  },
+  {
+    "title": "A1-A2 Spring Survival Guide",
+    "cefr_level": "A1-A2",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      3,
+      4,
+      5
+    ],
+    "legacy_keys": [
+      "A1-A2:Spring Survival Guide"
+    ]
+  },
+  {
+    "title": "A1-A2 Summer Fashion Battle",
+    "cefr_level": "A1-A2",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      6,
+      7,
+      8
+    ],
+    "legacy_keys": [
+      "A1-A2:Summer Fashion Battle"
+    ]
+  },
+  {
+    "title": "A1-A2 Valentine's Day Memories",
+    "cefr_level": "A1-A2",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      2
+    ],
+    "legacy_keys": [
+      "A1-A2:Valentine's Day Memories"
+    ]
+  },
+  {
+    "title": "A1-A2 Valentine's Day Is More Than Hearts",
+    "cefr_level": "A1-A2",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      2
+    ],
+    "legacy_keys": [
+      "A1-A2:Valentine's Day Is More Than Hearts"
+    ]
+  },
+  {
+    "title": "A1-A2 What Is In My Beach Bag",
+    "cefr_level": "A1-A2",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      6,
+      7,
+      8
+    ],
+    "legacy_keys": [
+      "A1-A2:What Is In My Beach Bag?"
+    ]
+  },
+  {
+    "title": "A1-A2 Where Winter Meets Cosy",
+    "cefr_level": "A1-A2",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      12,
+      1,
+      2
+    ],
+    "legacy_keys": [
+      "A1-A2:Where Winter Meets Cosy"
+    ]
+  },
+  {
+    "title": "A1-A2 Winter Travel Adventures",
+    "cefr_level": "A1-A2",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      12,
+      1,
+      2
+    ],
+    "legacy_keys": [
+      "A1-A2:Winter Travel Adventures"
+    ]
+  },
+  {
+    "title": "A1 Father's Day",
+    "cefr_level": "A1",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      6
+    ],
+    "legacy_keys": [
+      "A1:Father's Day",
+      "A1-A2:Father's Day"
+    ]
+  },
+  {
+    "title": "A1 The Best Christmas Tree Ever",
+    "cefr_level": "A1",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      12
+    ],
+    "legacy_keys": [
+      "A1:The Best Christmas Tree Ever",
+      "A1-A2:The Best Christmas Tree Ever"
+    ]
+  },
+  {
+    "title": "A1-A2 Black Friday Is Coming",
+    "cefr_level": "A1-A2",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      11
+    ],
+    "legacy_keys": [
+      "A1-A2:Black Friday Is Coming"
+    ]
+  },
+  {
+    "title": "A1-A2 Boo-tiful Halloween",
+    "cefr_level": "A1-A2",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      10
+    ],
+    "legacy_keys": [
+      "A1-A2:Boo-tiful Halloween"
+    ]
+  },
+  {
+    "title": "A1-A2 Happy Thanksgiving Day",
+    "cefr_level": "A1-A2",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      11
+    ],
+    "legacy_keys": [
+      "A1-A2:Happy Thanksgiving Day"
+    ]
+  },
+  {
+    "title": "A1-A2 Hey Mum! - Mother's Day Mini-Lesson",
+    "cefr_level": "A1-A2",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      5
+    ],
+    "legacy_keys": [
+      "A1-A2:Mother's Day mini-lesson"
+    ]
+  },
+  {
+    "title": "A1-A2 Lovely Spring Ideas",
+    "cefr_level": "A1-A2",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      3,
+      4,
+      5
+    ],
+    "legacy_keys": [
+      "A1-A2:Lovely Spring Ideas"
+    ]
+  },
+  {
+    "title": "A1-A2 New Year, New Habits",
+    "cefr_level": "A1-A2",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      12,
+      1
+    ],
+    "legacy_keys": [
+      "A1-A2:New Year, New Habits"
+    ]
+  },
+  {
+    "title": "A1-A2 Summer Staycation Ideas (New version - more movable elements)",
+    "cefr_level": "A1-A2",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      6,
+      7,
+      8
+    ],
+    "legacy_keys": [
+      "A1-A2:Summer Staycation Ideas"
+    ]
+  },
+  {
+    "title": "A2 Getting to know you (First Lesson) (Questions 'to be' & Question words)",
+    "cefr_level": "A2",
+    "category": "grammar",
+    "grammar_focus": "Questions 'to be' & Question words",
+    "season_months": null,
+    "legacy_keys": [
+      "A2:Getting To Know You - First Lesson"
+    ]
+  },
+  {
+    "title": "A2 What Is Your Perfect Hobby? (Present Simple vs Continuous)",
+    "cefr_level": "A2",
+    "category": "grammar",
+    "grammar_focus": "Present Simple vs Continuous",
+    "season_months": null,
+    "legacy_keys": [
+      "A2:What Is Your Perfect Hobby? Present Simple and Present Progressive"
+    ]
+  },
+  {
+    "title": "A2 Summer Chronicles (Past Simple)",
+    "cefr_level": "A2",
+    "category": "grammar",
+    "grammar_focus": "Past Simple",
+    "season_months": null,
+    "legacy_keys": [
+      "A2:Summer Chronicles"
+    ]
+  },
+  {
+    "title": "A2 Tell Me A Story (Past Continuous Past Simple)",
+    "cefr_level": "A2",
+    "category": "grammar",
+    "grammar_focus": "Past Continuous Past Simple",
+    "season_months": null,
+    "legacy_keys": [
+      "A2:Tell Me A Story (Past Continuous and Past Simple)"
+    ]
+  },
+  {
+    "title": "A2-B1 Crimes and Criminals (Past Continuous vs Past Simple)",
+    "cefr_level": "A2-B1",
+    "category": "grammar",
+    "grammar_focus": "Past Continuous vs Past Simple",
+    "season_months": null,
+    "legacy_keys": [
+      "A2-B1:Crimes and Criminals"
+    ]
+  },
+  {
+    "title": "A2-B1 Never Have I Ever (Past Simple vs Present Perfect)",
+    "cefr_level": "A2-B1",
+    "category": "grammar",
+    "grammar_focus": "Past Simple vs Present Perfect",
+    "season_months": null,
+    "legacy_keys": [
+      "A2-B1:Never Have I Ever"
+    ]
+  },
+  {
+    "title": "A2-B1 Let's talk about future! (Future Forms)",
+    "cefr_level": "A2-B1",
+    "category": "grammar",
+    "grammar_focus": "Future Forms",
+    "season_months": null,
+    "legacy_keys": [
+      "A2-B1:Let's Talk About Future - Future Forms"
+    ]
+  },
+  {
+    "title": "A2 My Career Path: Now, Next, Later - Will vs Going to",
+    "cefr_level": "A2",
+    "category": "grammar",
+    "grammar_focus": "Will vs Going to",
+    "season_months": null,
+    "legacy_keys": [
+      "A2:My Career Path Now, Next, Later - Will vs Be Going to"
+    ]
+  },
+  {
+    "title": "A2-B1 Unusual Jobs (Future Forms)",
+    "cefr_level": "A2-B1",
+    "category": "grammar",
+    "grammar_focus": "Future Forms",
+    "season_months": null,
+    "legacy_keys": [
+      "A2-B1:Unusual Jobs"
+    ]
+  },
+  {
+    "title": "A2 That Is My Plan (First Conditional)",
+    "cefr_level": "A2",
+    "category": "grammar",
+    "grammar_focus": "First Conditional",
+    "season_months": null,
+    "legacy_keys": [
+      "A2:That Is My Plan First Conditional"
+    ]
+  },
+  {
+    "title": "A2 Healthy Habits and Lifestyle Choices (First Conditional)",
+    "cefr_level": "A2",
+    "category": "grammar",
+    "grammar_focus": "First Conditional",
+    "season_months": null,
+    "legacy_keys": [
+      "A2:Healthy Habits and Lifestyle Choices - First Conditional"
+    ]
+  },
+  {
+    "title": "A2-B1 What would happen if humans disappeared? (Conditionals)",
+    "cefr_level": "A2-B1",
+    "category": "grammar",
+    "grammar_focus": "Conditionals",
+    "season_months": null,
+    "legacy_keys": [
+      "A2-B1:What would happen if humans disappeared?"
+    ]
+  },
+  {
+    "title": "A2 Ridiculous Sports (Modals: can, could, must, should)",
+    "cefr_level": "A2",
+    "category": "grammar",
+    "grammar_focus": "Modals: can, could, must, should",
+    "season_months": null,
+    "legacy_keys": [
+      "A2:Ridiculous Sports"
+    ]
+  },
+  {
+    "title": "A2 Staying Healthy (Modals: can, might, must, should)",
+    "cefr_level": "A2",
+    "category": "grammar",
+    "grammar_focus": "Modals: can, might, must, should",
+    "season_months": null,
+    "legacy_keys": [
+      "A2:Staying Healthy (Modal Verbs)"
+    ]
+  },
+  {
+    "title": "A2 What Can I Do at Home (Modal Verbs Can/Have)",
+    "cefr_level": "A2",
+    "category": "grammar",
+    "grammar_focus": "Modal Verbs Can/Have",
+    "season_months": null,
+    "legacy_keys": [
+      "A2:What Can I Do at Home Modal Verbs Can/Have to"
+    ]
+  },
+  {
+    "title": "A2 Breakfasts Around the World (Passive Voice)",
+    "cefr_level": "A2",
+    "category": "grammar",
+    "grammar_focus": "Passive Voice",
+    "season_months": null,
+    "legacy_keys": [
+      "A2:Breakfasts Around the World"
+    ]
+  },
+  {
+    "title": "A2 I Would Like To Order (Passive Voice & Requests)",
+    "cefr_level": "A2",
+    "category": "grammar",
+    "grammar_focus": "Passive Voice & Requests",
+    "season_months": null,
+    "legacy_keys": [
+      "A2:I Would Like To Order (Passive Voice)"
+    ]
+  },
+  {
+    "title": "A2 Holiday Escapes (Gerund vs Infinitive)",
+    "cefr_level": "A2",
+    "category": "grammar",
+    "grammar_focus": "Gerund vs Infinitive",
+    "season_months": null,
+    "legacy_keys": [
+      "A2:Holiday Escapes - Gerund and Infinitive"
+    ]
+  },
+  {
+    "title": "A2-B1 Winter Bucket Lists (Gerund & Infinitive)",
+    "cefr_level": "A2-B1",
+    "category": "grammar",
+    "grammar_focus": "Gerund & Infinitive",
+    "season_months": null,
+    "legacy_keys": [
+      "A2-B1:Winter Bucket Lists"
+    ]
+  },
+  {
+    "title": "A2 The World's Most Unusual Cafes (Comparative Adjectives)",
+    "cefr_level": "A2",
+    "category": "grammar",
+    "grammar_focus": "Comparative Adjectives",
+    "season_months": null,
+    "legacy_keys": [
+      "A2:The World's Most Unusual Cafes"
+    ]
+  },
+  {
+    "title": "A2-B1 The World Around Me (Order of Adjectives)",
+    "cefr_level": "A2-B1",
+    "category": "grammar",
+    "grammar_focus": "Order of Adjectives",
+    "season_months": null,
+    "legacy_keys": [
+      "A2-B1:The World Around Me (Order of Adjectives)"
+    ]
+  },
+  {
+    "title": "A2 Friendly Pets (Adverbs of Manner)",
+    "cefr_level": "A2",
+    "category": "grammar",
+    "grammar_focus": "Adverbs of Manner",
+    "season_months": null,
+    "legacy_keys": [
+      "A2:Friendly Pets (Adverbs of Manner)"
+    ]
+  },
+  {
+    "title": "A2-B1 Hobbies that would surely surprise you (Relative Clauses)",
+    "cefr_level": "A2-B1",
+    "category": "grammar",
+    "grammar_focus": "Relative Clauses",
+    "season_months": null,
+    "legacy_keys": [
+      "A2-B1:Hobbies that would surely surprise you"
+    ]
+  },
+  {
+    "title": "A2-B1 Inside a Concert (Stative Verbs)",
+    "cefr_level": "A2-B1",
+    "category": "grammar",
+    "grammar_focus": "Stative Verbs",
+    "season_months": null,
+    "legacy_keys": [
+      "A2-B1:Inside a Concert (Stative Verbs)"
+    ]
+  },
+  {
+    "title": "A2-B1 Digital World (either, neither, both)",
+    "cefr_level": "A2-B1",
+    "category": "grammar",
+    "grammar_focus": "either, neither, both",
+    "season_months": null,
+    "legacy_keys": [
+      "A2-B1:Digital World (either, neither, both)"
+    ]
+  },
+  {
+    "title": "A2 Life when I was a child (used to)",
+    "cefr_level": "A2",
+    "category": "grammar",
+    "grammar_focus": "used to",
+    "season_months": null,
+    "legacy_keys": [
+      "A2:Life When I Was a Child - Used to"
+    ]
+  },
+  {
+    "title": "A2-B1 There is nothing in the fridge (Indefinite Pronouns)",
+    "cefr_level": "A2-B1",
+    "category": "grammar",
+    "grammar_focus": "Indefinite Pronouns",
+    "season_months": null,
+    "legacy_keys": [
+      "A2:There Is Nothing In The Fridge - Indefinite Pronouns"
+    ]
+  },
+  {
+    "title": "A2-B1 Crazy Hotels Around The World (Tag Questions)",
+    "cefr_level": "A2-B1",
+    "category": "grammar",
+    "grammar_focus": "Tag Questions",
+    "season_months": null,
+    "legacy_keys": [
+      "A2-B1:Crazy Hotels Around The World"
+    ]
+  },
+  {
+    "title": "A2-B1 Silly Inventions (way too + adj, no way)",
+    "cefr_level": "A2-B1",
+    "category": "grammar",
+    "grammar_focus": "way too + adj, no way",
+    "season_months": null,
+    "legacy_keys": [
+      "A2-B1:Silly Inventions"
+    ]
+  },
+  {
+    "title": "A2 Revision Lesson (Grammar Revision)",
+    "cefr_level": "A2",
+    "category": "grammar",
+    "grammar_focus": "Grammar Revision",
+    "season_months": null,
+    "legacy_keys": [
+      "A2:A2 Revision Lesson"
+    ]
+  },
+  {
+    "title": "A2 10 Weirdest Houses",
+    "cefr_level": "A2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A2:10 Weirdest Houses"
+    ]
+  },
+  {
+    "title": "A2-B1 Airport Adventures",
+    "cefr_level": "A2-B1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A2-B1:Airport Adventures"
+    ]
+  },
+  {
+    "title": "A2-B1 At the Beauty Lounge",
+    "cefr_level": "A2-B1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A2:At the Beauty Lounge"
+    ]
+  },
+  {
+    "title": "A2 At the Cinema",
+    "cefr_level": "A2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A2:At the Cinema"
+    ]
+  },
+  {
+    "title": "A2-B1 Beyond the Steering Wheel",
+    "cefr_level": "A2-B1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A2:Beyond the Steering Wheel"
+    ]
+  },
+  {
+    "title": "A2-B1 Brazil as it is!",
+    "cefr_level": "A2-B1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A2-B1:Brazil As It Is (Culture Shock Pack)"
+    ]
+  },
+  {
+    "title": "A2-B1 Could you travel the world Without Flying?",
+    "cefr_level": "A2-B1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A2-B1:Could You Travel The World Without Flying?"
+    ]
+  },
+  {
+    "title": "A2 Discover Your Personality Type",
+    "cefr_level": "A2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A2:Discover Your Personality Type"
+    ]
+  },
+  {
+    "title": "A2 Everyday Things 2.0",
+    "cefr_level": "A2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A2:Everyday Things 2.0"
+    ]
+  },
+  {
+    "title": "A2-B1 From Bonnet to Boot",
+    "cefr_level": "A2-B1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A2-B1:From Bonnet to Boot"
+    ]
+  },
+  {
+    "title": "A2 Home Life With Flatmates",
+    "cefr_level": "A2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A2:Home Life With Flatmates"
+    ]
+  },
+  {
+    "title": "A2 How Did You Get There?",
+    "cefr_level": "A2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": []
+  },
+  {
+    "title": "A2-B1 How To Survive A Tsunami",
+    "cefr_level": "A2-B1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A2-B1:How to Survive a Tsunami (Natural Disasters)"
+    ]
+  },
+  {
+    "title": "A2 Less Phone, More Life",
+    "cefr_level": "A2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A2:Less Phone, More Life"
+    ]
+  },
+  {
+    "title": "A2-B1 Mirror, Mirror, Tell Me More",
+    "cefr_level": "A2-B1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A2-B1:Mirror, Mirror, Tell Me More"
+    ]
+  },
+  {
+    "title": "A2-B1 Natural Beauty Routine",
+    "cefr_level": "A2-B1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A2-B1:Natural Beauty Routine"
+    ]
+  },
+  {
+    "title": "A2-B1 Norwegian Adventures",
+    "cefr_level": "A2-B1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A2-B1:Norwegian Adventures (Culture Shock Pack)"
+    ]
+  },
+  {
+    "title": "A2 On Your Own Around the World",
+    "cefr_level": "A2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A2:On Your Own Around The World"
+    ]
+  },
+  {
+    "title": "A2-B1 Personality and Temperament Types",
+    "cefr_level": "A2-B1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A2-B1:Personality and Temperament Types"
+    ]
+  },
+  {
+    "title": "A2-B1 Saving and Spending",
+    "cefr_level": "A2-B1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A2-B1:Saving and Spending"
+    ]
+  },
+  {
+    "title": "A2 School Adventures",
+    "cefr_level": "A2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A2:School Adventures"
+    ]
+  },
+  {
+    "title": "A2-B1 A Trip to the Salon",
+    "cefr_level": "A2-B1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A2:A Trip to the Salon"
+    ]
+  },
+  {
+    "title": "A2-B1 Understanding AI",
+    "cefr_level": "A2-B1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A2-B1:Understanding AI"
+    ]
+  },
+  {
+    "title": "A2 Veganism As A Lifestyle",
+    "cefr_level": "A2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A2:Veganism As A Lifestyle"
+    ]
+  },
+  {
+    "title": "A2-B1 Welcome to China",
+    "cefr_level": "A2-B1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A2-B1:Welcome to China (Culture Shock Pack)"
+    ]
+  },
+  {
+    "title": "A2-B1 Welcome to South Korea",
+    "cefr_level": "A2-B1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A2-B1:Welcome to South Korea (Culture Shock Pack)"
+    ]
+  },
+  {
+    "title": "A2-B1 What Is The Hardest Instrument To Learn?",
+    "cefr_level": "A2-B1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A2:What Is The Hardest Instrument To Learn"
+    ]
+  },
+  {
+    "title": "A2 What do you read?",
+    "cefr_level": "A2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A2:What Do You Read"
+    ]
+  },
+  {
+    "title": "A2 Women Support Women",
+    "cefr_level": "A2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A2:Women Support Women"
+    ]
+  },
+  {
+    "title": "A2 All About Thanksgiving",
+    "cefr_level": "A2",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      11
+    ],
+    "legacy_keys": [
+      "A2:All About Thanksgiving"
+    ]
+  },
+  {
+    "title": "A2-B1 Mysteries of Saint Nick",
+    "cefr_level": "A2-B1",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      12
+    ],
+    "legacy_keys": [
+      "A2-B1:Mysteries of Saint Nick"
+    ]
+  },
+  {
+    "title": "A2 Christmas is Fun!",
+    "cefr_level": "A2",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      12
+    ],
+    "legacy_keys": [
+      "A2:Christmas Is Fun!"
+    ]
+  },
+  {
+    "title": "A2-B1 A Very Ukrainian Christmas",
+    "cefr_level": "A2-B1",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      12
+    ],
+    "legacy_keys": [
+      "A2:A Very Ukrainian Christmas"
+    ]
+  },
+  {
+    "title": "A2 Winter Holiday Destinations",
+    "cefr_level": "A2",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      12,
+      1,
+      2
+    ],
+    "legacy_keys": [
+      "A2:Winter Holiday Destinations"
+    ]
+  },
+  {
+    "title": "A2-B1 Dancing with dragons",
+    "cefr_level": "A2-B1",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      1,
+      2
+    ],
+    "legacy_keys": [
+      "A2-B1:Dancing With Dragons"
+    ]
+  },
+  {
+    "title": "A2-B1 Unique Valentine's Day Traditions",
+    "cefr_level": "A2-B1",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      2
+    ],
+    "legacy_keys": [
+      "A2-B1:Unique Valentine's Day Traditions"
+    ]
+  },
+  {
+    "title": "A2-B1 Happy Mother's Day (mini-lesson)",
+    "cefr_level": "A2-B1",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      5
+    ],
+    "legacy_keys": [
+      "A2-B1:Happy Mother's Day (mini-lesson)"
+    ]
+  },
+  {
+    "title": "A2-B1 A Day for Dad",
+    "cefr_level": "A2-B1",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      6
+    ],
+    "legacy_keys": [
+      "A2-B1:A Day For Dad"
+    ]
+  },
+  {
+    "title": "A2 Happy Birthday",
+    "cefr_level": "A2",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A2-B1:Happy Birthday (Special Edition)"
+    ]
+  },
+  {
+    "title": "B1 Four Steps to Making a New Friend (Phrasal Verbs)",
+    "cefr_level": "B1",
+    "category": "grammar",
+    "grammar_focus": "Phrasal Verbs",
+    "season_months": null,
+    "legacy_keys": [
+      "B1:Four Steps to Making a New Friend (Phrasal Verbs)"
+    ]
+  },
+  {
+    "title": "B1 A Snapshot of My Life - First Lesson (Present Simple vs Continuous)",
+    "cefr_level": "B1",
+    "category": "grammar",
+    "grammar_focus": "Present Simple vs Continuous",
+    "season_months": null,
+    "legacy_keys": [
+      "B1:A Snapshot Of My Life - First Lesson"
+    ]
+  },
+  {
+    "title": "B1 Building Better Workspaces (Modals)",
+    "cefr_level": "B1",
+    "category": "grammar",
+    "grammar_focus": "Modals",
+    "season_months": null,
+    "legacy_keys": [
+      "B1-B2:Building Better Workspaces Modals"
+    ]
+  },
+  {
+    "title": "B1 Perfecting New Skills (Present Perfect Simple & Continuous)",
+    "cefr_level": "B1",
+    "category": "grammar",
+    "grammar_focus": "Present Perfect Simple & Continuous",
+    "season_months": null,
+    "legacy_keys": [
+      "B1-B2:Perfecting New Skills - Present Perfect Simple Present Perfect Continuous"
+    ]
+  },
+  {
+    "title": "B1 Everyday Phrasal Verbs",
+    "cefr_level": "B1",
+    "category": "grammar",
+    "grammar_focus": "Phrasal Verbs",
+    "season_months": null,
+    "legacy_keys": [
+      "B1:Everyday Phrasal Verbs"
+    ]
+  },
+  {
+    "title": "B1 Behind the News - Articles",
+    "cefr_level": "B1",
+    "category": "grammar",
+    "grammar_focus": "Articles",
+    "season_months": null,
+    "legacy_keys": [
+      "B1:Behind the News - Articles"
+    ]
+  },
+  {
+    "title": "B1 Young Hands, Big Impact (Reported Speech)",
+    "cefr_level": "B1",
+    "category": "grammar",
+    "grammar_focus": "Reported Speech",
+    "season_months": null,
+    "legacy_keys": [
+      "B1:Young Hands, Big Impact - Reported Speech"
+    ]
+  },
+  {
+    "title": "B1 Rules Are Made to Follow (Passive Voice & Modals)",
+    "cefr_level": "B1",
+    "category": "grammar",
+    "grammar_focus": "Passive Voice & Modals",
+    "season_months": null,
+    "legacy_keys": [
+      "B1:Rules Are Made to Follow - Passive Voice"
+    ]
+  },
+  {
+    "title": "B1 Never Have I Ever 2.0 (Present Perfect vs Past Simple)",
+    "cefr_level": "B1",
+    "category": "grammar",
+    "grammar_focus": "Present Perfect vs Past Simple",
+    "season_months": null,
+    "legacy_keys": [
+      "B1:Never Have I Ever 2.0 Present Perfect vs Past Simple"
+    ]
+  },
+  {
+    "title": "B1 Plans vs Reality (Future Forms)",
+    "cefr_level": "B1",
+    "category": "grammar",
+    "grammar_focus": "Future Forms",
+    "season_months": null,
+    "legacy_keys": [
+      "B1:Plans vs Reality Future Forms"
+    ]
+  },
+  {
+    "title": "B1 Invisible Processes - Passive Voice 2.0",
+    "cefr_level": "B1",
+    "category": "grammar",
+    "grammar_focus": "Passive Voice 2.0",
+    "season_months": null,
+    "legacy_keys": []
+  },
+  {
+    "title": "B1 People Who Changed The World - Relative clauses",
+    "cefr_level": "B1",
+    "category": "grammar",
+    "grammar_focus": "Relative clauses",
+    "season_months": null,
+    "legacy_keys": [
+      "B1:People Who Changed The World - Relative Clauses"
+    ]
+  },
+  {
+    "title": "B1 Hidden Meanings of Famous Logos",
+    "cefr_level": "B1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1-B2:Hidden Meanings of Famous Logos"
+    ]
+  },
+  {
+    "title": "B1 MOOD MATTERS",
+    "cefr_level": "B1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1:Mood Matters"
+    ]
+  },
+  {
+    "title": "B1 Gym Tips for Beginners (Vocabulary and Speaking)",
+    "cefr_level": "B1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1-B2:Gym Tips for Beginners (Vocabulary and Speaking)"
+    ]
+  },
+  {
+    "title": "B1 Discover Your Learning Style",
+    "cefr_level": "B1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1:Discover Your Learning Style"
+    ]
+  },
+  {
+    "title": "B1 What is the Future of Cinema?",
+    "cefr_level": "B1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": []
+  },
+  {
+    "title": "B1 Extreme Experiences",
+    "cefr_level": "B1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1-B2:Extreme Experiences"
+    ]
+  },
+  {
+    "title": "B1 Foods of the Future",
+    "cefr_level": "B1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1-B2:Foods of the Future"
+    ]
+  },
+  {
+    "title": "B1 All you need is love",
+    "cefr_level": "B1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1-B2:All You Need Is Love"
+    ]
+  },
+  {
+    "title": "B1 Fancy a Cuppa?",
+    "cefr_level": "B1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1-B2:Fancy a Cuppa?"
+    ]
+  },
+  {
+    "title": "B1 Happily Ever After",
+    "cefr_level": "B1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1-B2:Happily Ever After"
+    ]
+  },
+  {
+    "title": "B1 Festival Fever",
+    "cefr_level": "B1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1-B2:Festival Fever"
+    ]
+  },
+  {
+    "title": "B1 Why Do We Gossip",
+    "cefr_level": "B1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1:Why Do We Gossip"
+    ]
+  },
+  {
+    "title": "B1 Evolving Coffee Culture. Ordering Coffee",
+    "cefr_level": "B1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1:Evolving Coffee Culture. Ordering Coffee"
+    ]
+  },
+  {
+    "title": "B1 The Art of Solo Dates",
+    "cefr_level": "B1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1:The Art of Solo Dates"
+    ]
+  },
+  {
+    "title": "B1 Do Or Make?",
+    "cefr_level": "B1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1:Do or Make?"
+    ]
+  },
+  {
+    "title": "B1 Paw-rents Unite!",
+    "cefr_level": "B1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1-B2:Paw-rents Unite"
+    ]
+  },
+  {
+    "title": "B1 The Journey of Life",
+    "cefr_level": "B1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1:The Journey of Life"
+    ]
+  },
+  {
+    "title": "B1 Online vs Offline - Opinion Paragraph",
+    "cefr_level": "B1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1:Online vs Offline - Opinion Paragraph"
+    ]
+  },
+  {
+    "title": "B1 Sorry, Could You Help Me?",
+    "cefr_level": "B1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1:Sorry, Could You Help Me?"
+    ]
+  },
+  {
+    "title": "B1 Meeting Basics",
+    "cefr_level": "B1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1:Meeting Basics"
+    ]
+  },
+  {
+    "title": "B1 Love Isn't Just Romance",
+    "cefr_level": "B1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1:Love Isn't Just Romance"
+    ]
+  },
+  {
+    "title": "B1 Thrift Shopping and Special Trips",
+    "cefr_level": "B1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1:Thrift Shopping And Special Trips"
+    ]
+  },
+  {
+    "title": "B1 Ups and Downs at Work",
+    "cefr_level": "B1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1:Ups And Downs At Work"
+    ]
+  },
+  {
+    "title": "B1 Christmas Ads",
+    "cefr_level": "B1",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      12
+    ],
+    "legacy_keys": [
+      "B1-B2:Christmas Ads"
+    ]
+  },
+  {
+    "title": "B1 The Quirky World of Ugly Christmas Sweaters",
+    "cefr_level": "B1",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      12
+    ],
+    "legacy_keys": [
+      "B1-B2:The Quirky World of Ugly Christmas Sweaters"
+    ]
+  },
+  {
+    "title": "B1 New Year's Luck",
+    "cefr_level": "B1",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      12,
+      1
+    ],
+    "legacy_keys": [
+      "B1-B2:New Year's Luck"
+    ]
+  },
+  {
+    "title": "B1 Autumn In A Big City",
+    "cefr_level": "B1",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      9,
+      10,
+      11
+    ],
+    "legacy_keys": [
+      "B1:Autumn In A Big City"
+    ]
+  },
+  {
+    "title": "B1 Singles' Day (mini-lesson)",
+    "cefr_level": "B1",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      11
+    ],
+    "legacy_keys": [
+      "B1:Singles' Day (mini-lesson)"
+    ]
+  },
+  {
+    "title": "B1 The Summer Hall of Fame",
+    "cefr_level": "B1",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      6,
+      7,
+      8
+    ],
+    "legacy_keys": []
+  },
+  {
+    "title": "B1 The Art of Christmas Ads",
+    "cefr_level": "B1",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      12
+    ],
+    "legacy_keys": [
+      "B1:The Art of Christmas Ads"
+    ]
+  },
+  {
+    "title": "B1-B2 A Brief History of Emoji + Passive Voice Revision",
+    "cefr_level": "B1-B2",
+    "category": "grammar",
+    "grammar_focus": "Passive Voice Revision",
+    "season_months": null,
+    "legacy_keys": [
+      "B1-B2:A Brief History of Emoji"
+    ]
+  },
+  {
+    "title": "B1-B2 What is your earliest childhood memory? (Narrative tenses)",
+    "cefr_level": "B1-B2",
+    "category": "grammar",
+    "grammar_focus": "Narrative tenses",
+    "season_months": null,
+    "legacy_keys": [
+      "B1-B2:What is your earliest childhood memory?"
+    ]
+  },
+  {
+    "title": "B1-B2 We Need a Bigger Definition of Creativity (Reported Speech)",
+    "cefr_level": "B1-B2",
+    "category": "grammar",
+    "grammar_focus": "Reported Speech",
+    "season_months": null,
+    "legacy_keys": [
+      "B1-B2:We Need a Bigger Definition of Creativity (Reported Speech)"
+    ]
+  },
+  {
+    "title": "B1-B2 Women in science who changed the world (Passive Voice & Modals)",
+    "cefr_level": "B1-B2",
+    "category": "grammar",
+    "grammar_focus": "Passive Voice & Modals",
+    "season_months": null,
+    "legacy_keys": [
+      "B1-B2:Women in Science Who Changed the World"
+    ]
+  },
+  {
+    "title": "B1-B2 How to Break Habits (used to / be used to / get used to)",
+    "cefr_level": "B1-B2",
+    "category": "grammar",
+    "grammar_focus": "used to / be used to / get used to",
+    "season_months": null,
+    "legacy_keys": [
+      "B1-B2:How to Break Habits"
+    ]
+  },
+  {
+    "title": "B1-B2 What If You Met a Time Traveller? (2nd Conditional)",
+    "cefr_level": "B1-B2",
+    "category": "grammar",
+    "grammar_focus": "2nd Conditional",
+    "season_months": null,
+    "legacy_keys": [
+      "B1-B2:What If You Met a Time Traveller? (Present and Past Tenses Revision)"
+    ]
+  },
+  {
+    "title": "B1-B2 The Art of Delegation (Causative)",
+    "cefr_level": "B1-B2",
+    "category": "grammar",
+    "grammar_focus": "Causative",
+    "season_months": null,
+    "legacy_keys": [
+      "B1:The Art of Delegation (Have Something Done/Causative)"
+    ]
+  },
+  {
+    "title": "B1-B2 The Power of Regret (I wish, If only)",
+    "cefr_level": "B1-B2",
+    "category": "grammar",
+    "grammar_focus": "I wish, If only",
+    "season_months": null,
+    "legacy_keys": [
+      "B1:The Power Of Regret (I wish, If only)"
+    ]
+  },
+  {
+    "title": "B1-B2 From Challenge to Change - Prefixes",
+    "cefr_level": "B1-B2",
+    "category": "grammar",
+    "grammar_focus": "Prefixes",
+    "season_months": null,
+    "legacy_keys": [
+      "B1:From Challenge To Change - Prefixes"
+    ]
+  },
+  {
+    "title": "B1-B2 Exploring Winter Aesthetics (Comparatives & Superlatives)",
+    "cefr_level": "B1-B2",
+    "category": "grammar",
+    "grammar_focus": "Comparatives & Superlatives",
+    "season_months": null,
+    "legacy_keys": [
+      "B1-B2:Exploring Winter Aesthetics"
+    ]
+  },
+  {
+    "title": "B1-B2 Missed Trains and Lost Chances - Third Conditional",
+    "cefr_level": "B1-B2",
+    "category": "grammar",
+    "grammar_focus": "Third Conditional",
+    "season_months": null,
+    "legacy_keys": [
+      "B1:Missed Trains and Lost Chances - Third Conditional"
+    ]
+  },
+  {
+    "title": "B1-B2 Summer Up with Phrasal Verbs",
+    "cefr_level": "B1-B2",
+    "category": "grammar",
+    "grammar_focus": "Phrasal Verbs",
+    "season_months": null,
+    "legacy_keys": [
+      "B1-B2:Summer Up with Phrasal Verbs"
+    ]
+  },
+  {
+    "title": "B1-B2 Unwritten Rules of Life (Advice & Modals)",
+    "cefr_level": "B1-B2",
+    "category": "grammar",
+    "grammar_focus": "Advice & Modals",
+    "season_months": null,
+    "legacy_keys": [
+      "B1:Unwritten Rules of Life"
+    ]
+  },
+  {
+    "title": "B1-B2 Projects in the Past (Past Perfect & Past Tenses)",
+    "cefr_level": "B1-B2",
+    "category": "grammar",
+    "grammar_focus": "Past Perfect & Past Tenses",
+    "season_months": null,
+    "legacy_keys": []
+  },
+  {
+    "title": "B1-B2 Clear Memories And Meaningful Moments (Narrative Tenses)",
+    "cefr_level": "B1-B2",
+    "category": "grammar",
+    "grammar_focus": "Narrative Tenses",
+    "season_months": null,
+    "legacy_keys": [
+      "B1-B2:Clear Memories And Meaningful Moments Narrative Tenses"
+    ]
+  },
+  {
+    "title": "B1-B2 American and British Slang",
+    "cefr_level": "B1-B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1-B2:Tiny Slang Song. American and British Slang"
+    ]
+  },
+  {
+    "title": "B1-B2 Personality and Character Idioms",
+    "cefr_level": "B1-B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B2:Personality and Character Idioms"
+    ]
+  },
+  {
+    "title": "B1-B2 Minimalist Cleaning and Tidying Routine",
+    "cefr_level": "B1-B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1-B2:Minimalist Cleaning and Tidying Routine"
+    ]
+  },
+  {
+    "title": "B1-B2 Stages of Life",
+    "cefr_level": "B1-B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1-B2:Stages of Life"
+    ]
+  },
+  {
+    "title": "B1-B2 Reading Tastes",
+    "cefr_level": "B1-B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1-B2:Reading Tastes"
+    ]
+  },
+  {
+    "title": "B1-B2 Renting an Apartment",
+    "cefr_level": "B1-B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1:Renting an Apartment (Rent a Flat)"
+    ]
+  },
+  {
+    "title": "B1-B2 The World Awaits",
+    "cefr_level": "B1-B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1:The World Awaits"
+    ]
+  },
+  {
+    "title": "B1-B2 Cooking Can Be Fun",
+    "cefr_level": "B1-B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1:Cooking Can Be Fun"
+    ]
+  },
+  {
+    "title": "B1-B2 Jolly Good Talk",
+    "cefr_level": "B1-B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1-B2:Jolly Good Talk. British Slang"
+    ]
+  },
+  {
+    "title": "B1-B2 No Money, No Honey",
+    "cefr_level": "B1-B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1:No Money, No Honey"
+    ]
+  },
+  {
+    "title": "B1-B2 The Art of Vlogging",
+    "cefr_level": "B1-B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1:The Art of Vlogging"
+    ]
+  },
+  {
+    "title": "B1-B2 Exploring the Olympic Games",
+    "cefr_level": "B1-B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1:Exploring the Olympic Games"
+    ]
+  },
+  {
+    "title": "B1-B2 Begin with the Stars",
+    "cefr_level": "B1-B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1:Begin With The Stars"
+    ]
+  },
+  {
+    "title": "B1-B2 Sustainable Fashion",
+    "cefr_level": "B1-B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": []
+  },
+  {
+    "title": "B1-B2 Slang-tastic: Cracking U.S. Lingo",
+    "cefr_level": "B1-B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1-B2:Slang-tastic: Cracking U.S. Lingo"
+    ]
+  },
+  {
+    "title": "B1-B2 Love at First Date",
+    "cefr_level": "B1-B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1-B2:Love at First Date"
+    ]
+  },
+  {
+    "title": "B1-B2 Stay Active And Be Healthy",
+    "cefr_level": "B1-B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1-B2:Stay Active And Be Healthy"
+    ]
+  },
+  {
+    "title": "B1-B2 What Is Eating You",
+    "cefr_level": "B1-B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1-B2:What Is Eating You?"
+    ]
+  },
+  {
+    "title": "B1-B2 Not All Pink and Pretty",
+    "cefr_level": "B1-B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1:Not All Pink And Pretty"
+    ]
+  },
+  {
+    "title": "B1-B2 Hop the Globe",
+    "cefr_level": "B1-B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1-B2:Hop the Globe"
+    ]
+  },
+  {
+    "title": "B1-B2 Everyday Eco-Habits",
+    "cefr_level": "B1-B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1-B2:Everyday Eco-Habits"
+    ]
+  },
+  {
+    "title": "B1-B2 From Boomers to Alphas",
+    "cefr_level": "B1-B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1-B2:From Boomers to Alphas"
+    ]
+  },
+  {
+    "title": "B1-B2 No-Buy Challenge",
+    "cefr_level": "B1-B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1:No-Buy Challenge"
+    ]
+  },
+  {
+    "title": "B1-B2 Becoming a Meme by Mistake",
+    "cefr_level": "B1-B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1:Becoming a Meme by Mistake"
+    ]
+  },
+  {
+    "title": "B1-B2 Too Hot to Handle",
+    "cefr_level": "B1-B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1:Too Hot to Handle",
+      "B1-B2:Too Hot to Handle"
+    ]
+  },
+  {
+    "title": "B1-B2 The Perfect Sleep Vacation",
+    "cefr_level": "B1-B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1:The Perfect Sleep Vacation",
+      "B1-B2:The Perfect Sleep Vacation"
+    ]
+  },
+  {
+    "title": "B1-B2 Discover Ukraine: Nature & Wildlife",
+    "cefr_level": "B1-B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1:Discover Ukraine: Nature and Wildlife"
+    ]
+  },
+  {
+    "title": "B1-B2 Discover Ukraine: Sport heroes",
+    "cefr_level": "B1-B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1-B2:Discover Ukraine: Sport heroes"
+    ]
+  },
+  {
+    "title": "B1-B2 The History of Photography",
+    "cefr_level": "B1-B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1:The History of Photography",
+      "B1-B2:The History of Photography"
+    ]
+  },
+  {
+    "title": "B1-B2 Home Emergencies",
+    "cefr_level": "B1-B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1:Home Emergencies",
+      "B1-B2:B1-B2 Home Emergencies"
+    ]
+  },
+  {
+    "title": "B1-B2 Crime Stories in the News",
+    "cefr_level": "B1-B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1:Crime Stories in the News"
+    ]
+  },
+  {
+    "title": "B1-B2 The House That Thinks",
+    "cefr_level": "B1-B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1-B2:The House That Thinks"
+    ]
+  },
+  {
+    "title": "B1-B2 Hobbies aren't fun anymore",
+    "cefr_level": "B1-B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1:Hobbies Aren't fun Anymore"
+    ]
+  },
+  {
+    "title": "B1-B2 Best Side Hustles To Do",
+    "cefr_level": "B1-B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1:Best Side Hustles To Do"
+    ]
+  },
+  {
+    "title": "B1-B2 Behavioural economics",
+    "cefr_level": "B1-B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1-B2:Behavioural Economics"
+    ]
+  },
+  {
+    "title": "B1-B2 Digital Hearts, Real Feelings",
+    "cefr_level": "B1-B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1-B2:Digital Hearts, Real Feelings"
+    ]
+  },
+  {
+    "title": "B1-B2 Bugger off",
+    "cefr_level": "B1-B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": []
+  },
+  {
+    "title": "B1-B2 Discover Ukraine: Ukrainian Food Worth Trying",
+    "cefr_level": "B1-B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": []
+  },
+  {
+    "title": "B1-B2 American Thanksgiving",
+    "cefr_level": "B1-B2",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      11
+    ],
+    "legacy_keys": [
+      "B1-B2:American Thanksgiving"
+    ]
+  },
+  {
+    "title": "B1-B2 Unexpected Facts About Easter",
+    "cefr_level": "B1-B2",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      3,
+      4
+    ],
+    "legacy_keys": [
+      "B1-B2:Unexpected Facts About Easter"
+    ]
+  },
+  {
+    "title": "B1-B2 Dog Days Of Summer (Summer Idioms)",
+    "cefr_level": "B1-B2",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      6,
+      7,
+      8
+    ],
+    "legacy_keys": [
+      "B1-B2:Dog Days Of Summer (Summer Idioms)"
+    ]
+  },
+  {
+    "title": "B1-B2 Romanticising Autumn",
+    "cefr_level": "B1-B2",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      9,
+      10,
+      11
+    ],
+    "legacy_keys": [
+      "B1-B2:Romanticising Autumn"
+    ]
+  },
+  {
+    "title": "B1-B2 The Frenzy of Black Friday",
+    "cefr_level": "B1-B2",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      11
+    ],
+    "legacy_keys": [
+      "B1-B2:The Frenzy of Black Friday"
+    ]
+  },
+  {
+    "title": "B1-B2 Race to the White House",
+    "cefr_level": "B1-B2",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      10,
+      11
+    ],
+    "legacy_keys": [
+      "B1:Race to the White House"
+    ]
+  },
+  {
+    "title": "B1-B2 Friendsgiving Fusion",
+    "cefr_level": "B1-B2",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      11
+    ],
+    "legacy_keys": [
+      "B1-B2:Friendsgiving Fusion"
+    ]
+  },
+  {
+    "title": "B1-B2 No Valentine, Galentine",
+    "cefr_level": "B1-B2",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      2
+    ],
+    "legacy_keys": [
+      "B1-B2:No Valentine, Galentine"
+    ]
+  },
+  {
+    "title": "B1-B2 Spotlight on Eurovision",
+    "cefr_level": "B1-B2",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      5
+    ],
+    "legacy_keys": [
+      "B1-B2:Spotlight on Eurovision"
+    ]
+  },
+  {
+    "title": "B1-B2 What makes a witch?",
+    "cefr_level": "B1-B2",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      10
+    ],
+    "legacy_keys": []
+  },
+  {
+    "title": "B1-B2 Into the Upside Down",
+    "cefr_level": "B1-B2",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      10
+    ],
+    "legacy_keys": []
+  },
+  {
+    "title": "B1-B2 Snow, Love, Cliches",
+    "cefr_level": "B1-B2",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      12,
+      1,
+      2
+    ],
+    "legacy_keys": [
+      "B1-B2:Snow, Love, Cliches"
+    ]
+  },
+  {
+    "title": "B1-B2 Holiday Stories Remix",
+    "cefr_level": "B1-B2",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      12,
+      1,
+      2
+    ],
+    "legacy_keys": [
+      "B1-B2:Holiday Stories Remix"
+    ]
+  },
+  {
+    "title": "B1-B2 Then vs Now: Ukrainian Winter Traditions",
+    "cefr_level": "B1-B2",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      12,
+      1,
+      2
+    ],
+    "legacy_keys": [
+      "B1:Then vs Now: Ukrainian Winter Traditions"
+    ]
+  },
+  {
+    "title": "B1-B2 Where Has Winter Gone?",
+    "cefr_level": "B1-B2",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      12,
+      1,
+      2
+    ],
+    "legacy_keys": [
+      "B1:Where Has Winter Gone"
+    ]
+  },
+  {
+    "title": "B1-B2 Your Spring Upgrade",
+    "cefr_level": "B1-B2",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      3,
+      4,
+      5
+    ],
+    "legacy_keys": []
+  },
+  {
+    "title": "B1-B2 Easter Brunch Ideas",
+    "cefr_level": "B1-B2",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      3,
+      4
+    ],
+    "legacy_keys": [
+      "B1:Easter Brunch Ideas"
+    ]
+  },
+  {
+    "title": "B2 Love in the Digital Age (Mixed Conditionals)",
+    "cefr_level": "B2",
+    "category": "grammar",
+    "grammar_focus": "Mixed Conditionals",
+    "season_months": null,
+    "legacy_keys": [
+      "B2:Love in the Digital Age"
+    ]
+  },
+  {
+    "title": "B2 What Multitasking Does to Your Brain (Passive Voice)",
+    "cefr_level": "B2",
+    "category": "grammar",
+    "grammar_focus": "Passive Voice",
+    "season_months": null,
+    "legacy_keys": [
+      "B2:What Multitasking Does to Your Brain?"
+    ]
+  },
+  {
+    "title": "B2 How to tell if someone is lying to you (Conditionals 0, 1, 2, 3)",
+    "cefr_level": "B2",
+    "category": "grammar",
+    "grammar_focus": "Conditionals 0, 1, 2, 3",
+    "season_months": null,
+    "legacy_keys": [
+      "B2:How to tell if someone is lying to you"
+    ]
+  },
+  {
+    "title": "B2 How to Be Uncool (Gerund & Infinitive)",
+    "cefr_level": "B2",
+    "category": "grammar",
+    "grammar_focus": "Gerund & Infinitive",
+    "season_months": null,
+    "legacy_keys": [
+      "B2:How to Be Uncool and Not Care What People Think"
+    ]
+  },
+  {
+    "title": "B2 Work-Life Balance (Conditionals)",
+    "cefr_level": "B2",
+    "category": "grammar",
+    "grammar_focus": "Conditionals",
+    "season_months": null,
+    "legacy_keys": [
+      "B2:Habits to Follow for a Better Work-Life Balance"
+    ]
+  },
+  {
+    "title": "B2 Would Rather/Had Better",
+    "cefr_level": "B2",
+    "category": "grammar",
+    "grammar_focus": "Would Rather / Had Better",
+    "season_months": null,
+    "legacy_keys": [
+      "B2:Comfort and Annoyance. Would rather. Had better"
+    ]
+  },
+  {
+    "title": "B2 Meeting Strangers First Lesson (Question Formation)",
+    "cefr_level": "B2",
+    "category": "grammar",
+    "grammar_focus": "Question Formation",
+    "season_months": null,
+    "legacy_keys": []
+  },
+  {
+    "title": "B2 Life Choices - Mixed Conditionals",
+    "cefr_level": "B2",
+    "category": "grammar",
+    "grammar_focus": "Mixed Conditionals",
+    "season_months": null,
+    "legacy_keys": [
+      "B2:Life Choices - Mixed Conditionals"
+    ]
+  },
+  {
+    "title": "B2 Building the Future (Future Perfect VS Future Perfect Continuous)",
+    "cefr_level": "B2",
+    "category": "grammar",
+    "grammar_focus": "Future Perfect VS Future Perfect Continuous",
+    "season_months": null,
+    "legacy_keys": [
+      "B2:Building The Future - Future Perfect VS Future Perfect Continuous"
+    ]
+  },
+  {
+    "title": "B2 Life stories - Narrative tenses",
+    "cefr_level": "B2",
+    "category": "grammar",
+    "grammar_focus": "Narrative tenses",
+    "season_months": null,
+    "legacy_keys": [
+      "B2:Life Stories - Narrative Tenses"
+    ]
+  },
+  {
+    "title": "B2 Friend or Problem? - Prefixes and Suffixes in Adjectives",
+    "cefr_level": "B2",
+    "category": "grammar",
+    "grammar_focus": "Prefixes and Suffixes in Adjectives",
+    "season_months": null,
+    "legacy_keys": []
+  },
+  {
+    "title": "B2 The Greatest Mysteries of the World",
+    "cefr_level": "B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B2:The Greatest Mysteries of the World"
+    ]
+  },
+  {
+    "title": "B2 Who is Banksy Modern Street Art",
+    "cefr_level": "B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B2:Who is Banksy? Modern Street Art"
+    ]
+  },
+  {
+    "title": "B2 Cashless society",
+    "cefr_level": "B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B2:Cashless Society"
+    ]
+  },
+  {
+    "title": "B2 5 Reasons Why AI Can't Replace Humans",
+    "cefr_level": "B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B2:5 Reasons Why AI Can't Replace Humans"
+    ]
+  },
+  {
+    "title": "B2 Exploring Urban Legends",
+    "cefr_level": "B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B2:Exploring Urban Legends"
+    ]
+  },
+  {
+    "title": "B2 Judge a Book by Its Cover",
+    "cefr_level": "B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B2:Judge a Book by Its Cover"
+    ]
+  },
+  {
+    "title": "B2 The Art of Privacy in the Digital Age",
+    "cefr_level": "B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B2:The Art of Privacy in the Digital Age"
+    ]
+  },
+  {
+    "title": "B2 At The Art Museum",
+    "cefr_level": "B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B2:At The Art Museum"
+    ]
+  },
+  {
+    "title": "B2 How to Boost Your Productivity",
+    "cefr_level": "B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B2:How to Boost Your Productivity"
+    ]
+  },
+  {
+    "title": "B2 What Is An Attractive City?",
+    "cefr_level": "B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B2:What Is An Attractive City?"
+    ]
+  },
+  {
+    "title": "B2 Seven Perks Of Being Quiet",
+    "cefr_level": "B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B2:Seven Perks Of Being Quiet"
+    ]
+  },
+  {
+    "title": "B2 Apple Vision Pro",
+    "cefr_level": "B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B2:Apple Vision Pro"
+    ]
+  },
+  {
+    "title": "B2 Tiny Bricks, Big Ideas",
+    "cefr_level": "B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B2:Tiny Bricks, Big Ideas"
+    ]
+  },
+  {
+    "title": "B2 Ink or Think? Getting a Dream Tattoo",
+    "cefr_level": "B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B2:Ink or Think - Getting a Dream Tattoo"
+    ]
+  },
+  {
+    "title": "B2 Algorithmic Me",
+    "cefr_level": "B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": []
+  },
+  {
+    "title": "B2 Digital Detox",
+    "cefr_level": "B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B2:Digital Detox"
+    ]
+  },
+  {
+    "title": "B2 Stretch and Shine",
+    "cefr_level": "B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B2:Stretch and Shine"
+    ]
+  },
+  {
+    "title": "B2 Hobby Fever Online From LEGO to Podcasting",
+    "cefr_level": "B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": []
+  },
+  {
+    "title": "B2 The Science of Better Living",
+    "cefr_level": "B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B2:The Science of Better Living"
+    ]
+  },
+  {
+    "title": "B2 Dress codes: Necessary or outdated?",
+    "cefr_level": "B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B2:Dress codes at Work - Base Cohesion in Essay Writing"
+    ]
+  },
+  {
+    "title": "B2 Ageing As A Woman",
+    "cefr_level": "B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B2:Ageing As A Woman"
+    ]
+  },
+  {
+    "title": "B2 Places People Live In",
+    "cefr_level": "B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B2:Places People Live In"
+    ]
+  },
+  {
+    "title": "B2 A Moment In Life - Stylistic Devices",
+    "cefr_level": "B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B2:A Moment in Life - Stylistic Devices"
+    ]
+  },
+  {
+    "title": "B2 What They Don't Tell You About Pregnancy",
+    "cefr_level": "B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B2:What They Don't Tell You About Pregnancy"
+    ]
+  },
+  {
+    "title": "B2 Winter Arc Challenge",
+    "cefr_level": "B2",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      1
+    ],
+    "legacy_keys": [
+      "B2:Winter Arc Challenge"
+    ]
+  },
+  {
+    "title": "B2 New Year Old Me (30+ minutes)",
+    "cefr_level": "B2",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      12,
+      1
+    ],
+    "legacy_keys": [
+      "B2:New Year, Old Me (30+ minutes)"
+    ]
+  },
+  {
+    "title": "B2 How Long Can You Keep the Summer Version of You",
+    "cefr_level": "B2",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      8,
+      9
+    ],
+    "legacy_keys": [
+      "B2:How Long Can You Keep the Summer Version of You - Back on Track Series"
+    ]
+  },
+  {
+    "title": "B2-C1 They Don't Want You to Know (Cleft Sentences)",
+    "cefr_level": "B2-C1",
+    "category": "grammar",
+    "grammar_focus": "Cleft Sentences",
+    "season_months": null,
+    "legacy_keys": []
+  },
+  {
+    "title": "B2-C1 Medical myths or facts?",
+    "cefr_level": "B2-C1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B2-C1:Medical myths or facts?"
+    ]
+  },
+  {
+    "title": "B2-C1 The Future of Gaming",
+    "cefr_level": "B2-C1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B2-C1:The Future of Gaming"
+    ]
+  },
+  {
+    "title": "B2-C1 Write It For Me",
+    "cefr_level": "B2-C1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B2:Write It For Me"
+    ]
+  },
+  {
+    "title": "B2-C1 FOBO (Fear of Better Options)",
+    "cefr_level": "B2-C1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B2:FOBO (Fear of Better Options)"
+    ]
+  },
+  {
+    "title": "B2-C1 7 Ways to Cultivate Self-Love",
+    "cefr_level": "B2-C1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B2:7 Ways to Cultivate Self-Love"
+    ]
+  },
+  {
+    "title": "B2-C1 Procrastination Nation",
+    "cefr_level": "B2-C1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B2:Procrastination Nation"
+    ]
+  },
+  {
+    "title": "B2-C1 What Are Your Glimmers",
+    "cefr_level": "B2-C1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B2:What Are Your Glimmers?"
+    ]
+  },
+  {
+    "title": "B2-C1 How to Spot Fake News",
+    "cefr_level": "B2-C1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B2:How To Spot Fake News"
+    ]
+  },
+  {
+    "title": "B2-C1 Are You Google Affected?",
+    "cefr_level": "B2-C1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B2-C1:Are You Google Affected?"
+    ]
+  },
+  {
+    "title": "B2-C1 The Spotlight Effect",
+    "cefr_level": "B2-C1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B2-C1:The Spotlight Effect"
+    ]
+  },
+  {
+    "title": "B2-C1 Zoom Fatigue And Idioms To Talk About It",
+    "cefr_level": "B2-C1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B2:Zoom Fatigue (and idioms to talk about it)"
+    ]
+  },
+  {
+    "title": "B2-C1 Slow Living",
+    "cefr_level": "B2-C1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B2:Slow Living"
+    ]
+  },
+  {
+    "title": "B2-C1 Why We Remember and Forget - Memory Idioms",
+    "cefr_level": "B2-C1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B2:Why We Remember and Forget - Memory Idioms"
+    ]
+  },
+  {
+    "title": "B2-C1 Travel Trends That Will Shape This Year",
+    "cefr_level": "B2-C1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B2-C1:Travel Trends That Will Shape This Year"
+    ]
+  },
+  {
+    "title": "B2-C1 Tailoring Your CV",
+    "cefr_level": "B2-C1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B2:Tailoring Your CV"
+    ]
+  },
+  {
+    "title": "B2-C1 Love Languages",
+    "cefr_level": "B2-C1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B2:Love Languages"
+    ]
+  },
+  {
+    "title": "B2-C1 The Art of Craftsmanship",
+    "cefr_level": "B2-C1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B2:The Art of Craftsmanship"
+    ]
+  },
+  {
+    "title": "B2-C1 Women Who Made It",
+    "cefr_level": "B2-C1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B2:Women Who Made It"
+    ]
+  },
+  {
+    "title": "B2-C1 Your Dream Garden",
+    "cefr_level": "B2-C1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B2:Your Dream Garden"
+    ]
+  },
+  {
+    "title": "B2-C1 Breaking the Atmosphere",
+    "cefr_level": "B2-C1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B2:Breaking the Atmosphere"
+    ]
+  },
+  {
+    "title": "B2-C1 The Comfort Food Fix",
+    "cefr_level": "B2-C1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B2:The Comfort Food Fix"
+    ]
+  },
+  {
+    "title": "B2-C1 AI in Education – Hero or Threat",
+    "cefr_level": "B2-C1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B2-C1:AI in Education - Hero or Threat"
+    ]
+  },
+  {
+    "title": "B2-C1 Wedding Bells Worldwide",
+    "cefr_level": "B2-C1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B2:Wedding Bells Worldwide"
+    ]
+  },
+  {
+    "title": "B2-C1 Vacation or Workation",
+    "cefr_level": "B2-C1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B2:Vacation or Workation"
+    ]
+  },
+  {
+    "title": "B2-C1 Dopamine Rush: Scrolling, Snacking, Streaming",
+    "cefr_level": "B2-C1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B2:Dopamine Rush: Scrolling, Snacking, Streaming"
+    ]
+  },
+  {
+    "title": "B2-C1 Analogue Experiences",
+    "cefr_level": "B2-C1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": []
+  },
+  {
+    "title": "B2-C1 Surviving Meetings",
+    "cefr_level": "B2-C1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": []
+  },
+  {
+    "title": "B2-C1 Underconsumption Core",
+    "cefr_level": "B2-C1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": []
+  },
+  {
+    "title": "B2-C1 The Dos and Don'ts of Conflicts",
+    "cefr_level": "B2-C1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": []
+  },
+  {
+    "title": "B2-C1 Lemonading",
+    "cefr_level": "B2-C1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": []
+  },
+  {
+    "title": "B2-C1 Buy Now, Pay Later",
+    "cefr_level": "B2-C1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": []
+  },
+  {
+    "title": "B2-C1 The New Age of Entertainment",
+    "cefr_level": "B2-C1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": []
+  },
+  {
+    "title": "B2-C1 Less for more: Shrinkflation and Skimpflation",
+    "cefr_level": "B2-C1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": []
+  },
+  {
+    "title": "B2-C1 Beating the meh days",
+    "cefr_level": "B2-C1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": []
+  },
+  {
+    "title": "B2-C1 The Illusion of Objectivity",
+    "cefr_level": "B2-C1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B2:The Illusion of Objectivity"
+    ]
+  },
+  {
+    "title": "B2-C1 Ethics in the Digital Age",
+    "cefr_level": "B2-C1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": []
+  },
+  {
+    "title": "B2-C1 Boundaries in Love & Relationships",
+    "cefr_level": "B2-C1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": []
+  },
+  {
+    "title": "B2-C1 I'd like to Complain... - Letter of Complaint",
+    "cefr_level": "B2-C1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": []
+  },
+  {
+    "title": "B2-C1 Pick me, boss babe & beyond",
+    "cefr_level": "B2-C1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B2:Pick Me, Boss Babe & Beyond",
+      "B2-C1:Pick Me, Boss Babe & Beyond"
+    ]
+  },
+  {
+    "title": "B2-C1 In Girls We Trust",
+    "cefr_level": "B2-C1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": []
+  },
+  {
+    "title": "B2-C1 Keep Up Or Fall Behind: Living With AI - Idioms",
+    "cefr_level": "B2-C1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": []
+  },
+  {
+    "title": "B2-C1 Tips to Keep Your New Year's Resolutions",
+    "cefr_level": "B2-C1",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      12,
+      1
+    ],
+    "legacy_keys": [
+      "B2-C1:Tips to Keep Your New Year's Resolutions"
+    ]
+  },
+  {
+    "title": "B2-C1 Spring Outfit Ideas",
+    "cefr_level": "B2-C1",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      3,
+      4,
+      5
+    ],
+    "legacy_keys": [
+      "B2:Spring Outfit Ideas"
+    ]
+  },
+  {
+    "title": "B2-C1 Perfect Gift-Giving Formula",
+    "cefr_level": "B2-C1",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      12,
+      1,
+      2
+    ],
+    "legacy_keys": [
+      "B2:Perfect Gift-Giving Formula"
+    ]
+  },
+  {
+    "title": "B2-C1 Spring Minimalist Challenge",
+    "cefr_level": "B2-C1",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      3,
+      4,
+      5
+    ],
+    "legacy_keys": [
+      "B2:Spring Minimalist Challenge",
+      "B2-C1:Spring Minimalist Challenge"
+    ]
+  },
+  {
+    "title": "B2-C1 Is Spring Fever Real",
+    "cefr_level": "B2-C1",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      3,
+      4,
+      5
+    ],
+    "legacy_keys": [
+      "B2:Is Spring Fever Real?",
+      "B2-C1:Is Spring Fever Real?"
+    ]
+  },
+  {
+    "title": "B2-C1 Most Memorable Easter Tradition",
+    "cefr_level": "B2-C1",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      3,
+      4
+    ],
+    "legacy_keys": [
+      "B2:Most Memorable Easter Tradition"
+    ]
+  },
+  {
+    "title": "B2-C1 Summertime Burnout",
+    "cefr_level": "B2-C1",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      6,
+      7,
+      8
+    ],
+    "legacy_keys": [
+      "B2:Summer Burnout"
+    ]
+  },
+  {
+    "title": "B2-C1 The Year-End Wrap-Up",
+    "cefr_level": "B2-C1",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      12
+    ],
+    "legacy_keys": [
+      "B2:The Year-End Wrap-Up!"
+    ]
+  },
+  {
+    "title": "B2-C1 Winter across generations",
+    "cefr_level": "B2-C1",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      12,
+      1,
+      2
+    ],
+    "legacy_keys": []
+  },
+  {
+    "title": "C1 What Is Sonder (phrases for speculating)",
+    "cefr_level": "C1",
+    "category": "grammar",
+    "grammar_focus": "phrases for speculating",
+    "season_months": null,
+    "legacy_keys": [
+      "C1:What Is Sonder? Phrases for speculating"
+    ]
+  },
+  {
+    "title": "C1 The Art of Small Talk First lesson",
+    "cefr_level": "C1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B2-C1:The Art of Small Talk - First Lesson"
+    ]
+  },
+  {
+    "title": "C1 Unusual startups",
+    "cefr_level": "C1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "C1:Unusual Startups"
+    ]
+  },
+  {
+    "title": "C1 It is all about the Mood",
+    "cefr_level": "C1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "C1:It Is All About the Mood (Autumn)"
+    ]
+  },
+  {
+    "title": "C1 English: The Comedy Edition!",
+    "cefr_level": "C1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "C1:English. The Comedy Edition."
+    ]
+  },
+  {
+    "title": "C1 From Posts to Paychecks",
+    "cefr_level": "C1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "C1:From Posts to Paychecks"
+    ]
+  },
+  {
+    "title": "C1 Greenwashing vs. Real Sustainability",
+    "cefr_level": "C1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "C1:Greenwashing vs. Real Sustainability"
+    ]
+  },
+  {
+    "title": "C1 The Economy of Attention",
+    "cefr_level": "C1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "C1:The Economy of Attention"
+    ]
+  },
+  {
+    "title": "C1 When Smells Speak",
+    "cefr_level": "C1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "C1:When Smells Speak"
+    ]
+  },
+  {
+    "title": "C1 Asian Tiger",
+    "cefr_level": "C1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "C1:Asian Tiger"
+    ]
+  },
+  {
+    "title": "C1 The Future of Work",
+    "cefr_level": "C1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "C1:The Future of Work"
+    ]
+  },
+  {
+    "title": "C1 The Gold Economy",
+    "cefr_level": "C1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "C1:The Gold Economy"
+    ]
+  },
+  {
+    "title": "C1 The World Ahead",
+    "cefr_level": "C1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "C1:The World Ahead"
+    ]
+  },
+  {
+    "title": "C1 Do you get déjà vu?",
+    "cefr_level": "C1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "C1:Do You Get Deja Vu?"
+    ]
+  },
+  {
+    "title": "C1 Nature As Therapy",
+    "cefr_level": "C1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "C1:Nature As Therapy"
+    ]
+  },
+  {
+    "title": "C1 Reinventing Yourself After a Break - Back on Track Series",
+    "cefr_level": "C1",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      1,
+      9
+    ],
+    "legacy_keys": [
+      "C1:Reinventing Yourself After a Break - Back on Track Series"
+    ]
+  },
+  {
+    "title": "C1 This Is Halloween",
+    "cefr_level": "C1",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      10
+    ],
+    "legacy_keys": [
+      "C1:This Is Halloween"
+    ]
+  },
+  {
+    "title": "C1 Thanksgiving for everyone",
+    "cefr_level": "C1",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      11
+    ],
+    "legacy_keys": [
+      "C1:Thanksgiving For Everyone"
+    ]
+  },
+  {
+    "title": "C1 The Illusion of Savings (Black Friday)",
+    "cefr_level": "C1",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      11
+    ],
+    "legacy_keys": [
+      "C1:The Illusion of Savings"
+    ]
+  },
+  {
+    "title": "C1 Winter Self-Care",
+    "cefr_level": "C1",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      1
+    ],
+    "legacy_keys": [
+      "C1:Winter Self-Care"
+    ]
+  },
+  {
+    "title": "C1 Astrological Forecast (New Year)",
+    "cefr_level": "C1",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      12,
+      1
+    ],
+    "legacy_keys": [
+      "C1:Astrological Forecast"
+    ]
+  },
+  {
+    "title": "A1 Big City, Small Town - Opposite Adjectives",
+    "cefr_level": "A1",
+    "category": "unavailable",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A1:Big City, Small Town - Opposite Adjectives"
+    ]
+  },
+  {
+    "title": "A1 Health Problems",
+    "cefr_level": "A1",
+    "category": "unavailable",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A1:Health Problems"
+    ]
+  },
+  {
+    "title": "A1 It Is Study Time",
+    "cefr_level": "A1",
+    "category": "unavailable",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A1:It Is Study Time"
+    ]
+  },
+  {
+    "title": "A1 Meet the Housemates",
+    "cefr_level": "A1",
+    "category": "unavailable",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A1:Meet the Housemates"
+    ]
+  },
+  {
+    "title": "A1 My Day on Repeat",
+    "cefr_level": "A1",
+    "category": "unavailable",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A1:My Day on Repeat"
+    ]
+  },
+  {
+    "title": "A1 New Faces, New Stories",
+    "cefr_level": "A1",
+    "category": "unavailable",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A1:New Faces, New Stories"
+    ]
+  },
+  {
+    "title": "A1 Nice to Meet You",
+    "cefr_level": "A1",
+    "category": "unavailable",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A1:Nice to Meet You"
+    ]
+  },
+  {
+    "title": "A1 Our Small Traditions",
+    "cefr_level": "A1",
+    "category": "unavailable",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A1:Our Small Traditions"
+    ]
+  },
+  {
+    "title": "A1 People, Things, and Pronouns",
+    "cefr_level": "A1",
+    "category": "unavailable",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A1:People, Things, and Pronouns"
+    ]
+  },
+  {
+    "title": "A1 Red Flag, Green Flag: You Decide",
+    "cefr_level": "A1",
+    "category": "unavailable",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A1:Red Flag, Green Flag: You Decide"
+    ]
+  },
+  {
+    "title": "A1 The Advice Line",
+    "cefr_level": "A1",
+    "category": "unavailable",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A1:The Advice Line"
+    ]
+  },
+  {
+    "title": "A1 What Can You Do",
+    "cefr_level": "A1",
+    "category": "unavailable",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A1:What Can You Do"
+    ]
+  },
+  {
+    "title": "A1 What Shall We Do?",
+    "cefr_level": "A1",
+    "category": "unavailable",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A1:What Shall We Do?"
+    ]
+  },
+  {
+    "title": "A1-A2 Creepy Carnival Adventure Genially Quest",
+    "cefr_level": "A1-A2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A1-A2:Creepy Carnival Adventure Genially Quest"
+    ]
+  },
+  {
+    "title": "A1-A2 The Polar Express to Christmas Genial.ly Quest",
+    "cefr_level": "A1-A2",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      12
+    ],
+    "legacy_keys": [
+      "A1-A2:The Polar Express to Christmas Genial.ly Quest"
+    ]
+  },
+  {
+    "title": "A1-A2 Off to the Theme Park",
+    "cefr_level": "A1-A2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A1-A2:Off to the Theme Park"
+    ]
+  },
+  {
+    "title": "A1-A2 The Hotel of Forgotten Guests",
+    "cefr_level": "A1-A2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A1-A2:The Hotel of Forgotten Guests"
+    ]
+  },
+  {
+    "title": "A1-A2 Letters of the Christmas Hour",
+    "cefr_level": "A1-A2",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      12
+    ],
+    "legacy_keys": [
+      "A1-A2:Letters of the Christmas Hour"
+    ]
+  },
+  {
+    "title": "A1-A2 The First Hot Days",
+    "cefr_level": "A1-A2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A1-A2:The First Hot Days"
+    ]
+  },
+  {
+    "title": "A2 The Great Easter Egg Hunt",
+    "cefr_level": "A2",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      3,
+      4
+    ],
+    "legacy_keys": [
+      "A2:The Great Easter Egg Hunt"
+    ]
+  },
+  {
+    "title": "A2 Fix It Up",
+    "cefr_level": "A2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A2:Fix It Up"
+    ]
+  },
+  {
+    "title": "A2 Her Side of the Story",
+    "cefr_level": "A2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A2:Her Side of the Story"
+    ]
+  },
+  {
+    "title": "A2 All by Myself",
+    "cefr_level": "A2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A2:All by Myself"
+    ]
+  },
+  {
+    "title": "A2 Around the Neighbourhood",
+    "cefr_level": "A2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A2:Around the Neighbourhood"
+    ]
+  },
+  {
+    "title": "A2 Minimalist vs. Maximalist Lifestyles",
+    "cefr_level": "A2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A2:Minimalist vs. Maximalist Lifestyles"
+    ]
+  },
+  {
+    "title": "A2 Secret Santa",
+    "cefr_level": "A2",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      12
+    ],
+    "legacy_keys": [
+      "A2:Secret Santa"
+    ]
+  },
+  {
+    "title": "A2 Modern Men, Modern Women",
+    "cefr_level": "A2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A2:Modern Men, Modern Women"
+    ]
+  },
+  {
+    "title": "A2 Spring Colours and Outfits",
+    "cefr_level": "A2",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      3,
+      4,
+      5
+    ],
+    "legacy_keys": [
+      "A2:Spring Colours and Outfits"
+    ]
+  },
+  {
+    "title": "A2 Let's Get Nails Done",
+    "cefr_level": "A2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A2:Let's Get Nails Done"
+    ]
+  },
+  {
+    "title": "A2 Always Busy, Never Productive",
+    "cefr_level": "A2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A2:Always Busy, Never Productive"
+    ]
+  },
+  {
+    "title": "A2 Getting Ready For An Interview",
+    "cefr_level": "A2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A2:Getting Ready For An Interview"
+    ]
+  },
+  {
+    "title": "A2 Check In, Speak Up",
+    "cefr_level": "A2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A2:Check In, Speak Up"
+    ]
+  },
+  {
+    "title": "A2 Are You a Sleep Maxer",
+    "cefr_level": "A2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A2:Are You a Sleep Maxer"
+    ]
+  },
+  {
+    "title": "A2 Beat the Sunday Scaries",
+    "cefr_level": "A2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A2:Beat the Sunday Scaries"
+    ]
+  },
+  {
+    "title": "A2 Let's Go Out! - Phrasal Verbs with Up",
+    "cefr_level": "A2",
+    "category": "grammar",
+    "grammar_focus": "Phrasal Verbs with Up",
+    "season_months": null,
+    "legacy_keys": [
+      "A2:Let's Go Out! - Phrasal Verbs with Up"
+    ]
+  },
+  {
+    "title": "A2 The Perfect Place to Work",
+    "cefr_level": "A2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A2:The Perfect Place to Work"
+    ]
+  },
+  {
+    "title": "A2 Online Drama, Real Problems",
+    "cefr_level": "A2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A2:Online Drama, Real Problems"
+    ]
+  },
+  {
+    "title": "A2 Have You Ever Watched It",
+    "cefr_level": "A2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A2:Have You Ever Watched It"
+    ]
+  },
+  {
+    "title": "A2-B1 The Secret Santa Agency Quest (Online)",
+    "cefr_level": "A2-B1",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      12
+    ],
+    "legacy_keys": [
+      "A2-B1:The Secret Santa Agency Quest (Online)"
+    ]
+  },
+  {
+    "title": "A2-B1 Millionaire Madness",
+    "cefr_level": "A2-B1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A2-B1:Millionaire Madness"
+    ]
+  },
+  {
+    "title": "A2-B1 Spring-Cleaning... Your Digital Life",
+    "cefr_level": "A2-B1",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      3,
+      4,
+      5
+    ],
+    "legacy_keys": [
+      "A2-B1:Spring-Cleaning... Your Digital Life"
+    ]
+  },
+  {
+    "title": "A2-B1 Pysanky. Symbols, Stories, and Shells",
+    "cefr_level": "A2-B1",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      3,
+      4
+    ],
+    "legacy_keys": [
+      "A2-B1:Pysanky. Symbols, Stories, and Shells"
+    ]
+  },
+  {
+    "title": "A2-B1 Keep Calm and BBQ On",
+    "cefr_level": "A2-B1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A2-B1:Keep Calm and BBQ On"
+    ]
+  },
+  {
+    "title": "A2-B1 Burning Man - Summer Festivals Bundle",
+    "cefr_level": "A2-B1",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      6,
+      7,
+      8
+    ],
+    "legacy_keys": [
+      "A2-B1:Burning Man - Summer Festivals Bundle"
+    ]
+  },
+  {
+    "title": "A2-B1 Ivana Kupala - Summer Festivals Bundle",
+    "cefr_level": "A2-B1",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      6,
+      7,
+      8
+    ],
+    "legacy_keys": [
+      "A2-B1:Ivana Kupala - Summer Festivals Bundle"
+    ]
+  },
+  {
+    "title": "A2-B1 La Tomatina - Summer Festivals Bundle",
+    "cefr_level": "A2-B1",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      6,
+      7,
+      8
+    ],
+    "legacy_keys": [
+      "A2-B1:La Tomatina - Summer Festivals Bundle"
+    ]
+  },
+  {
+    "title": "A2-B1 Notting Hill Carnival - Summer Festivals",
+    "cefr_level": "A2-B1",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      6,
+      7,
+      8
+    ],
+    "legacy_keys": [
+      "A2-B1:Notting Hill Carnival - Summer Festivals"
+    ]
+  },
+  {
+    "title": "A2-B1 Summer Solstice Celebrations - Summer Festivals Bundle",
+    "cefr_level": "A2-B1",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      6,
+      7,
+      8
+    ],
+    "legacy_keys": [
+      "A2-B1:Summer Solstice Celebrations - Summer Festivals Bundle"
+    ]
+  },
+  {
+    "title": "A2-B1 A Chat With Your Inner Child",
+    "cefr_level": "A2-B1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A2-B1:A Chat With Your Inner Child"
+    ]
+  },
+  {
+    "title": "A2-B1 Marketing Magic",
+    "cefr_level": "A2-B1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A2-B1:Marketing Magic"
+    ]
+  },
+  {
+    "title": "A2-B1 Mess Mode Activated - so and such",
+    "cefr_level": "A2-B1",
+    "category": "grammar",
+    "grammar_focus": "so and such",
+    "season_months": null,
+    "legacy_keys": [
+      "A2-B1:Mess Mode Activated - so and such"
+    ]
+  },
+  {
+    "title": "A2-B1 One Summer, One Lesson - Back on Track Series",
+    "cefr_level": "A2-B1",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      8,
+      9
+    ],
+    "legacy_keys": [
+      "A2-B1:One Summer, One Lesson - Back on Track Series"
+    ]
+  },
+  {
+    "title": "A2-B1 Everyday Superstitions",
+    "cefr_level": "A2-B1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A2-B1:Everyday Superstitions"
+    ]
+  },
+  {
+    "title": "A2-B1 When Life Hacks Go Wrong",
+    "cefr_level": "A2-B1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A2-B1:When Life Hacks Go Wrong"
+    ]
+  },
+  {
+    "title": "A2-B1 The Sharing Economy in Daily Life",
+    "cefr_level": "A2-B1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A2-B1:The Sharing Economy in Daily Life"
+    ]
+  },
+  {
+    "title": "A2-B1 The Haunted Clock Tower",
+    "cefr_level": "A2-B1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A2-B1:The Haunted Clock Tower"
+    ]
+  },
+  {
+    "title": "A2-B1 The Rise of Third Places",
+    "cefr_level": "A2-B1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A2-B1:The Rise of Third Places"
+    ]
+  },
+  {
+    "title": "A2-B1 Cosy Days of Autumn",
+    "cefr_level": "A2-B1",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      9,
+      10,
+      11
+    ],
+    "legacy_keys": [
+      "A2-B1:Cosy Days of Autumn"
+    ]
+  },
+  {
+    "title": "A2-B1 The Kind Story Klaus",
+    "cefr_level": "A2-B1",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      12
+    ],
+    "legacy_keys": [
+      "A2-B1:The Kind Story Klaus"
+    ]
+  },
+  {
+    "title": "A2-B1 Winter Mystery Inn Genial.ly Quest",
+    "cefr_level": "A2-B1",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      12,
+      1,
+      2
+    ],
+    "legacy_keys": [
+      "A2-B1:Winter Mystery Inn Genial.ly Quest"
+    ]
+  },
+  {
+    "title": "A2-B1 The Big Year Wrap-Up!",
+    "cefr_level": "A2-B1",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      12
+    ],
+    "legacy_keys": [
+      "A2-B1:The Big Year Wrap-Up!"
+    ]
+  },
+  {
+    "title": "A2-B1 From Holidays Back to Routine",
+    "cefr_level": "A2-B1",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      1
+    ],
+    "legacy_keys": [
+      "A2-B1:From Holidays Back to Routine"
+    ]
+  },
+  {
+    "title": "A2-B1 Do the Stars Match?",
+    "cefr_level": "A2-B1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A2-B1:Do the Stars Match?"
+    ]
+  },
+  {
+    "title": "A2-B1 Friendship When You're An Adult - Speaking Club",
+    "cefr_level": "A2-B1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A2-B1:A2-B1 Friendship When You're An Adult - Speaking Club"
+    ]
+  },
+  {
+    "title": "A2-B1 This Summer Will Be Different",
+    "cefr_level": "A2-B1",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      6,
+      7,
+      8
+    ],
+    "legacy_keys": [
+      "A2-B1:This Summer Will Be Different"
+    ]
+  },
+  {
+    "title": "A2-B1 The Household Ghost",
+    "cefr_level": "A2-B1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A2-B1:The Household Ghost"
+    ]
+  },
+  {
+    "title": "A2-B1 Money In, Money Out",
+    "cefr_level": "A2-B1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A2-B1:Money In, Money Out"
+    ]
+  },
+  {
+    "title": "A2-B1 Run Clubs",
+    "cefr_level": "A2-B1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A2-B1:Run Clubs"
+    ]
+  },
+  {
+    "title": "A2-B1 Life on Two Wheels",
+    "cefr_level": "A2-B1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "A2-B1:Life on Two Wheels"
+    ]
+  },
+  {
+    "title": "A2-B1 When Plans Go Wrong - Gerunds and Infinitives 2.0",
+    "cefr_level": "A2-B1",
+    "category": "grammar",
+    "grammar_focus": "Gerunds and Infinitives 2.0",
+    "season_months": null,
+    "legacy_keys": [
+      "A2-B1:When Plans Go Wrong - Gerunds and Infinitives 2.0"
+    ]
+  },
+  {
+    "title": "B1 University Life",
+    "cefr_level": "B1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1:University Life"
+    ]
+  },
+  {
+    "title": "B1 Behind the mask",
+    "cefr_level": "B1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1:Behind the mask"
+    ]
+  },
+  {
+    "title": "B1 First Job Interview",
+    "cefr_level": "B1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1:First Job Interview"
+    ]
+  },
+  {
+    "title": "B1 Excuse Me, Is This Art?",
+    "cefr_level": "B1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1:Excuse Me, Is This Art?"
+    ]
+  },
+  {
+    "title": "B1 Group Chat Chaos - Adjectives Ending in -ed and -ing",
+    "cefr_level": "B1",
+    "category": "grammar",
+    "grammar_focus": "Adjectives Ending in -ed and -ing",
+    "season_months": null,
+    "legacy_keys": [
+      "B1:Group Chat Chaos - Adjectives Ending in -ed and -ing"
+    ]
+  },
+  {
+    "title": "B1 Which Holiday Sounds Better? - Comparative and Superlative Forms",
+    "cefr_level": "B1",
+    "category": "grammar",
+    "grammar_focus": "Comparative and Superlative Forms",
+    "season_months": null,
+    "legacy_keys": [
+      "B1:Which Holiday Sounds Better? - Comparative and Superlative Forms"
+    ]
+  },
+  {
+    "title": "B1 To Post or Not to Post - Gerund and Infinitive",
+    "cefr_level": "B1",
+    "category": "grammar",
+    "grammar_focus": "Gerund and Infinitive",
+    "season_months": null,
+    "legacy_keys": [
+      "B1:To Post or Not to Post - Gerund and Infinitive"
+    ]
+  },
+  {
+    "title": "B1 The Joy of Guilty Pleasures",
+    "cefr_level": "B1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1:The Joy of Guilty Pleasures"
+    ]
+  },
+  {
+    "title": "B1 Ever Needed One of These?",
+    "cefr_level": "B1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1:Ever Needed One of These?"
+    ]
+  },
+  {
+    "title": "B1 Still Watching, Aren't You? - Tag Questions",
+    "cefr_level": "B1",
+    "category": "grammar",
+    "grammar_focus": "Tag Questions",
+    "season_months": null,
+    "legacy_keys": [
+      "B1:Still Watching, Aren't You? - Tag Questions"
+    ]
+  },
+  {
+    "title": "B1 Ukraine's Independence Day",
+    "cefr_level": "B1",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      8
+    ],
+    "legacy_keys": [
+      "B1:Ukraine's Independence Day"
+    ]
+  },
+  {
+    "title": "B1-B2 How do you use social media?",
+    "cefr_level": "B1-B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1-B2:How do you use social media?"
+    ]
+  },
+  {
+    "title": "B1-B2 Halloween Online Quest (Genially)",
+    "cefr_level": "B1-B2",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      10
+    ],
+    "legacy_keys": [
+      "B1-B2:Halloween Online Quest (Genially)"
+    ]
+  },
+  {
+    "title": "B1-B2 Christmas at Hogwarts",
+    "cefr_level": "B1-B2",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      12
+    ],
+    "legacy_keys": [
+      "B1-B2:Christmas at Hogwarts"
+    ]
+  },
+  {
+    "title": "B1-B2 Discover Ukraine: Future Made by Ukrainians",
+    "cefr_level": "B1-B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1-B2:Discover Ukraine: Future Made by Ukrainians"
+    ]
+  },
+  {
+    "title": "B1-B2 Discover Ukraine: Icons of Design",
+    "cefr_level": "B1-B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1-B2:Discover Ukraine: Icons of Design"
+    ]
+  },
+  {
+    "title": "B1-B2 Discover Ukraine: Folk Magic",
+    "cefr_level": "B1-B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1-B2:Discover Ukraine: Folk Magic"
+    ]
+  },
+  {
+    "title": "B1-B2 The Final Countdown - Stranger Things Season 5",
+    "cefr_level": "B1-B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1-B2:B1-B2 The Final Countdown - Stranger Things Season 5"
+    ]
+  },
+  {
+    "title": "B1-B2 Behind the mask",
+    "cefr_level": "B1-B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1-B2:B1-B2 Behind the mask"
+    ]
+  },
+  {
+    "title": "B1-B2 The Unspoken Rules",
+    "cefr_level": "B1-B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1-B2:B1-B2 The Unspoken Rules"
+    ]
+  },
+  {
+    "title": "B1-B2 Discover Ukraine: Famous & Ukrainian",
+    "cefr_level": "B1-B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1-B2:Discover Ukraine: Famous & Ukrainian"
+    ]
+  },
+  {
+    "title": "B1-B2 The Price of Summer",
+    "cefr_level": "B1-B2",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      6,
+      7,
+      8
+    ],
+    "legacy_keys": [
+      "B1-B2:The Price of Summer"
+    ]
+  },
+  {
+    "title": "B1-B2 Summer Love On Screen",
+    "cefr_level": "B1-B2",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      6,
+      7,
+      8
+    ],
+    "legacy_keys": [
+      "B1-B2:Summer Love On Screen"
+    ]
+  },
+  {
+    "title": "B1-B2 Renting Forever: Dream or Trap?",
+    "cefr_level": "B1-B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1-B2:Renting Forever: Dream or Trap?"
+    ]
+  },
+  {
+    "title": "B1-B2 The Night of Falling Stars",
+    "cefr_level": "B1-B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1-B2:The Night of Falling Stars"
+    ]
+  },
+  {
+    "title": "B1-B2 The Trouble Next Door",
+    "cefr_level": "B1-B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1-B2:The Trouble Next Door"
+    ]
+  },
+  {
+    "title": "B1-B2 Quiet Vacationing",
+    "cefr_level": "B1-B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1-B2:Quiet Vacationing"
+    ]
+  },
+  {
+    "title": "B1-B2 The Little Treat Economy",
+    "cefr_level": "B1-B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B1-B2:The Little Treat Economy"
+    ]
+  },
+  {
+    "title": "B2 All You Need To Know About Christmas",
+    "cefr_level": "B2",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      12
+    ],
+    "legacy_keys": [
+      "B2:All You Need To Know About Christmas"
+    ]
+  },
+  {
+    "title": "B2 First Impressions",
+    "cefr_level": "B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B2:First Impressions"
+    ]
+  },
+  {
+    "title": "B2 Bizarre Laws Decoded",
+    "cefr_level": "B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B2:Bizarre Laws Decoded"
+    ]
+  },
+  {
+    "title": "B2 Unbelievable Travel Stories - Inversion",
+    "cefr_level": "B2",
+    "category": "grammar",
+    "grammar_focus": "Inversion",
+    "season_months": null,
+    "legacy_keys": [
+      "B2:Unbelievable Travel Stories - Inversion"
+    ]
+  },
+  {
+    "title": "B2 The Librarian's Last Watch",
+    "cefr_level": "B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B2:The Librarian's Last Watch"
+    ]
+  },
+  {
+    "title": "B2 All Eyes On The Met",
+    "cefr_level": "B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B2:All Eyes On The Met"
+    ]
+  },
+  {
+    "title": "B2 Ikigai: Your Reason to Get Up",
+    "cefr_level": "B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B2:Ikigai: Your Reason to Get Up"
+    ]
+  },
+  {
+    "title": "B2 How To Be A Good Leader",
+    "cefr_level": "B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B2:How To Be A Good Leader"
+    ]
+  },
+  {
+    "title": "B2 Romanticising Your Life",
+    "cefr_level": "B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B2:Romanticising Your Life"
+    ]
+  },
+  {
+    "title": "B2 My Story So Far - Present Perfect Simple & Continuous",
+    "cefr_level": "B2",
+    "category": "grammar",
+    "grammar_focus": "Present Perfect Simple & Continuous",
+    "season_months": null,
+    "legacy_keys": [
+      "B2:My Story So Far - Present Perfect Simple & Continuous"
+    ]
+  },
+  {
+    "title": "B2 I Should Have Known Better - Perfect Modals",
+    "cefr_level": "B2",
+    "category": "grammar",
+    "grammar_focus": "Perfect Modals",
+    "season_months": null,
+    "legacy_keys": [
+      "B2:I Should Have Known Better - Perfect Modals"
+    ]
+  },
+  {
+    "title": "B2 Your Brain Can Improve at Any Age",
+    "cefr_level": "B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B2:Your Brain Can Improve at Any Age"
+    ]
+  },
+  {
+    "title": "B2 Travel Tales - Writing a Travel Blog Post",
+    "cefr_level": "B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B2:Travel Tales - Writing a Travel Blog Post"
+    ]
+  },
+  {
+    "title": "B2 Life, Unscripted",
+    "cefr_level": "B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B2:Life, Unscripted"
+    ]
+  },
+  {
+    "title": "B2 Cringe-Worthy Moments",
+    "cefr_level": "B2",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B2:Cringe-Worthy Moments"
+    ]
+  },
+  {
+    "title": "B2-C1 The Secret of the Manhattan Christmas Quest (Online)",
+    "cefr_level": "B2-C1",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      12
+    ],
+    "legacy_keys": [
+      "B2-C1:The Secret of the Manhattan Christmas Quest (Online)"
+    ]
+  },
+  {
+    "title": "B2-C1 Moving Abroad Is No Longer The Dream?",
+    "cefr_level": "B2-C1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B2-C1:Moving Abroad Is No Longer The Dream?"
+    ]
+  },
+  {
+    "title": "B2-C1 Should You Trust Your Gut Feeling?",
+    "cefr_level": "B2-C1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B2-C1:Should You Trust Your Gut Feeling?"
+    ]
+  },
+  {
+    "title": "B2-C1 Will AI Make Decisions Instead Of Us?",
+    "cefr_level": "B2-C1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B2-C1:Will AI Make Decisions Instead Of Us?"
+    ]
+  },
+  {
+    "title": "B2-C1 The Awe Effect: Why Beauty Makes Us Better",
+    "cefr_level": "B2-C1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B2-C1:The Awe Effect: Why Beauty Makes Us Better"
+    ]
+  },
+  {
+    "title": "B2-C1 Is Your Brain Lying to You?",
+    "cefr_level": "B2-C1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B2-C1:Is Your Brain Lying to You?"
+    ]
+  },
+  {
+    "title": "B2-C1 Plot Twists and What Ifs - All Conditionals Revision",
+    "cefr_level": "B2-C1",
+    "category": "grammar",
+    "grammar_focus": "All Conditionals Revision",
+    "season_months": null,
+    "legacy_keys": [
+      "B2-C1:Plot Twists and What Ifs - All Conditionals Revision"
+    ]
+  },
+  {
+    "title": "B2-C1 Admin Nights - Speaking Club",
+    "cefr_level": "B2-C1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B2-C1:Admin Nights - Speaking Club"
+    ]
+  },
+  {
+    "title": "B2-C1 Friendflation",
+    "cefr_level": "B2-C1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B2-C1:Friendflation"
+    ]
+  },
+  {
+    "title": "B2-C1 The Age of AI Slop",
+    "cefr_level": "B2-C1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B2-C1:The Age of AI Slop"
+    ]
+  },
+  {
+    "title": "B2-C1 The Vibe Economy",
+    "cefr_level": "B2-C1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "B2-C1:The Vibe Economy"
+    ]
+  },
+  {
+    "title": "C1 Why Can't We Stop Collecting?",
+    "cefr_level": "C1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "C1:Why Can't We Stop Collecting?"
+    ]
+  },
+  {
+    "title": "C1 Main Character Energy",
+    "cefr_level": "C1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "C1:Main Character Energy"
+    ]
+  },
+  {
+    "title": "C1 Impostor Syndrome: Bug or Feature?",
+    "cefr_level": "C1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "C1:Impostor Syndrome: Bug or Feature?"
+    ]
+  },
+  {
+    "title": "C1 City Summer: A Sensory Portrait",
+    "cefr_level": "C1",
+    "category": "vocab_seasonal",
+    "grammar_focus": null,
+    "season_months": [
+      6,
+      7,
+      8
+    ],
+    "legacy_keys": [
+      "C1:City Summer: A Sensory Portrait"
+    ]
+  },
+  {
+    "title": "C1 Letter To My Younger Self - Wishes and Regrets",
+    "cefr_level": "C1",
+    "category": "grammar",
+    "grammar_focus": "Wishes and Regrets",
+    "season_months": null,
+    "legacy_keys": [
+      "C1:Letter To My Younger Self - Wishes and Regrets"
+    ]
+  },
+  {
+    "title": "C1 The Business of Stress",
+    "cefr_level": "C1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "C1:The Business of Stress"
+    ]
+  },
+  {
+    "title": "C1 The Cool Hunter",
+    "cefr_level": "C1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "C1:The Cool Hunter"
+    ]
+  },
+  {
+    "title": "C1 Decision Fatigue",
+    "cefr_level": "C1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "C1:Decision Fatigue"
+    ]
+  },
+  {
+    "title": "C1 Table for Two - Writing a Review",
+    "cefr_level": "C1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "C1:Table for Two - Writing a Review"
+    ]
+  },
+  {
+    "title": "C1 Big News, Big Feelings - Idioms",
+    "cefr_level": "C1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "C1:Big News, Big Feelings - Idioms"
+    ]
+  },
+  {
+    "title": "C1 The Ethics of Nostalgia",
+    "cefr_level": "C1",
+    "category": "vocab_anytime",
+    "grammar_focus": null,
+    "season_months": null,
+    "legacy_keys": [
+      "C1:The Ethics of Nostalgia"
+    ]
+  }
+]

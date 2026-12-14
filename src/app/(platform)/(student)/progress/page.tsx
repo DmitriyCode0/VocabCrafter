@@ -23,6 +23,10 @@ import { StudentOverallProgressSections } from "@/components/progress/student-ov
 import { StudentPlansTabContent } from "@/components/progress/student-plans-tab-content";
 import { StudentProgressInsights } from "@/components/progress/student-progress-insights";
 import { StudentResultsSummary } from "@/components/progress/student-results-summary";
+import { StudentLessonRoadmapWorkspace } from "@/components/roadmap/student-lesson-roadmap-workspace";
+import type { RoadmapSummaryPayload } from "@/components/roadmap/roadmap-client-types";
+import { getStudentRoadmapSummary } from "@/lib/roadmap/service";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -60,7 +64,7 @@ const APP_LANGUAGE_LOCALES = {
   uk: "uk-UA",
 } as const;
 
-type StudentProgressTab = "overview" | "monthly" | "plan" | "reports";
+type StudentProgressTab = "overview" | "roadmap" | "monthly" | "plan" | "reports";
 
 function resolveStudentTab(
   requestedTab?: string,
@@ -68,6 +72,7 @@ function resolveStudentTab(
 ): StudentProgressTab {
   if (
     requestedTab === "overview" ||
+    requestedTab === "roadmap" ||
     requestedTab === "monthly" ||
     requestedTab === "plan" ||
     requestedTab === "reports"
@@ -277,6 +282,15 @@ async function StudentProgressMetricsBody({
   );
 }
 
+async function StudentRoadmapTabContent({ userId }: { userId: string }) {
+  const supabaseAdmin = createAdminClient();
+  const summary = (await getStudentRoadmapSummary(supabaseAdmin, userId, {
+    includeTutorPrivate: false,
+  })) as RoadmapSummaryPayload;
+
+  return <StudentLessonRoadmapWorkspace initialSummary={summary} />;
+}
+
 export default async function ProgressPage({
   searchParams,
 }: {
@@ -311,6 +325,7 @@ export default async function ProgressPage({
 
   const tabs: ProgressHubTabItem[] = [
     { value: "overview", label: hub.studentTabs.overview, icon: "overview" },
+    { value: "roadmap", label: hub.studentTabs.roadmap, icon: "roadmap" },
     { value: "monthly", label: hub.studentTabs.monthly, icon: "monthly" },
     { value: "plan", label: hub.studentTabs.plan, icon: "plan" },
     { value: "reports", label: hub.studentTabs.reports, icon: "reports" },
@@ -334,7 +349,9 @@ export default async function ProgressPage({
       />
 
       <Suspense fallback={<ProgressBodySkeleton />}>
-        {activeTab === "plan" ? (
+        {activeTab === "roadmap" ? (
+          <StudentRoadmapTabContent userId={user.id} />
+        ) : activeTab === "plan" ? (
           <StudentPlansTabContent
             userId={user.id}
             selectedMonth={selectedMonth}

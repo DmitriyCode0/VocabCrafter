@@ -7,6 +7,7 @@ import {
   Brain,
   FileText,
   Loader2,
+  Map,
   Target,
   TrendingUp,
   Users,
@@ -15,6 +16,7 @@ import { cn } from "@/lib/utils";
 
 export type ProgressHubTabIcon =
   | "overview"
+  | "roadmap"
   | "students"
   | "vocabulary"
   | "plan"
@@ -32,6 +34,7 @@ const TAB_ICONS: Record<
   React.ComponentType<{ className?: string }>
 > = {
   overview: TrendingUp,
+  roadmap: Map,
   students: Users,
   vocabulary: Brain,
   plan: Target,

@@ -7,7 +7,8 @@
     "build": "next build",
     "analyze": "ANALYZE=true next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "seed:lesson-catalog": "node scripts/seed-lesson-catalog.ts"
   },
   "dependencies": {
     "@google/genai": "^1.40.0",

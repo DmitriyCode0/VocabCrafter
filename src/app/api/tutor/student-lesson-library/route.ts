@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { LESSON_LIBRARY } from "@/lib/lesson-library";
+import { matchCatalogLessonByTitle } from "@/lib/roadmap/types";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 
@@ -13,7 +14,9 @@ const updateSchema = z.object({
 async function getTutor() {
   const supabase = await createClient();
   const supabaseAdmin = createAdminClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
 
   if (!user) {
     return { error: NextResponse.json({ error: "Unauthorized" }, { status: 401 }) };
@@ -26,7 +29,12 @@ async function getTutor() {
     .single();
 
   if (!profile || profile.role !== "tutor") {
-    return { error: NextResponse.json({ error: "Only tutors can manage lesson library progress" }, { status: 403 }) };
+    return {
+      error: NextResponse.json(
+        { error: "Only tutors can manage lesson library progress" },
+        { status: 403 },
+      ),
+    };
   }
 
   return { user, supabaseAdmin };
@@ -61,17 +69,42 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: "Student is not connected" }, { status: 403 });
   }
 
-  const { data, error } = await tutor.supabaseAdmin
-    .from("tutor_student_lesson_library")
-    .select("lesson_key")
-    .eq("tutor_id", tutor.user.id)
-    .eq("student_id", studentId);
+  const [{ data: legacyRows, error: legacyError }, { data: completedLogs }] =
+    await Promise.all([
+      tutor.supabaseAdmin
+        .from("tutor_student_lesson_library")
+        .select("lesson_key")
+        .eq("tutor_id", tutor.user.id)
+        .eq("student_id", studentId),
+      tutor.supabaseAdmin
+        .from("student_lesson_logs")
+        .select("lesson_id, lesson_catalog(legacy_keys)")
+        .eq("student_id", studentId)
+        .eq("status", "completed")
+        .not("lesson_id", "is", null),
+    ]);
 
-  if (error) {
-    return NextResponse.json({ error: "Failed to load lesson library progress" }, { status: 500 });
+  if (legacyError) {
+    return NextResponse.json(
+      { error: "Failed to load lesson library progress" },
+      { status: 500 },
+    );
   }
 
-  return NextResponse.json({ completedLessonKeys: data.map((item) => item.lesson_key) });
+  const keys = new Set<string>(
+    (legacyRows ?? []).map((item) => item.lesson_key),
+  );
+
+  for (const log of completedLogs ?? []) {
+    const catalog = Array.isArray(log.lesson_catalog)
+      ? log.lesson_catalog[0]
+      : log.lesson_catalog;
+    for (const legacyKey of catalog?.legacy_keys ?? []) {
+      keys.add(legacyKey);
+    }
+  }
+
+  return NextResponse.json({ completedLessonKeys: [...keys] });
 }
 
 export async function PATCH(request: NextRequest) {
@@ -79,8 +112,14 @@ export async function PATCH(request: NextRequest) {
   if ("error" in tutor) return tutor.error;
 
   const parsed = updateSchema.safeParse(await request.json().catch(() => null));
-  if (!parsed.success || !LESSON_LIBRARY.some((lesson) => lesson.key === parsed.data?.lessonKey)) {
-    return NextResponse.json({ error: "Invalid lesson library update" }, { status: 400 });
+  if (
+    !parsed.success ||
+    !LESSON_LIBRARY.some((lesson) => lesson.key === parsed.data?.lessonKey)
+  ) {
+    return NextResponse.json(
+      { error: "Invalid lesson library update" },
+      { status: 400 },
+    );
   }
 
   const { studentId, lessonKey, completed } = parsed.data;
@@ -88,7 +127,7 @@ export async function PATCH(request: NextRequest) {
     return NextResponse.json({ error: "Student is not connected" }, { status: 403 });
   }
 
-  const query = completed
+  const legacyQuery = completed
     ? tutor.supabaseAdmin.from("tutor_student_lesson_library").upsert(
         { tutor_id: tutor.user.id, student_id: studentId, lesson_key: lessonKey },
         { onConflict: "tutor_id,student_id,lesson_key" },
@@ -100,9 +139,48 @@ export async function PATCH(request: NextRequest) {
         .eq("student_id", studentId)
         .eq("lesson_key", lessonKey);
 
-  const { error } = await query;
+  const { error } = await legacyQuery;
   if (error) {
-    return NextResponse.json({ error: "Failed to save lesson library progress" }, { status: 500 });
+    return NextResponse.json(
+      { error: "Failed to save lesson library progress" },
+      { status: 500 },
+    );
+  }
+
+  // Mirror to unified student_lesson_logs via lesson_catalog
+  const { data: catalogRows } = await tutor.supabaseAdmin
+    .from("lesson_catalog")
+    .select("id, title, legacy_keys");
+
+  if (catalogRows) {
+    const matchedLesson = matchCatalogLessonByTitle(catalogRows, lessonKey);
+    if (matchedLesson) {
+      if (completed) {
+        const { data: existing } = await tutor.supabaseAdmin
+          .from("student_lesson_logs")
+          .select("id")
+          .eq("student_id", studentId)
+          .eq("lesson_id", matchedLesson.id)
+          .eq("status", "completed")
+          .maybeSingle();
+
+        if (!existing) {
+          await tutor.supabaseAdmin.from("student_lesson_logs").insert({
+            student_id: studentId,
+            lesson_id: matchedLesson.id,
+            status: "completed",
+            completed_at: new Date().toISOString(),
+          });
+        }
+      } else {
+        await tutor.supabaseAdmin
+          .from("student_lesson_logs")
+          .delete()
+          .eq("student_id", studentId)
+          .eq("lesson_id", matchedLesson.id)
+          .eq("status", "completed");
+      }
+    }
   }
 
   return NextResponse.json({ lessonKey, completed });

@@ -1,13 +1,20 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import {
+  BookOpen,
+  Check,
   Clock3,
   ExternalLink,
+  Loader2,
   Presentation,
+  Search,
+  Sparkles,
   Video,
 } from "lucide-react";
+import { toast } from "sonner";
 import { useAppI18n } from "@/components/providers/app-language-provider";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -17,6 +24,14 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
 import {
   formatLessonTimeRange,
   getLessonTimingInfo,
@@ -43,6 +58,19 @@ export interface TutorDashboardLessonItem {
   miroBoardUrl?: string | null;
   lessonsLeft: number | null;
   isLowBalance: boolean;
+  plannedLessonId?: string | null;
+  plannedLessonTitle?: string | null;
+  activeBatchId?: string | null;
+  activeBatchStatus?: "pending_vote" | "student_voted" | null;
+  studentVotedLessonId?: string | null;
+  studentVotedLessonTitle?: string | null;
+  activeBatchOptions?: Array<{
+    lesson_id: string;
+    title: string;
+    cefr_level: string;
+    category: string;
+    teacher_reason: string;
+  }>;
 }
 
 const clockListeners = new Set<() => void>();
@@ -215,10 +243,22 @@ export function TutorNextUpCard({
   lessons: TutorDashboardLessonItem[];
   initialNowMs: number;
 }) {
+  const router = useRouter();
   const { messages } = useAppI18n();
   const now = useLiveClock(initialNowMs);
   const clientTimeZone = useClientTimeZone();
   useAutoCompleteFinishedLessons(lessons, now);
+
+  const [pickerOpen, setPickerOpen] = useState(false);
+  const [catalogLessons, setCatalogLessons] = useState<
+    Array<{ id: string; title: string; cefr_level: string; category: string }>
+  >([]);
+  const [catalogLoading, setCatalogLoading] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [savingLessonId, setSavingLessonId] = useState<string | null>(null);
+  const [localOverrideTitle, setLocalOverrideTitle] = useState<string | null>(
+    null,
+  );
 
   const todayIso = toLocalIsoDate(now);
   const tomorrowIso = toLocalIsoDate(
@@ -253,6 +293,107 @@ export function TutorNextUpCard({
     (timing?.state === "soon" &&
       timing.minutesUntilStart !== null &&
       timing.minutesUntilStart <= 15);
+
+  const displayNextLessonTitle =
+    localOverrideTitle ??
+    nextLesson?.plannedLessonTitle ??
+    null;
+
+  async function openPicker() {
+    setPickerOpen(true);
+    if (catalogLessons.length === 0 && !catalogLoading) {
+      setCatalogLoading(true);
+      try {
+        const res = await fetch("/api/roadmap/catalog");
+        if (res.ok) {
+          const data = (await res.json()) as {
+            lessons: Array<{
+              id: string;
+              title: string;
+              cefr_level: string;
+              category: string;
+            }>;
+          };
+          setCatalogLessons(
+            (data.lessons ?? []).filter((l) => l.category !== "unavailable"),
+          );
+        }
+      } finally {
+        setCatalogLoading(false);
+      }
+    }
+  }
+
+  async function handleConfirmBatchOption(lessonId: string, title: string) {
+    if (!nextLesson?.activeBatchId) return;
+    setSavingLessonId(lessonId);
+    try {
+      const res = await fetch(
+        `/api/roadmap/batches/${nextLesson.activeBatchId}/confirm`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "confirm", lessonId }),
+        },
+      );
+      if (!res.ok) {
+        const err = (await res.json().catch(() => ({}))) as { error?: string };
+        throw new Error(err.error || "Failed to confirm lesson");
+      }
+      setLocalOverrideTitle(title);
+      setPickerOpen(false);
+      toast.success(`Next lesson set to "${title}"`);
+      router.refresh();
+    } catch (error) {
+      toast.error(
+        error instanceof Error ? error.message : "Failed to set next lesson",
+      );
+    } finally {
+      setSavingLessonId(null);
+    }
+  }
+
+  async function handlePickCatalogLesson(lessonId: string, title: string) {
+    if (!nextLesson?.studentId) return;
+    setSavingLessonId(lessonId);
+    try {
+      const res = await fetch("/api/roadmap/logs", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          studentId: nextLesson.studentId,
+          lessonId,
+          status: "planned",
+          replaceExistingPlanned: true,
+        }),
+      });
+      if (!res.ok) {
+        const err = (await res.json().catch(() => ({}))) as { error?: string };
+        throw new Error(err.error || "Failed to set next lesson");
+      }
+      setLocalOverrideTitle(title);
+      setPickerOpen(false);
+      toast.success(`Next lesson set to "${title}"`);
+      router.refresh();
+    } catch (error) {
+      toast.error(
+        error instanceof Error ? error.message : "Failed to set next lesson",
+      );
+    } finally {
+      setSavingLessonId(null);
+    }
+  }
+
+  const filteredCatalog = catalogLessons
+    .filter((item) =>
+      searchQuery.trim()
+        ? item.title.toLowerCase().includes(searchQuery.trim().toLowerCase()) ||
+          item.cefr_level
+            .toLowerCase()
+            .includes(searchQuery.trim().toLowerCase())
+        : true,
+    )
+    .slice(0, 40);
 
   return (
     <Card
@@ -375,6 +516,189 @@ export function TutorNextUpCard({
                 </div>
               ) : null}
             </div>
+
+            {nextLesson.studentId ? (
+              <div className="mt-3 flex items-center justify-between gap-2 border-t border-border/50 pt-2.5">
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-1.5 text-[11px] uppercase tracking-wide text-muted-foreground">
+                    <BookOpen className="h-3 w-3 shrink-0" />
+                    <span>Next lesson</span>
+                  </div>
+                  <p className="mt-0.5 truncate text-xs font-medium text-foreground">
+                    {displayNextLessonTitle ? (
+                      displayNextLessonTitle
+                    ) : nextLesson.studentVotedLessonTitle ? (
+                      <span className="text-amber-600 dark:text-amber-300">
+                        Voted: {nextLesson.studentVotedLessonTitle}
+                      </span>
+                    ) : (
+                      <span className="text-muted-foreground">
+                        Not chosen yet
+                      </span>
+                    )}
+                  </p>
+                </div>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={openPicker}
+                  className="h-7 shrink-0 px-2.5 text-xs"
+                >
+                  {displayNextLessonTitle ? "Change" : "Choose"}
+                </Button>
+              </div>
+            ) : null}
+
+            <Dialog open={pickerOpen} onOpenChange={setPickerOpen}>
+              <DialogContent className="max-w-lg">
+                <DialogHeader>
+                  <DialogTitle>
+                    Choose Next Lesson — {nextLesson.studentName}
+                  </DialogTitle>
+                  <DialogDescription>
+                    Confirm a recommended topic or pick any lesson from the
+                    unified catalog.
+                  </DialogDescription>
+                </DialogHeader>
+
+                <div className="space-y-4">
+                  {(nextLesson.activeBatchOptions ?? []).length > 0 ? (
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                        <Sparkles className="h-3.5 w-3.5 text-primary" />
+                        <span>Recommended Options</span>
+                      </div>
+                      <div className="space-y-2">
+                        {(nextLesson.activeBatchOptions ?? []).map((opt) => {
+                          const isVoted =
+                            nextLesson.studentVotedLessonId === opt.lesson_id;
+                          return (
+                            <div
+                              key={opt.lesson_id}
+                              className={cn(
+                                "flex items-center justify-between gap-3 rounded-lg border p-2.5",
+                                isVoted
+                                  ? "border-primary/50 bg-primary/[0.06]"
+                                  : "border-border/70 bg-muted/20",
+                              )}
+                            >
+                              <div className="min-w-0">
+                                <div className="flex flex-wrap items-center gap-1.5">
+                                  <Badge
+                                    variant="outline"
+                                    className="h-5 px-1.5 text-[10px]"
+                                  >
+                                    {opt.cefr_level}
+                                  </Badge>
+                                  {isVoted ? (
+                                    <Badge
+                                      variant="default"
+                                      className="h-5 px-1.5 text-[10px]"
+                                    >
+                                      Student&apos;s Pick
+                                    </Badge>
+                                  ) : null}
+                                </div>
+                                <p className="mt-1 truncate text-sm font-medium">
+                                  {opt.title}
+                                </p>
+                              </div>
+                              <Button
+                                type="button"
+                                size="sm"
+                                disabled={savingLessonId !== null}
+                                onClick={() =>
+                                  handleConfirmBatchOption(
+                                    opt.lesson_id,
+                                    opt.title,
+                                  )
+                                }
+                              >
+                                {savingLessonId === opt.lesson_id ? (
+                                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                                ) : (
+                                  <>
+                                    <Check className="mr-1 h-3.5 w-3.5" />
+                                    Confirm
+                                  </>
+                                )}
+                              </Button>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  ) : null}
+
+                  <div className="space-y-2">
+                    <div className="relative">
+                      <Search className="pointer-events-none absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
+                      <Input
+                        value={searchQuery}
+                        onChange={(e) => setSearchQuery(e.target.value)}
+                        placeholder="Search unified lesson catalog..."
+                        className="pl-8"
+                      />
+                    </div>
+                    <div className="max-h-60 space-y-1.5 overflow-y-auto pr-1">
+                      {catalogLoading ? (
+                        <div className="flex items-center justify-center py-6 text-xs text-muted-foreground">
+                          <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                          Loading catalog...
+                        </div>
+                      ) : filteredCatalog.length === 0 ? (
+                        <p className="py-4 text-center text-xs text-muted-foreground">
+                          No matching lessons found.
+                        </p>
+                      ) : (
+                        filteredCatalog.map((item) => (
+                          <div
+                            key={item.id}
+                            className="flex items-center justify-between gap-2 rounded-lg border border-border/60 px-2.5 py-2 text-sm hover:bg-muted/30"
+                          >
+                            <div className="min-w-0">
+                              <span className="mr-1.5 inline-block rounded bg-muted px-1.5 py-0.5 text-[10px] font-semibold">
+                                {item.cefr_level}
+                              </span>
+                              <span className="truncate font-medium">
+                                {item.title}
+                              </span>
+                            </div>
+                            <Button
+                              type="button"
+                              variant="outline"
+                              size="sm"
+                              className="h-7 shrink-0 text-xs"
+                              disabled={savingLessonId !== null}
+                              onClick={() =>
+                                handlePickCatalogLesson(item.id, item.title)
+                              }
+                            >
+                              {savingLessonId === item.id ? (
+                                <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                              ) : (
+                                "Select"
+                              )}
+                            </Button>
+                          </div>
+                        ))
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="flex justify-end border-t border-border/60 pt-2">
+                    <Button asChild variant="ghost" size="sm">
+                      <Link
+                        href={`/results?tab=roadmap&student=${nextLesson.studentId}`}
+                      >
+                        Open full Lesson Roadmap →
+                      </Link>
+                    </Button>
+                  </div>
+                </div>
+              </DialogContent>
+            </Dialog>
           </>
         ) : (
           <>

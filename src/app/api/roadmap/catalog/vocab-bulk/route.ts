@@ -1,0 +1,36 @@
+import { NextRequest, NextResponse } from "next/server";
+import { requireTutorOrAdmin } from "@/lib/roadmap/auth";
+import { bulkUpsertCatalogVocab } from "@/lib/roadmap/service";
+import { bulkVocabPayloadSchema } from "@/lib/roadmap/types";
+
+export const dynamic = "force-dynamic";
+
+export async function POST(request: NextRequest) {
+  try {
+    const auth = await requireTutorOrAdmin();
+    if ("error" in auth) return auth.error;
+
+    const parsed = bulkVocabPayloadSchema.safeParse(
+      await request.json().catch(() => null),
+    );
+    if (!parsed.success) {
+      return NextResponse.json(
+        { error: "Invalid bulk vocab payload", details: parsed.error.flatten() },
+        { status: 400 },
+      );
+    }
+
+    const result = await bulkUpsertCatalogVocab(auth.supabaseAdmin, parsed.data);
+    return NextResponse.json(result);
+  } catch (error) {
+    return NextResponse.json(
+      {
+        error:
+          error instanceof Error
+            ? error.message
+            : "Failed to bulk upsert catalog vocab",
+      },
+      { status: 500 },
+    );
+  }
+}

@@ -238,6 +238,92 @@ export async function TutorDashboard({
 
   const windowLessonRows = (upcomingLessonsData ?? []) as UpcomingLessonRow[];
 
+  const upcomingStudentIds = Array.from(
+    new Set(
+      windowLessonRows
+        .map((lesson) => lesson.student_id)
+        .filter((id): id is string => Boolean(id)),
+    ),
+  );
+
+  const plannedRoadmapByStudent = new Map<
+    string,
+    { lessonId: string; title: string }
+  >();
+  const activeBatchByStudent = new Map<
+    string,
+    {
+      id: string;
+      status: "pending_vote" | "student_voted";
+      studentSelectedLessonId: string | null;
+      studentSelectedLessonTitle: string | null;
+      options: Array<{
+        lesson_id: string;
+        title: string;
+        cefr_level: string;
+        category: string;
+        teacher_reason: string;
+      }>;
+    }
+  >();
+
+  if (upcomingStudentIds.length > 0) {
+    const [{ data: plannedRoadmapRows }, { data: activeBatchRows }] =
+      await Promise.all([
+        supabaseAdmin
+          .from("student_lesson_logs")
+          .select("student_id, lesson_id, lesson_catalog(id, title)")
+          .in("student_id", upcomingStudentIds)
+          .eq("status", "planned")
+          .not("lesson_id", "is", null)
+          .order("created_at", { ascending: false }),
+        supabaseAdmin
+          .from("lesson_recommendation_batches")
+          .select("id, student_id, status, student_selected_lesson_id, options")
+          .in("student_id", upcomingStudentIds)
+          .in("status", ["pending_vote", "student_voted"])
+          .order("created_at", { ascending: false }),
+      ]);
+
+    for (const row of plannedRoadmapRows ?? []) {
+      if (plannedRoadmapByStudent.has(row.student_id) || !row.lesson_id) {
+        continue;
+      }
+      const catalog = Array.isArray(row.lesson_catalog)
+        ? row.lesson_catalog[0]
+        : row.lesson_catalog;
+      if (catalog?.title) {
+        plannedRoadmapByStudent.set(row.student_id, {
+          lessonId: row.lesson_id,
+          title: catalog.title,
+        });
+      }
+    }
+
+    for (const row of activeBatchRows ?? []) {
+      if (activeBatchByStudent.has(row.student_id)) continue;
+      const options = Array.isArray(row.options)
+        ? (row.options as Array<{
+            lesson_id: string;
+            title: string;
+            cefr_level: string;
+            category: string;
+            teacher_reason: string;
+          }>)
+        : [];
+      const votedOption = row.student_selected_lesson_id
+        ? options.find((o) => o.lesson_id === row.student_selected_lesson_id)
+        : null;
+      activeBatchByStudent.set(row.student_id, {
+        id: row.id,
+        status: row.status as "pending_vote" | "student_voted",
+        studentSelectedLessonId: row.student_selected_lesson_id,
+        studentSelectedLessonTitle: votedOption?.title ?? null,
+        options,
+      });
+    }
+  }
+
   const serializedUpcomingLessons: TutorDashboardLessonItem[] = windowLessonRows
     .filter((lesson) => lesson.status === "planned")
     .map((lesson) => {
@@ -254,6 +340,12 @@ export async function TutorDashboard({
           (balanceSummary.balanceCents < 0 ||
             (balanceSummary.lessonPriceCents > 0 && (lessonsLeft ?? 0) <= 0)),
       );
+      const plannedRoadmap = lesson.student_id
+        ? plannedRoadmapByStudent.get(lesson.student_id)
+        : undefined;
+      const activeBatch = lesson.student_id
+        ? activeBatchByStudent.get(lesson.student_id)
+        : undefined;
 
       return {
         id: lesson.id,
@@ -272,6 +364,14 @@ export async function TutorDashboard({
           : null,
         lessonsLeft,
         isLowBalance,
+        plannedLessonId: plannedRoadmap?.lessonId ?? null,
+        plannedLessonTitle: plannedRoadmap?.title ?? null,
+        activeBatchId: activeBatch?.id ?? null,
+        activeBatchStatus: activeBatch?.status ?? null,
+        studentVotedLessonId: activeBatch?.studentSelectedLessonId ?? null,
+        studentVotedLessonTitle:
+          activeBatch?.studentSelectedLessonTitle ?? null,
+        activeBatchOptions: activeBatch?.options ?? [],
       };
     });
 

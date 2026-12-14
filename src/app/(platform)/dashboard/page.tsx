@@ -26,6 +26,9 @@ import {
   type StudentTutorPlanCard,
 } from "@/lib/progress/tutor-student-plan";
 import { PendingApprovalCard } from "@/components/dashboard/pending-approval-card";
+import { StudentDashboardRoadmapSection } from "@/components/roadmap/student-dashboard-roadmap-section";
+import type { RoadmapSummaryPayload } from "@/components/roadmap/roadmap-client-types";
+import { getStudentRoadmapSummary } from "@/lib/roadmap/service";
 import { getAuthenticatedUser, isProfileApproved } from "@/lib/rbac/require-role";
 
 export const dynamic = "force-dynamic";
@@ -71,6 +74,7 @@ export default async function DashboardPage() {
       englishCatalog,
       studentPlans,
       grammarMasteryData,
+      roadmapSummary,
     ] = await Promise.all([
       supabaseAdmin
         .from("tutor_student_lessons")
@@ -105,6 +109,11 @@ export default async function DashboardPage() {
         .from("student_grammar_topic_mastery")
         .select("topic_key")
         .eq("student_id", user.id),
+      getStudentRoadmapSummary(supabaseAdmin, user.id, {
+        includeTutorPrivate: false,
+      })
+        .then((res) => res as RoadmapSummaryPayload)
+        .catch(() => null),
     ]);
 
     const paidByTutor = new Map<string, number>();
@@ -235,6 +244,12 @@ export default async function DashboardPage() {
           masteredGrammarTopicKeys={masteredGrammarTopicKeys}
         />
 
+        {roadmapSummary ? (
+          <div className="mb-4 md:hidden">
+            <StudentDashboardRoadmapSection initialSummary={roadmapSummary} />
+          </div>
+        ) : null}
+
         {/* Desktop / PC Student View: Calm 3-Row Dashboard */}
         <div className="hidden space-y-6 md:block">
           <div className="flex flex-col gap-4 border-b border-border/50 pb-4 lg:flex-row lg:items-center lg:justify-between">
@@ -282,6 +297,9 @@ export default async function DashboardPage() {
           </div>
 
           <Suspense fallback={<StudentDashboardSkeleton />}>
+            {roadmapSummary ? (
+              <StudentDashboardRoadmapSection initialSummary={roadmapSummary} />
+            ) : null}
             <StudentDashboard
               userId={user.id}
               planKey={profile.plan}
