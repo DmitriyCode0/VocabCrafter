@@ -245,7 +245,7 @@ export default async function DashboardPage() {
         />
 
         {roadmapSummary ? (
-          <div className="mb-4 md:hidden">
+          <div className="mb-4 md:mb-6">
             <StudentDashboardRoadmapSection initialSummary={roadmapSummary} />
           </div>
         ) : null}
@@ -297,9 +297,6 @@ export default async function DashboardPage() {
           </div>
 
           <Suspense fallback={<StudentDashboardSkeleton />}>
-            {roadmapSummary ? (
-              <StudentDashboardRoadmapSection initialSummary={roadmapSummary} />
-            ) : null}
             <StudentDashboard
               userId={user.id}
               planKey={profile.plan}
