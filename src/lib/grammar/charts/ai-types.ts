@@ -45,6 +45,15 @@ export const beVsDoFormsSchema = z.object({
   questionTagged: z.string().trim().min(1),
 });
 
+export const relativeClauseFormsSchema = z.object({
+  definingTagged: z.string().trim().min(1),
+  definingOmittedTagged: z.string().trim().max(500).nullable().optional().catch(null),
+  nonDefiningTagged: z.string().trim().min(1),
+  definingMeaningUk: z.string().trim().max(260).catch(""),
+  nonDefiningMeaningUk: z.string().trim().max(260).catch(""),
+  conversionChangesUk: z.array(z.string().trim().max(180)).max(5).catch([]),
+});
+
 export const grammarChartAIResponseSchema = z.object({
   inputLanguage: z.enum(["uk", "en"]).optional(),
   fitsCurrentTopic: z.boolean().catch(true),
@@ -60,6 +69,7 @@ export const grammarChartAIResponseSchema = z.object({
     "past_vs_perfect",
     "conditionals",
     "reported",
+    "relative_clauses",
     "passive",
     "prepositions",
     "articles",
@@ -130,6 +140,22 @@ export const grammarChartAIResponseSchema = z.object({
   beVsDoSubjectCue: z.string().trim().max(120).nullable().optional().catch(null),
   beVsDoForms: beVsDoFormsSchema.nullable().optional().catch(null),
   beVsDoContrastNoteUk: z
+    .string()
+    .trim()
+    .max(320)
+    .nullable()
+    .optional()
+    .catch(null),
+  relativeClauseType: z.enum(["defining", "non_defining"]).catch("defining"),
+  relativePronoun: z
+    .enum(["who", "which", "that", "where", "when", "whose"])
+    .catch("who"),
+  relativePronounRole: z
+    .enum(["subject", "object", "adverbial", "possessive"])
+    .catch("subject"),
+  relativeCanOmitInDefining: z.boolean().catch(false),
+  relativeClauseForms: relativeClauseFormsSchema.nullable().optional().catch(null),
+  relativeContrastNoteUk: z
     .string()
     .trim()
     .max(320)

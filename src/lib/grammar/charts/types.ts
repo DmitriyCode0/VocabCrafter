@@ -95,6 +95,19 @@ export interface AIAnalysisResult {
     questionTagged: string;
   };
   beVsDoContrastNoteUk?: string | null;
+  relativeClauseType?: "defining" | "non_defining";
+  relativePronoun?: "who" | "which" | "that" | "where" | "when" | "whose";
+  relativePronounRole?: "subject" | "object" | "adverbial" | "possessive";
+  relativeCanOmitInDefining?: boolean;
+  relativeClauseForms?: {
+    definingTagged: string;
+    definingOmittedTagged?: string | null;
+    nonDefiningTagged: string;
+    definingMeaningUk: string;
+    nonDefiningMeaningUk: string;
+    conversionChangesUk: string[];
+  };
+  relativeContrastNoteUk?: string | null;
 }
 
 export interface GrammarChartTopicModuleProps {

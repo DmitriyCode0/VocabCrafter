@@ -18,7 +18,7 @@ export const GRAMMAR_CHART_CATEGORIES: readonly GrammarChartCategoryMeta[] = [
   {
     id: "sentences",
     labelUk: "Побудова речень",
-    descriptionUk: "Умовні конструкції та переказ мовлення.",
+    descriptionUk: "Умовні конструкції, непряма мова та відносні підрядні речення.",
   },
   {
     id: "determiners",
@@ -188,6 +188,40 @@ export const GRAMMAR_CHART_TOPICS: readonly GrammarChartTopicMeta[] = [
       "backshift",
       "непряма мова",
       "сказав",
+    ],
+  },
+  {
+    id: "relative_clauses",
+    titleUk: "Відносні речення: Defining vs Non-Defining",
+    shortTitle: "Relative Clauses",
+    subtitleUk:
+      "Порівняльна таблиця (коми, that, пропуск займенника) + живий конвертер Defining ⇄ Non-Defining.",
+    category: "sentences",
+    cefrRange: "B1–B2",
+    thinkingPanelEnabled: isThinkingPanelEnabledForMode("relative_clauses"),
+    placeholderUk:
+      "Введіть речення для конвертації Defining ⇄ Non-Defining (напр. That's the mug that she likes best або Steve Jobs, that created Apple, changed technology)...",
+    analyzingMessageUk:
+      "AI перевіряє тип підрядного речення, коми, that та конвертує між Defining і Non-Defining...",
+    quickExamplesUk: [
+      "I called my brother who lives in Ontario.",
+      "These bikes, which cost a fortune, are made in Japan.",
+      "Мій друг, який працює в ІТ, переїхав у Варшаву",
+    ],
+    keywords: [
+      "relative clauses",
+      "defining",
+      "non-defining",
+      "who",
+      "which",
+      "that",
+      "where",
+      "when",
+      "whose",
+      "commas",
+      "відносні",
+      "підрядні",
+      "коми",
     ],
   },
   {

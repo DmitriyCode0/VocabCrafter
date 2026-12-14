@@ -6,6 +6,7 @@ export type DetectorMode =
   | "past_vs_perfect"
   | "conditionals"
   | "reported"
+  | "relative_clauses"
   | "passive"
   | "prepositions"
   | "articles";

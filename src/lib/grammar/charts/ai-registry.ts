@@ -7,6 +7,7 @@ import { conditionalsAIHandler } from "@/lib/grammar/charts/topics/conditionals/
 import { passiveAIHandler } from "@/lib/grammar/charts/topics/passive/ai";
 import { pastVsPerfectAIHandler } from "@/lib/grammar/charts/topics/past-vs-perfect/ai";
 import { prepositionsAIHandler } from "@/lib/grammar/charts/topics/prepositions/ai";
+import { relativeClausesAIHandler } from "@/lib/grammar/charts/topics/relative-clauses/ai";
 import { reportedAIHandler } from "@/lib/grammar/charts/topics/reported/ai";
 
 const AI_HANDLER_BY_MODE: Record<DetectorMode, GrammarChartTopicAIHandler> = {
@@ -15,6 +16,7 @@ const AI_HANDLER_BY_MODE: Record<DetectorMode, GrammarChartTopicAIHandler> = {
   past_vs_perfect: pastVsPerfectAIHandler,
   conditionals: conditionalsAIHandler,
   reported: reportedAIHandler,
+  relative_clauses: relativeClausesAIHandler,
   passive: passiveAIHandler,
   prepositions: prepositionsAIHandler,
   articles: articlesAIHandler,

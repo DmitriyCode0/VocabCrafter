@@ -8,6 +8,7 @@ import {
   BookOpen,
   GitBranch,
   Layers,
+  Link2,
   MapPin,
   MessageSquareQuote,
   Scale,
@@ -42,6 +43,7 @@ const TOPIC_ICON_MAP: Record<
   past_vs_perfect: Split,
   conditionals: GitBranch,
   reported: MessageSquareQuote,
+  relative_clauses: Link2,
   passive: ArrowLeftRight,
   prepositions: MapPin,
   articles: BookOpen,
@@ -54,6 +56,7 @@ const TOPIC_ACCENT_STYLES: Record<DetectorMode, string> = {
   passive: "bg-sky-500/12 text-sky-400",
   conditionals: "bg-emerald-500/12 text-emerald-400",
   reported: "bg-amber-500/12 text-amber-400",
+  relative_clauses: "bg-sky-500/12 text-sky-400",
   prepositions: "bg-rose-500/12 text-rose-400",
   articles: "bg-violet-500/12 text-violet-400",
 };

@@ -74,6 +74,14 @@ const ReportedTopicModule = dynamic<GrammarChartTopicModuleProps>(
   { loading: () => <TopicModuleSkeleton /> },
 );
 
+const RelativeClausesTopicModule = dynamic<GrammarChartTopicModuleProps>(
+  () =>
+    import(
+      "@/components/grammar-charts/topics/relative-clauses-topic-module"
+    ).then((mod) => mod.RelativeClausesTopicModule),
+  { loading: () => <TopicModuleSkeleton /> },
+);
+
 const PassiveTopicModule = dynamic<GrammarChartTopicModuleProps>(
   () =>
     import("@/components/grammar-charts/topics/passive-topic-module").then(
@@ -226,6 +234,13 @@ export function GrammarChartsShell({
       case "reported":
         return (
           <ReportedTopicModule key={`reported-${resetTick}`} {...sharedProps} />
+        );
+      case "relative_clauses":
+        return (
+          <RelativeClausesTopicModule
+            key={`relative_clauses-${resetTick}`}
+            {...sharedProps}
+          />
         );
       case "passive":
         return (

@@ -22,6 +22,7 @@ const requestSchema = z.object({
       "past_vs_perfect",
       "conditionals",
       "reported",
+      "relative_clauses",
       "passive",
       "prepositions",
       "articles",
